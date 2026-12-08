@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node --check site/app.js && node --check scripts/build.mjs"
+    "check": "node --check site/app.js && node --check scripts/build.mjs",
+    "build:review": "node scripts/build.mjs --with-review"
   }
 }

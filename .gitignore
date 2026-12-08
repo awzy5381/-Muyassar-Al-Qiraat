@@ -1,4 +1,6 @@
 /dist/
 /private/
-/site/content/
 __pycache__/
+*.pdf
+/site/content/pages/
+/site/content/originals/

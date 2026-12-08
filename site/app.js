@@ -2,7 +2,6 @@
 
 const content = 'content/';
 const main = document.querySelector('main');
-const dialog = document.querySelector('dialog');
 const sections = {
   farsh: 'المصحف التفاعلي',
   shatibiyyah: 'أصول الشاطبية',
@@ -16,6 +15,8 @@ const descriptions = {
   supplements: 'تصفّح موضوعات التتمات',
 };
 let sources = [];
+let verses = [];
+let readings = {};
 let sourceError = false;
 let sourceRequest;
 const routeState = new Map();
@@ -36,7 +37,7 @@ function link(label, route, className = 'card') {
 function normalize(text) {
   return text.normalize('NFKC').replace(/[\p{M}\p{Cf}ـ]/gu, '')
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي')
-    .replace(/[٠-٩۰-۹]/g, digit => String(digit.codePointAt(0) % 16));
+    .replace(/[٠-٩۰-۹]/g, digit => String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(digit) % 10));
 }
 
 function cardList() {
@@ -85,7 +86,7 @@ function cover() {
     card.append(el('strong', title), el('div', descriptions[key], { class: 'muted' }));
     cards.append(card);
   }
-  main.append(hero, cards);
+  main.append(hero, link('افتح الآيات التفاعلية', '#verses', 'button primary'), cards);
 }
 
 function section(key, state) {
@@ -128,7 +129,10 @@ function section(key, state) {
       main.append(group);
     }
   }
-  main.append(el('h2', 'ملفات الفرش'));
+  const pageCount = entries.reduce((total, source) => total + source.pages.length, 0);
+  const number = new Intl.NumberFormat('ar');
+  main.append(el('h2', 'ملفات الفرش'),
+    el('p', `${number.format(entries.length)} ملفًا · ${number.format(pageCount)} صفحة`));
   const list = cardList();
   entries.forEach(source => list.append(link(titleFor(source), `#source/${source.id}`)));
   main.append(list);
@@ -138,66 +142,114 @@ function missing() {
   main.append(el('h1', 'الصفحة غير متاحة'), link('الصفحة الرئيسية', '#', 'button'));
 }
 
-function sourceView(source) {
-  main.append(el('h1', titleFor(source)), el('p', 'صفحات الملف بترتيبها الأصلي'));
+function verseRoute(verse) {
+  return '#verse/' + verse.id;
+}
+
+function interactiveIndex() {
+  main.append(el('h1', 'الآيات التفاعلية'),
+    el('p', 'اختر آية، ثم اضغط على موضع القراءة لعرض الأوجه والتوجيه.'));
+  const label = el('label', 'ابحث بالسورة أو رقم الآية أو كلمة القراءة', { for: 'verse-search' });
+  const input = el('input', '', { id: 'verse-search', type: 'search' });
+  const status = el('p', '', { role: 'status' });
   const list = cardList();
-  source.pages.forEach(page => list.append(link(`صفحة ${page.number}`, page.route)));
+  const update = () => {
+    const query = normalize(input.value).trim().split(/\s+/);
+    const matches = verses.filter(verse => {
+      const candidate = normalize([verse.reference, verse.word, verse.id].join(' '));
+      return query.every(term => candidate.includes(term));
+    });
+    list.replaceChildren(...matches.map(verse =>
+      link(verse.reference + ' · ' + verse.word, verseRoute(verse))));
+    status.textContent = !verses.length ? 'تعذّر تحميل فهرس الآيات.' :
+      matches.length ? new Intl.NumberFormat('ar').format(matches.length) + ' موضعًا' : 'لا توجد مواضع مطابقة.';
+  };
+  input.addEventListener('input', update);
+  update();
+  main.append(label, input, status, list);
+}
+
+function verseView(verse, index) {
+  const navigation = el('nav', '', { 'aria-label': 'التنقل بين المواضع' });
+  navigation.append(link('فهرس الآيات', '#verses', 'button'));
+  if (verses[index - 1]) navigation.append(link('الموضع السابق', verseRoute(verses[index - 1]), 'button'));
+  if (verses[index + 1]) navigation.append(link('الموضع التالي', verseRoute(verses[index + 1]), 'button'));
+  main.append(navigation);
+  const sheet = el('article', '', { class: 'reading-sheet' });
+  const title = el('header', '', { class: 'reading-title' });
+  title.append(el('span', verse.reference), el('h1', verse.word));
+  sheet.append(title);
+
+  const trigger = el('button', '', {
+    class: 'ayah', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'readings',
+  });
+  trigger.append(document.createTextNode(verse.before), el('mark', verse.word),
+    document.createTextNode(verse.after));
+  const panel = el('section', '', { id: 'readings', hidden: '' });
+  const choices = el('div', '', { class: 'reading-choices' });
+  const guidance = el('div', '', { class: 'reading-guidance' });
+  guidance.append(el('h3', 'التوجيه'));
+  for (const [form, description, readers, explanation] of readings[verse.reading] || []) {
+    const card = el('article', '', { class: 'reading-face' });
+    card.append(el('h3', form), el('p', description), el('h4', 'من قرأ بها'),
+      el('p', readers, { class: 'readers' }));
+    const item = el('p');
+    item.append(el('strong', form + ' '), document.createTextNode(explanation));
+    choices.append(card);
+    guidance.append(item);
+  }
+  panel.append(el('h2', 'أوجه القراءة'), choices, guidance);
+  trigger.onclick = () => {
+    panel.hidden = !panel.hidden;
+    trigger.setAttribute('aria-expanded', String(!panel.hidden));
+  };
+  const provenance = el('p', '', { class: 'verse-source' });
+  provenance.append(link('العودة إلى الموضع', '#page/' + verse.source + '/' + verse.page, 'button'));
+  sheet.append(el('p', 'اضغط الآية لعرض أوجه القراءة. النص برواية حفص.', { class: 'verse-hint' }),
+    trigger, panel);
+  main.append(sheet, provenance);
+}
+
+function sourceView(source) {
+  main.append(el('h1', titleFor(source)));
+  const list = cardList();
+  const available = verses.filter(verse => verse.source === source.id);
+  for (const verse of available) {
+    list.append(link(verse.reference + ' · ' + verse.word,
+      '#page/' + verse.source + '/' + verse.page));
+  }
+  if (!available.length) main.append(el('p', 'لم تُضف مواضع تفاعلية لهذا الشرح بعد.'));
   main.append(list);
 }
 
-function image(page, lazy = false) {
-  return el('img', '', {
-    src: content + page.image, alt: `صورة الصفحة ${page.number} من المصدر`,
-    loading: lazy ? 'lazy' : 'eager', decoding: 'async', width: '1440', height: '1080',
-  });
-}
-
-function showDetails(source, page) {
-  const original = el('details', '', { open: '' });
-  original.append(el('summary', 'صورة الصفحة الأصلية'), image(page, true));
-  const close = el('button', 'إغلاق', { type: 'button', autofocus: '' });
-  close.onclick = () => dialog.close();
-  dialog.replaceChildren(close, el('h2', 'الشرح في المصدر', { id: 'details-title' }),
-    el('p', `${source.filename} · الصفحة ${page.number}`), original);
-  dialog.showModal();
+function positionCard(verse, page) {
+  const card = link('', verseRoute(verse), 'position-card');
+  card.append(el('strong', verse.word), el('span', verse.reference));
+  if (!verse.rect) return card;
+  const path = [verse.source, page.number, verse.id + '.webp'].join('/');
+  card.prepend(el('img', '', {
+    class: 'position-image', src: content + 'positions/' + path, alt: '', decoding: 'async',
+  }));
+  return card;
 }
 
 function pageView(source, page) {
-  main.append(el('h1', page.surahLabel || titleFor(source)));
-  const nav = el('nav', '', { 'aria-label': 'التنقل بين الصفحات' });
-  nav.append(link('فهرس الملف', `#source/${source.id}`, 'button'));
-  const previous = source.pages[page.number - 2];
-  const next = source.pages[page.number];
-  if (previous) nav.append(link('السابقة', previous.route, 'button'));
-  if (next) nav.append(link('التالية', next.route, 'button'));
-  main.append(nav);
-  const actions = el('div', '', { class: 'actions' });
-  const zoom = el('button', 'تكبير الصورة', { type: 'button', 'aria-pressed': 'false' });
-  const explanation = el('button', 'فتح الشرح الأصلي', { type: 'button' });
-  actions.append(zoom, explanation);
-  const area = el('div', '', { class: 'image-area', tabindex: '0', 'aria-label': 'صورة الصفحة' });
-  const stage = el('figure', '', { class: 'stage' });
-  stage.append(image(page));
-  for (const region of page.headingRegions) {
-    const hotspot = el('button', '', { class: 'hotspot', type: 'button', 'aria-label': 'عرض شرح العنوان المميز' });
-    const [left, top, right, bottom] = region.rect;
-    Object.assign(hotspot.style, {
-      left: `${left * 100}%`, top: `${top * 100}%`,
-      width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%`,
-    });
-    hotspot.onclick = () => showDetails(source, page);
-    stage.append(hotspot);
+  const matches = verses.filter(verse => verse.source === source.id).flatMap(verse => {
+    const placement = [verse, ...(verse.relatedImages || [])].find(item => item.page === String(page.number));
+    return placement ? [{ ...verse, rect: placement.rect }] : [];
+  });
+  const title = el('h1', titleFor(source));
+  const nav = el('nav', '', { 'aria-label': 'التنقل بين المواضع' });
+  nav.append(link('فهرس الآيات', '#verses', 'button'));
+  nav.append(link('مواضع هذا الشرح', '#source/' + source.id, 'button'));
+  main.append(nav, title);
+  if (!matches.length) {
+    main.append(el('p', 'لا يوجد موضع تفاعلي مرتبط بهذه الصفحة حاليًا.'));
+    return;
   }
-  area.append(stage);
-  zoom.onclick = () => {
-    const enabled = area.classList.toggle('zoom');
-    stage.style.width = enabled ? '175%' : '';
-    zoom.setAttribute('aria-pressed', String(enabled));
-    zoom.textContent = enabled ? 'إلغاء التكبير' : 'تكبير الصورة';
-  };
-  explanation.onclick = () => showDetails(source, page);
-  main.append(actions, area, el('p', `${source.filename} · الصفحة ${page.number}`),
-    el('p', 'تحتاج فهرسة هذه الصفحة ومواضع الضغط فيها إلى مراجعة.', { class: 'muted' }));
+  const list = cardList();
+  for (const verse of matches) list.append(positionCard(verse, page));
+  main.append(el('p', 'اختر موضع القراءة لفتح الآية.'), list);
 }
 
 async function loadSources() {
@@ -205,6 +257,12 @@ async function loadSources() {
     const response = await fetch(content + 'manifest.json');
     if (!response.ok) throw new Error('Missing local manifest');
     ({ sources } = await response.json());
+    const [addedVerses, addedReadings] = await Promise.all([
+      fetch(content + 'verses.json').then(response => response.json()),
+      fetch(content + 'readings.json').then(response => response.json()),
+    ]).catch(() => [[], {}]);
+    verses = addedVerses;
+    readings = addedReadings;
   } catch {
     sourceError = true;
   }
@@ -212,7 +270,6 @@ async function loadSources() {
 
 async function render() {
   const version = ++renderVersion;
-  if (dialog.open) dialog.close();
   main.replaceChildren();
   const route = location.hash;
   const [kind, id, number] = route.slice(1).split('/');
@@ -227,6 +284,11 @@ async function render() {
   const state = routeState.get(route) || {};
   routeState.set(route, state);
   if (kind === 'section') return section(id, state);
+  if (kind === 'verses') return interactiveIndex();
+  if (kind === 'verse') {
+    const index = verses.findIndex(verse => verse.id === id);
+    return index < 0 ? missing() : verseView(verses[index], index);
+  }
   const source = sources.find(item => item.id === id);
   if (!source) return missing();
   if (kind === 'source') return sourceView(source);
