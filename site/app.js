@@ -331,8 +331,14 @@ async function loadSources() {
         }
         for (const verse of local.verses) {
           const last = verses.findLastIndex(item => item.source === verse.source);
-          if (last >= 0) verses.splice(last + 1, 0, verse);
-          else verses.push(verse);
+          if (last >= 0) {
+            verses.splice(last + 1, 0, verse);
+          } else {
+            const sourceOrder = sources.findIndex(item => item.id === verse.source);
+            const nextSource = verses.findIndex(item => sources.findIndex(source => source.id === item.source) > sourceOrder);
+            if (nextSource >= 0) verses.splice(nextSource, 0, verse);
+            else verses.push(verse);
+          }
           readings[verse.reading] = local.readings[verse.reading];
         }
       } else if (localResponse.status !== 404) throw new Error('Local data unavailable');
