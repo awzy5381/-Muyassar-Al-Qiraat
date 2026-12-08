@@ -222,7 +222,8 @@ function verseView(verse, index) {
     choices.append(card);
     if (explanation) guidance.append(item);
   }
-  panel.append(el('h2', 'أوجه القراءة'), choices);
+  if (choices.children.length) panel.append(el('h2', 'أوجه القراءة'), choices);
+  else panel.append(el('p', 'الموضع مرتبط بصورة المصدر؛ نقل الأوجه إلى نص مستقل لم يُستكمل بعد.', { class: 'muted' }));
   if (guidance.children.length > 1) panel.append(guidance);
   if (verse.localPages?.length) {
     const original = el('details');
@@ -233,6 +234,7 @@ function verseView(verse, index) {
         style: 'display:block;max-width:100%;height:auto;margin:auto'
       }));
     }
+    if (verse.imageOnly) original.open = true;
     panel.append(original);
   }
   if (verse.localNote) panel.append(el('p', verse.localNote, { class: 'muted' }));
@@ -249,8 +251,22 @@ function verseView(verse, index) {
   main.append(sheet, provenance);
 }
 
+function originalSourceLink(source, page, parent) {
+  if (!/^[a-f0-9]{16}$/.test(source.id)) return;
+  const path = content + 'originals/' + source.id + '.pdf';
+  fetch(path, { method: 'HEAD' }).then(response => {
+    if (!response.ok || !/application\/pdf/i.test(response.headers.get('content-type') || '') || !parent.isConnected) return;
+    const url = path + (page ? '#page=' + encodeURIComponent(page.number) : '');
+    const anchor = el('a', page ? 'افتح الصفحة الأصلية (PDF)' : 'افتح ملف الشرح الأصلي (PDF)', { href: url, target: '_blank', rel: 'noopener', class: 'button' });
+    parent.append(anchor);
+  }).catch(() => {});
+}
+
 function sourceView(source) {
   main.append(el('h1', titleFor(source)), el('p', coverageText([source]), { class: 'muted' }));
+  const original = el('div');
+  main.append(original);
+  originalSourceLink(source, null, original);
   const list = cardList();
   const available = source.pages.map(page => ({ page, matches: linkedPositions(source, page) }));
   const firstMissing = available.find(entry => !entry.matches.length);
@@ -292,8 +308,11 @@ function pageView(source, page) {
   if (source.pages[pageIndex - 1]) nav.append(link('الصفحة السابقة', source.pages[pageIndex - 1].route, 'button'));
   if (source.pages[pageIndex + 1]) nav.append(link('الصفحة التالية', source.pages[pageIndex + 1].route, 'button'));
   main.append(nav, title, el('p', 'صفحة ' + new Intl.NumberFormat('ar').format(Number(page.number)), { class: 'muted' }));
+  const original = el('div');
+  main.append(original);
+  originalSourceLink(source, page, original);
   if (!matches.length) {
-    main.append(el('p', 'لا يوجد موضع تفاعلي مرتبط بهذه الصفحة حاليًا.'));
+    main.append(el('p', 'لا يوجد موضع تفاعلي مرتبط بهذه الصفحة حاليًا. يمكنك قراءة الشرح الأصلي إذا كانت حزمة المصادر المحلية مثبتة.'));
     return;
   }
   const list = cardList();
