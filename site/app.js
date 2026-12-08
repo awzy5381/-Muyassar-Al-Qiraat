@@ -17,6 +17,10 @@ const descriptions = {
 };
 let sources = [];
 let sourceError = false;
+let sourceRequest;
+const routeState = new Map();
+let currentRoute = location.hash;
+let renderVersion = 0;
 
 function el(tag, text, attrs = {}) {
   const element = document.createElement(tag);
@@ -39,29 +43,31 @@ function cardList() {
   return el('div', '', { class: 'grid' });
 }
 
-function search() {
+function search(entries, state) {
   const label = el('label', 'البحث في ملفات الشرح', { for: 'search' });
   const input = el('input', '', { id: 'search', type: 'search', placeholder: 'اسم سورة أو كلمة أو موضوع' });
   const results = cardList();
   const status = el('p', '', { role: 'status' });
-  input.addEventListener('input', () => {
+  const index = entries.flatMap(source => source.pages.map(page => ({
+    source, page, text: normalize([titleFor(source), page.surahLabel, page.searchText].join(' ')),
+  })));
+  function showResults() {
+    state.query = input.value;
     results.replaceChildren();
     const query = normalize(input.value.trim());
     status.textContent = '';
     if (!query) return;
-    const hits = [];
-    for (const source of sources) {
-      for (const page of source.pages) {
-        const searchable = normalize([titleFor(source), page.surahLabel, page.searchText].join(' '));
-        if (query.split(/\s+/).every(term => searchable.includes(term))) hits.push([source, page]);
-      }
-    }
-    hits.slice(0, 60).forEach(([source, page]) => {
+    const terms = query.split(/\s+/);
+    const hits = index.filter(entry => terms.every(term => entry.text.includes(term)));
+    hits.slice(0, 60).forEach(({ source, page }) => {
       results.append(link(`${page.surahLabel || titleFor(source)} · ص ${page.number}`, page.route));
     });
     status.textContent = hits.length > 60 ? `أول 60 نتيجة من ${hits.length}، حدّد البحث للمزيد.` :
       hits.length ? `${hits.length} نتيجة من النص المستخرج آليًا` : 'لم تظهر نتائج في النص المتاح.';
-  });
+  }
+  input.value = state.query || '';
+  input.addEventListener('input', showResults);
+  showResults();
   return [label, input, status, results];
 }
 
@@ -82,7 +88,7 @@ function cover() {
   main.append(hero, cards);
 }
 
-function section(key) {
+function section(key, state) {
   if (!Object.hasOwn(sections, key)) return missing();
   main.append(el('h1', sections[key]));
   if (sourceError) {
@@ -94,7 +100,7 @@ function section(key) {
     main.append(el('p', 'لم تتوفر مادة مستقلة لهذا القسم في المرفقات الحالية.'));
     return;
   }
-  main.append(...search());
+  main.append(...search(entries, state));
   const groups = new Map();
   for (const source of entries) {
     for (const page of source.pages) {
@@ -108,6 +114,12 @@ function section(key) {
     main.append(el('h2', 'عناوين السور في الصفحات'));
     for (const [name, entries] of groups) {
       const group = el('details');
+      group.open = state.openGroups?.has(name) || false;
+      group.addEventListener('toggle', () => {
+        state.openGroups ??= new Set();
+        if (group.open) state.openGroups.add(name);
+        else state.openGroups.delete(name);
+      });
       const cards = cardList();
       group.append(el('summary', name), cards);
       for (const [source, page] of entries) {
@@ -136,7 +148,7 @@ function sourceView(source) {
 function image(page, lazy = false) {
   return el('img', '', {
     src: content + page.image, alt: `صورة الصفحة ${page.number} من المصدر`,
-    loading: lazy ? 'lazy' : 'eager', decoding: 'async',
+    loading: lazy ? 'lazy' : 'eager', decoding: 'async', width: '1440', height: '1080',
   });
 }
 
@@ -188,13 +200,33 @@ function pageView(source, page) {
     el('p', 'تحتاج فهرسة هذه الصفحة ومواضع الضغط فيها إلى مراجعة.', { class: 'muted' }));
 }
 
-function render() {
+async function loadSources() {
+  try {
+    const response = await fetch(content + 'manifest.json');
+    if (!response.ok) throw new Error('Missing local manifest');
+    ({ sources } = await response.json());
+  } catch {
+    sourceError = true;
+  }
+}
+
+async function render() {
+  const version = ++renderVersion;
   if (dialog.open) dialog.close();
   main.replaceChildren();
-  const [kind, id, number] = location.hash.slice(1).split('/');
+  const route = location.hash;
+  const [kind, id, number] = route.slice(1).split('/');
   if (!kind) return cover();
   main.append(link('الرئيسية', '#', 'button'));
-  if (kind === 'section') return section(id);
+  const status = el('p', 'جارٍ تحميل فهرس المصادر…', { role: 'status' });
+  main.append(status);
+  sourceRequest ??= loadSources();
+  await sourceRequest;
+  if (version !== renderVersion) return;
+  status.remove();
+  const state = routeState.get(route) || {};
+  routeState.set(route, state);
+  if (kind === 'section') return section(id, state);
   const source = sources.find(item => item.id === id);
   if (!source) return missing();
   if (kind === 'source') return sourceView(source);
@@ -203,19 +235,16 @@ function render() {
   missing();
 }
 
-async function start() {
-  try {
-    const response = await fetch(content + 'manifest.json');
-    if (!response.ok) throw new Error('Missing local manifest');
-    ({ sources } = await response.json());
-  } catch {
-    sourceError = true;
-  }
-  render();
-  addEventListener('hashchange', () => {
-    render();
-    scrollTo(0, 0);
-    main.focus({ preventScroll: true });
-  });
-}
-start();
+history.scrollRestoration = 'manual';
+render();
+addEventListener('hashchange', async () => {
+  const previous = routeState.get(currentRoute) || {};
+  previous.scroll = scrollY;
+  routeState.set(currentRoute, previous);
+  const route = location.hash;
+  currentRoute = route;
+  await render();
+  if (location.hash !== route) return;
+  main.focus({ preventScroll: true });
+  scrollTo(0, routeState.get(route)?.scroll || 0);
+});
