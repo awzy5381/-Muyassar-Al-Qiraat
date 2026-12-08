@@ -101,7 +101,8 @@ function coverageText(entries) {
   const total = entries.reduce((sum, source) => sum + source.pages.length, 0);
   const linked = entries.reduce((sum, source) => sum + source.pages.filter(page => linkedPositions(source, page).length).length, 0);
   const format = new Intl.NumberFormat('ar');
-  return `${format.format(linked)} من ${format.format(total)} صفحة مرتبطة بمواضع تفاعلية · لا يعني الربط اكتمال المراجعة العلمية.`;
+  const wordLinked = entries.reduce((sum, source) => sum + source.pages.filter(page => linkedPositions(source, page).some(item => !item.pageReview)).length, 0);
+  return `${format.format(linked)} من ${format.format(total)} صفحة مرتبطة (منها ${format.format(linked - wordLinked)} للمراجعة المصورة على مستوى الصفحة فقط) · لا يعني الربط اكتمال المراجعة العلمية.`;
 }
 
 function section(key, state) {
@@ -166,27 +167,40 @@ function verseRoute(verse) {
 }
 
 function interactiveIndex() {
-  main.append(el('h1', 'الآيات التفاعلية'),
-    el('p', 'اختر آية، ثم اضغط على موضع القراءة لعرض الأوجه والتوجيه.'));
+  main.append(el('h1', 'الآيات التفاعلية والمراجعة المصورة'),
+    el('p', 'اختر موضع القراءة أو بطاقة صفحة الشرح. البطاقات المصورة ليست ربطًا مستقلًا لكل كلمة أو آية.'));
   if (localReviewError) main.append(el('p', 'تعذّر تحميل الإضافات المحلية؛ تُعرض المواضع الأساسية فقط.', { role: 'status' }));
   const label = el('label', 'ابحث بالسورة أو رقم الآية أو كلمة القراءة', { for: 'verse-search' });
   const input = el('input', '', { id: 'verse-search', type: 'search' });
   const status = el('p', '', { role: 'status' });
+  const labelType = el('label', 'نوع الموضع', { for: 'verse-type' });
+  const filter = el('select', '', { id: 'verse-type' });
+  for (const [value, title] of [['all','الكل'],['words','مواضع الآيات'],['pages','بطاقات مراجعة الصفحات']]) filter.append(el('option', title, { value }));
   const list = cardList();
   const update = () => {
     const query = normalize(input.value).trim().split(/\s+/);
     const matches = verses.filter(verse => {
+      if (filter.value === 'words' && verse.pageReview) return false;
+      if (filter.value === 'pages' && !verse.pageReview) return false;
       const candidate = normalize([verse.reference, verse.word, verse.id].join(' '));
       return query.every(term => candidate.includes(term));
     });
-    list.replaceChildren(...matches.map(verse =>
-      link(verse.reference + ' · ' + verse.word, verseRoute(verse))));
-    status.textContent = !verses.length ? 'تعذّر تحميل فهرس الآيات.' :
-      matches.length ? new Intl.NumberFormat('ar').format(matches.length) + ' موضعًا' : 'لا توجد مواضع مطابقة.';
+    list.replaceChildren(...matches.map(verse => {
+      const card = link('', verseRoute(verse));
+      card.append(el('strong', verse.reference + ' · ' + verse.word));
+      if (verse.pageReview) card.append(el('div', 'مراجعة مصورة للصفحة فقط', { class: 'muted' }));
+      else if (verse.imageOnly) card.append(el('div', 'الأوجه في صورة المصدر', { class: 'muted' }));
+      return card;
+    }));
+    const format = new Intl.NumberFormat('ar');
+    const pages = matches.filter(verse => verse.pageReview).length;
+    status.textContent = !verses.length ? 'تعذّر تحميل الفهرس.' :
+      matches.length ? format.format(matches.length - pages) + ' موضع آية · ' + format.format(pages) + ' بطاقة مراجعة صفحة' : 'لا توجد نتائج مطابقة.';
   };
   input.addEventListener('input', update);
+  filter.addEventListener('change', update);
   update();
-  main.append(label, input, status, list);
+  main.append(label, input, labelType, filter, status, list);
 }
 
 function verseView(verse, index) {
@@ -198,6 +212,7 @@ function verseView(verse, index) {
   const sheet = el('article', '', { class: 'reading-sheet' });
   const title = el('header', '', { class: 'reading-title' });
   title.append(el('span', verse.reference), el('h1', verse.word));
+  if (verse.pageReview) title.append(el('p', 'مراجعة صفحة الشرح بالصور · لم يُستكمل ربط الكلمات والآيات', { class: 'muted' }));
   sheet.append(title);
 
   const trigger = el('button', '', {
@@ -246,7 +261,7 @@ function verseView(verse, index) {
   const source = sources.find(item => item.id === verse.source);
   if (source) provenance.append(el('span', titleFor(source) + ' · ص ' + verse.page + ' '));
   provenance.append(link('العودة إلى الموضع', '#page/' + verse.source + '/' + verse.page, 'button'));
-  sheet.append(el('p', verse.localExcerpt ? 'اضغط المقتطف المصوّر من المصدر لعرض الأوجه. هذه مراجعة محلية وليست نص الآية كاملة.' : 'اضغط الآية لعرض أوجه القراءة. النص برواية حفص.', { class: 'verse-hint' }),
+  sheet.append(el('p', verse.pageReview ? 'اضغط عنوان الصفحة المصوّر لفتح صفحات الشرح الأصلية كاملة.' : verse.localExcerpt ? 'اضغط المقتطف المصوّر من المصدر لعرض الأوجه. هذه مراجعة محلية وليست نص الآية كاملة.' : 'اضغط الآية لعرض أوجه القراءة. النص برواية حفص.', { class: 'verse-hint' }),
     trigger, panel);
   main.append(sheet, provenance);
 }
@@ -317,7 +332,7 @@ function pageView(source, page) {
   }
   const list = cardList();
   for (const verse of matches) list.append(positionCard(verse, page));
-  main.append(el('p', 'اختر موضع القراءة لفتح الآية.'), list);
+  main.append(el('p', 'اختر موضع القراءة أو بطاقة المراجعة المصورة لفتح الشرح.'), list);
 }
 
 async function loadSources() {
