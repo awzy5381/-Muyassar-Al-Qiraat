@@ -89,6 +89,20 @@ function cover() {
   main.append(hero, link('افتح الآيات التفاعلية', '#verses', 'button primary'), cards);
 }
 
+function linkedPositions(source, page) {
+  return verses.filter(verse => verse.source === source.id).flatMap(verse => {
+    const placement = [verse, ...(verse.relatedImages || [])].find(item => String(item.page) === String(page.number));
+    return placement ? [{ ...verse, rect: placement.rect }] : [];
+  });
+}
+
+function coverageText(entries) {
+  const total = entries.reduce((sum, source) => sum + source.pages.length, 0);
+  const linked = entries.reduce((sum, source) => sum + source.pages.filter(page => linkedPositions(source, page).length).length, 0);
+  const format = new Intl.NumberFormat('ar');
+  return `${format.format(linked)} من ${format.format(total)} صفحة مرتبطة بمواضع تفاعلية · لا يعني الربط اكتمال المراجعة العلمية.`;
+}
+
 function section(key, state) {
   if (!Object.hasOwn(sections, key)) return missing();
   main.append(el('h1', sections[key]));
@@ -101,7 +115,7 @@ function section(key, state) {
     main.append(el('p', 'لم تتوفر مادة مستقلة لهذا القسم في المرفقات الحالية.'));
     return;
   }
-  main.append(...search(entries, state));
+  main.append(el('p', coverageText(entries), { class: 'muted' }), ...search(entries, state));
   const groups = new Map();
   for (const source of entries) {
     for (const page of source.pages) {
@@ -134,7 +148,11 @@ function section(key, state) {
   main.append(el('h2', 'ملفات الفرش'),
     el('p', `${number.format(entries.length)} ملفًا · ${number.format(pageCount)} صفحة`));
   const list = cardList();
-  entries.forEach(source => list.append(link(titleFor(source), `#source/${source.id}`)));
+  entries.forEach(source => {
+    const card = link('', `#source/${source.id}`);
+    card.append(el('strong', titleFor(source)), el('div', coverageText([source]), { class: 'muted' }));
+    list.append(card);
+  });
   main.append(list);
 }
 
@@ -204,6 +222,8 @@ function verseView(verse, index) {
     trigger.setAttribute('aria-expanded', String(!panel.hidden));
   };
   const provenance = el('p', '', { class: 'verse-source' });
+  const source = sources.find(item => item.id === verse.source);
+  if (source) provenance.append(el('span', titleFor(source) + ' · ص ' + verse.page + ' '));
   provenance.append(link('العودة إلى الموضع', '#page/' + verse.source + '/' + verse.page, 'button'));
   sheet.append(el('p', 'اضغط الآية لعرض أوجه القراءة. النص برواية حفص.', { class: 'verse-hint' }),
     trigger, panel);
@@ -211,14 +231,19 @@ function verseView(verse, index) {
 }
 
 function sourceView(source) {
-  main.append(el('h1', titleFor(source)));
+  main.append(el('h1', titleFor(source)), el('p', coverageText([source]), { class: 'muted' }));
   const list = cardList();
-  const available = verses.filter(verse => verse.source === source.id);
-  for (const verse of available) {
-    list.append(link(verse.reference + ' · ' + verse.word,
-      '#page/' + verse.source + '/' + verse.page));
+  const available = source.pages.map(page => ({ page, matches: linkedPositions(source, page) }));
+  const firstMissing = available.find(entry => !entry.matches.length);
+  if (firstMissing) main.append(link('أول صفحة غير مرتبطة', firstMissing.page.route, 'button'));
+  main.append(el('h2', 'جميع صفحات الملف'));
+  const number = new Intl.NumberFormat('ar');
+  for (const { page, matches } of available) {
+    const card = link('', page.route);
+    card.append(el('strong', 'صفحة ' + number.format(Number(page.number))),
+      el('div', matches.length ? number.format(matches.length) + ' موضع مرتبط' : 'لم تُربط بموضع تفاعلي بعد', { class: 'muted' }));
+    list.append(card);
   }
-  if (!available.length) main.append(el('p', 'لم تُضف مواضع تفاعلية لهذا الشرح بعد.'));
   main.append(list);
 }
 
@@ -234,15 +259,15 @@ function positionCard(verse, page) {
 }
 
 function pageView(source, page) {
-  const matches = verses.filter(verse => verse.source === source.id).flatMap(verse => {
-    const placement = [verse, ...(verse.relatedImages || [])].find(item => item.page === String(page.number));
-    return placement ? [{ ...verse, rect: placement.rect }] : [];
-  });
+  const matches = linkedPositions(source, page);
   const title = el('h1', titleFor(source));
   const nav = el('nav', '', { 'aria-label': 'التنقل بين المواضع' });
   nav.append(link('فهرس الآيات', '#verses', 'button'));
   nav.append(link('مواضع هذا الشرح', '#source/' + source.id, 'button'));
-  main.append(nav, title);
+  const pageIndex = source.pages.findIndex(item => String(item.number) === String(page.number));
+  if (source.pages[pageIndex - 1]) nav.append(link('الصفحة السابقة', source.pages[pageIndex - 1].route, 'button'));
+  if (source.pages[pageIndex + 1]) nav.append(link('الصفحة التالية', source.pages[pageIndex + 1].route, 'button'));
+  main.append(nav, title, el('p', 'صفحة ' + new Intl.NumberFormat('ar').format(Number(page.number)), { class: 'muted' }));
   if (!matches.length) {
     main.append(el('p', 'لا يوجد موضع تفاعلي مرتبط بهذه الصفحة حاليًا.'));
     return;
