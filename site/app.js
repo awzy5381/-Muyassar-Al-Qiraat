@@ -18,6 +18,7 @@ let sources = [];
 let verses = [];
 let readings = {};
 let sourceError = false;
+let localReviewError = false;
 let sourceRequest;
 const routeState = new Map();
 let currentRoute = location.hash;
@@ -167,6 +168,7 @@ function verseRoute(verse) {
 function interactiveIndex() {
   main.append(el('h1', 'الآيات التفاعلية'),
     el('p', 'اختر آية، ثم اضغط على موضع القراءة لعرض الأوجه والتوجيه.'));
+  if (localReviewError) main.append(el('p', 'تعذّر تحميل الإضافات المحلية؛ تُعرض المواضع الأساسية فقط.', { role: 'status' }));
   const label = el('label', 'ابحث بالسورة أو رقم الآية أو كلمة القراءة', { for: 'verse-search' });
   const input = el('input', '', { id: 'verse-search', type: 'search' });
   const status = el('p', '', { role: 'status' });
@@ -201,8 +203,12 @@ function verseView(verse, index) {
   const trigger = el('button', '', {
     class: 'ayah', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'readings',
   });
-  trigger.append(document.createTextNode(verse.before), el('mark', verse.word),
-    document.createTextNode(verse.after));
+  if (verse.localExcerpt) {
+    trigger.append(el('img', '', { src: content + verse.localExcerpt, alt: verse.reference + ' · ' + verse.word, style: 'display:block;max-width:100%;height:auto;margin:auto' }));
+  } else {
+    trigger.append(document.createTextNode(verse.before), el('mark', verse.word),
+      document.createTextNode(verse.after));
+  }
   const panel = el('section', '', { id: 'readings', hidden: '' });
   const choices = el('div', '', { class: 'reading-choices' });
   const guidance = el('div', '', { class: 'reading-guidance' });
@@ -214,9 +220,22 @@ function verseView(verse, index) {
     const item = el('p');
     item.append(el('strong', form + ' '), document.createTextNode(explanation));
     choices.append(card);
-    guidance.append(item);
+    if (explanation) guidance.append(item);
   }
-  panel.append(el('h2', 'أوجه القراءة'), choices, guidance);
+  panel.append(el('h2', 'أوجه القراءة'), choices);
+  if (guidance.children.length > 1) panel.append(guidance);
+  if (verse.localPages?.length) {
+    const original = el('details');
+    original.append(el('summary', 'الشواهد والجداول والتوجيه في صفحات المصدر'));
+    for (const item of verse.localPages) {
+      original.append(el('p', 'صفحة ' + item.page), el('img', '', {
+        src: content + item.image, alt: 'صفحة المصدر ' + item.page, loading: 'lazy',
+        style: 'display:block;max-width:100%;height:auto;margin:auto'
+      }));
+    }
+    panel.append(original);
+  }
+  if (verse.localNote) panel.append(el('p', verse.localNote, { class: 'muted' }));
   trigger.onclick = () => {
     panel.hidden = !panel.hidden;
     trigger.setAttribute('aria-expanded', String(!panel.hidden));
@@ -225,7 +244,7 @@ function verseView(verse, index) {
   const source = sources.find(item => item.id === verse.source);
   if (source) provenance.append(el('span', titleFor(source) + ' · ص ' + verse.page + ' '));
   provenance.append(link('العودة إلى الموضع', '#page/' + verse.source + '/' + verse.page, 'button'));
-  sheet.append(el('p', 'اضغط الآية لعرض أوجه القراءة. النص برواية حفص.', { class: 'verse-hint' }),
+  sheet.append(el('p', verse.localExcerpt ? 'اضغط المقتطف المصوّر من المصدر لعرض الأوجه. هذه مراجعة محلية وليست نص الآية كاملة.' : 'اضغط الآية لعرض أوجه القراءة. النص برواية حفص.', { class: 'verse-hint' }),
     trigger, panel);
   main.append(sheet, provenance);
 }
@@ -250,6 +269,11 @@ function sourceView(source) {
 function positionCard(verse, page) {
   const card = link('', verseRoute(verse), 'position-card');
   card.append(el('strong', verse.word), el('span', verse.reference));
+  const localPage = verse.localPages?.find(item => String(item.page) === String(page.number));
+  if (localPage) {
+    card.prepend(el('img', '', { class: 'position-image', src: content + (String(verse.page) === String(page.number) ? verse.localExcerpt : localPage.image), alt: '', decoding: 'async' }));
+    return card;
+  }
   if (!verse.rect) return card;
   const path = [verse.source, page.number, verse.id + '.webp'].join('/');
   card.prepend(el('img', '', {
@@ -288,6 +312,31 @@ async function loadSources() {
     ]).catch(() => [[], {}]);
     verses = addedVerses;
     readings = addedReadings;
+    // Local-only supplemental records are never required for the public build.
+    try {
+      const localResponse = await fetch(content + 'local-review/index.json');
+      if (localResponse.ok) {
+        const local = await localResponse.json();
+        if (!Array.isArray(local.verses) || !local.readings || typeof local.readings !== 'object') throw new Error('Invalid local data');
+        const ids = new Set(verses.map(verse => verse.id));
+        const localIds = new Set();
+        const validPath = path => typeof path === 'string' && /^local-review\/[a-zA-Z0-9/_-]+\.webp$/.test(path);
+        for (const verse of local.verses) {
+          const source = sources.find(item => item.id === verse.source);
+          if (!source || !source.pages.some(page => String(page.number) === String(verse.page)) ||
+            ids.has(verse.id) || localIds.has(verse.id) || Object.hasOwn(readings, verse.reading) ||
+            !Array.isArray(local.readings[verse.reading]) || !validPath(verse.localExcerpt) ||
+            !Array.isArray(verse.localPages) || !verse.localPages.every(item => validPath(item.image) && source.pages.some(page => String(page.number) === String(item.page)))) throw new Error('Invalid local record');
+          localIds.add(verse.id);
+        }
+        for (const verse of local.verses) {
+          const last = verses.findLastIndex(item => item.source === verse.source);
+          if (last >= 0) verses.splice(last + 1, 0, verse);
+          else verses.push(verse);
+          readings[verse.reading] = local.readings[verse.reading];
+        }
+      } else if (localResponse.status !== 404) throw new Error('Local data unavailable');
+    } catch { localReviewError = true; }
   } catch {
     sourceError = true;
   }
