@@ -98,11 +98,12 @@ function linkedPositions(source, page) {
 }
 
 function coverageText(entries) {
-  const total = entries.reduce((sum, source) => sum + source.pages.length, 0);
-  const linked = entries.reduce((sum, source) => sum + source.pages.filter(page => linkedPositions(source, page).length).length, 0);
+  const studyPages = source => source.pages.filter(page => String(page.number) !== '1');
+  const total = entries.reduce((sum, source) => sum + studyPages(source).length, 0);
+  const linked = entries.reduce((sum, source) => sum + studyPages(source).filter(page => linkedPositions(source, page).length).length, 0);
   const format = new Intl.NumberFormat('ar');
-  const wordLinked = entries.reduce((sum, source) => sum + source.pages.filter(page => linkedPositions(source, page).some(item => !item.pageReview)).length, 0);
-  return `${format.format(linked)} من ${format.format(total)} صفحة مرتبطة (منها ${format.format(linked - wordLinked)} للمراجعة المصورة على مستوى الصفحة فقط) · لا يعني الربط اكتمال المراجعة العلمية.`;
+  const wordLinked = entries.reduce((sum, source) => sum + studyPages(source).filter(page => linkedPositions(source, page).some(item => !item.pageReview)).length, 0);
+  return `${format.format(linked)} من ${format.format(total)} صفحة شرح مرتبطة (بعد استبعاد الأغلفة؛ منها ${format.format(linked - wordLinked)} للمراجعة المصورة على مستوى الصفحة فقط) · لا يعني الربط اكتمال المراجعة العلمية.`;
 }
 
 function section(key, state) {
@@ -259,9 +260,12 @@ function verseView(verse, index) {
   };
   const provenance = el('p', '', { class: 'verse-source' });
   const source = sources.find(item => item.id === verse.source);
-  if (source) provenance.append(el('span', titleFor(source) + ' · ص ' + verse.page + ' '));
+  if (source) {
+    provenance.append(el('span', titleFor(source) + ' · ص ' + verse.page + ' '));
+    if (verse.pageReview) originalSourceLink(source, { number: verse.page }, provenance);
+  }
   provenance.append(link('العودة إلى الموضع', '#page/' + verse.source + '/' + verse.page, 'button'));
-  sheet.append(el('p', verse.pageReview ? 'اضغط عنوان الصفحة المصوّر لفتح صفحات الشرح الأصلية كاملة.' : verse.localExcerpt ? 'اضغط المقتطف المصوّر من المصدر لعرض الأوجه. هذه مراجعة محلية وليست نص الآية كاملة.' : 'اضغط الآية لعرض أوجه القراءة. النص برواية حفص.', { class: 'verse-hint' }),
+  sheet.append(el('p', verse.pageReview ? 'اضغط صورة الصفحة لعرض الشرح الأصلي. يمكنك فتح PDF إن كان مثبتًا محليًا.' : verse.localExcerpt ? 'اضغط المقتطف المصوّر من المصدر لعرض الأوجه. هذه مراجعة محلية وليست نص الآية كاملة.' : 'اضغط الآية لعرض أوجه القراءة. النص برواية حفص.', { class: 'verse-hint' }),
     trigger, panel);
   main.append(sheet, provenance);
 }
@@ -284,14 +288,16 @@ function sourceView(source) {
   originalSourceLink(source, null, original);
   const list = cardList();
   const available = source.pages.map(page => ({ page, matches: linkedPositions(source, page) }));
-  const firstMissing = available.find(entry => !entry.matches.length);
+  const firstMissing = available.find(entry => String(entry.page.number) !== '1' && !entry.matches.length);
   if (firstMissing) main.append(link('أول صفحة غير مرتبطة', firstMissing.page.route, 'button'));
+  const firstPageReview = available.find(entry => entry.matches.length && entry.matches.every(verse => verse.pageReview));
+  if (firstPageReview) main.append(link('أول صفحة تنتظر ربط الكلمات', firstPageReview.page.route, 'button'));
   main.append(el('h2', 'جميع صفحات الملف'));
   const number = new Intl.NumberFormat('ar');
   for (const { page, matches } of available) {
     const card = link('', page.route);
     card.append(el('strong', 'صفحة ' + number.format(Number(page.number))),
-      el('div', matches.length ? number.format(matches.length) + ' موضع مرتبط' : 'لم تُربط بموضع تفاعلي بعد', { class: 'muted' }));
+      el('div', String(page.number) === '1' ? 'غلاف المصدر' : matches.length ? matches.every(verse => verse.pageReview) ? 'مراجعة مصورة فقط · ربط الكلمات غير مكتمل' : number.format(matches.filter(verse => !verse.pageReview).length) + ' موضع آية مرتبط' : 'لم تُربط بموضع تفاعلي بعد', { class: 'muted' }));
     list.append(card);
   }
   main.append(list);
@@ -302,7 +308,7 @@ function positionCard(verse, page) {
   card.append(el('strong', verse.word), el('span', verse.reference));
   const localPage = verse.localPages?.find(item => String(item.page) === String(page.number));
   if (localPage) {
-    card.prepend(el('img', '', { class: 'position-image', src: content + (String(verse.page) === String(page.number) ? verse.localExcerpt : localPage.image), alt: '', decoding: 'async' }));
+    card.prepend(el('img', '', { class: 'position-image', src: content + (String(verse.page) === String(page.number) ? verse.localExcerpt : localPage.image), alt: '', decoding: 'async', loading: 'lazy' }));
     return card;
   }
   if (!verse.rect) return card;
