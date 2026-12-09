@@ -9,7 +9,7 @@
   const cacheName = 'muyassar:' + scope + ':import-v1';
   const marker = new URL('__review_import__',scope).href;
   const root = 'content/local-review/index.json';
-  const allowed = path => path === root || /^content\/(?:local-review|positions)\/[a-zA-Z0-9/_-]+\.webp$/.test(path) || /^content\/originals\/[a-f0-9]{16}\.pdf$/.test(path);
+  const candidates = new Set([root,'site/'+root,'dist/'+root]);
   const set = message => { status.textContent = message; };
   let busy=false;
   async function bytes(file,start,length) {
@@ -26,7 +26,7 @@
     const count=t.getUint16(end+10,true), size=t.getUint32(end+12,true), offset=t.getUint32(end+16,true);
     if(count>10000 || size>8000000 || offset+size>tailStart+end) throw Error('Invalid central directory');
     const data=await bytes(file,offset,size), d=view(data), entries=new Map();
-    let cursor=0,total=0;
+    let cursor=0;
     for(let i=0;i<count;i++){
       if(cursor+46>data.length || d.getUint32(cursor,true)!==0x02014b50) throw Error('Invalid entry');
       const flags=d.getUint16(cursor+8,true), method=d.getUint16(cursor+10,true), compressed=d.getUint32(cursor+20,true), length=d.getUint32(cursor+24,true);
@@ -34,20 +34,32 @@
       if(cursor+46+n+extra+comment>data.length) throw Error('Truncated entry');
       const path=decode(data.subarray(cursor+46,cursor+46+n));
       cursor+=46+n+extra+comment;
-      if(!allowed(path) || entries.has(path) || method!==0 || flags&1 || compressed!==length || length>80000000 || localOffset>=offset) throw Error('Unexpected ZIP entry');
-      total+=length; if(total>400000000) throw Error('Archive too large');
-      entries.set(path,{path,length,localOffset,limit:offset});
+      if (!candidates.has(path)) continue;
+      if(entries.size || ![0,8].includes(method) || flags&1 || !length || length>20000000 || compressed>20000000 || localOffset>=offset) throw Error('Unexpected index entry');
+      if (method===0 && compressed!==length) throw Error('Invalid index size');
+      entries.set(root,{path,length,compressed,method,localOffset,limit:offset});
     }
     if(cursor!==data.length || !entries.has(root)) throw Error('Missing review index');
     return entries;
   }
   async function entryBlob(file,item){
     const h=view(await bytes(file,item.localOffset,30));
-    if(h.getUint32(0,true)!==0x04034b50 || h.getUint16(8,true)!==0) throw Error('Invalid local header');
-    const start=item.localOffset+30+h.getUint16(26,true)+h.getUint16(28,true);
-    if(start+item.length>item.limit) throw Error('Invalid file bounds');
-    const type=item.path.endsWith('.pdf')?'application/pdf':item.path.endsWith('.json')?'application/json':'image/webp';
-    return file.slice(start,start+item.length,type);
+    if(h.getUint32(0,true)!==0x04034b50 || h.getUint16(8,true)!==item.method) throw Error('Invalid local header');
+    const nameLength=h.getUint16(26,true);
+    if (decode(await bytes(file,item.localOffset+30,nameLength))!==item.path) throw Error('Unexpected local filename');
+    const start=item.localOffset+30+nameLength+h.getUint16(28,true);
+    if(start+item.compressed>item.limit) throw Error('Invalid file bounds');
+    const blob=file.slice(start,start+item.compressed,'application/json');
+    if(item.method===0) return blob.text();
+    const reader=blob.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    const chunks=[];let size=0;
+    for(;;){const part=await reader.read();if(part.done)break;
+      size+=part.value.byteLength;
+      if(size>item.length){await reader.cancel();throw Error('Invalid index length');}
+      chunks.push(part.value);
+    }
+    if(size!==item.length)throw Error('Invalid index length');
+    return new Blob(chunks).text();
   }
   async function importFile(file){
     if(busy||!file) return;
@@ -56,15 +68,13 @@
       if(!isSecureContext || !('serviceWorker' in navigator) || !('caches' in window)) throw Error('Browser unavailable');
       await navigator.serviceWorker.ready;
       const entries=await directory(file);
-      const index=JSON.parse(await (await entryBlob(file,entries.get(root))).text());
+      const index=JSON.parse(await entryBlob(file,entries.get(root)));
       if(!Array.isArray(index.verses)||!index.verses.length||!index.readings) throw Error('Invalid index');
       const ids=new Set();
       for(const v of index.verses){
-        if(ids.has(v.id)||!Array.isArray(index.readings[v.reading])||!Array.isArray(v.localPages)) throw Error('Invalid record');
+        const rows=index.readings[v.reading];
+        if(typeof v.id!=='string'||typeof v.word!=='string'||ids.has(v.id)||!Array.isArray(rows)||rows.some(row=>!Array.isArray(row)||row.length!==4||row.some(x=>typeof x!=='string'))) throw Error('Invalid text record');
         ids.add(v.id);
-        for(const p of [v.localExcerpt,...v.localPages.map(x=>x.image)]){
-          if(!entries.has('content/'+p)) throw Error('Missing source image');
-        }
       }
       const cache=await caches.open(cacheName);
       progress.max=1; progress.value=0;
@@ -76,7 +86,7 @@
       set('اكتمل الاستيراد. افتح فهرس الآيات…');
       location.href=scope+'#verses';location.reload();
     }catch(error){
-      set('تعذر استيراد الحزمة: '+error.message+'. اختر ملف muyassar-complete-browser.zip وتأكد من توفر المساحة.');
+      set('تعذر استيراد الحزمة: '+error.message+'. اختر حزمة الفهرس النصي ZIP وتأكد من توفر المساحة.');
     }finally{busy=false;input.disabled=clear.disabled=false;progress.hidden=true;input.value='';}
   }
   input.addEventListener('change',()=>importFile(input.files[0]));

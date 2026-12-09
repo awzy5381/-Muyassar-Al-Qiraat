@@ -1,11 +1,11 @@
 'use strict';
 const SCOPE = self.registration.scope;
 const PREFIX = 'muyassar:' + SCOPE + ':';
-const SHELL = PREFIX + 'shell-v3';
+const SHELL = PREFIX + 'shell-v4';
 const IMPORT = PREFIX + 'import-v1';
 const importMarker = new URL('__review_import__', SCOPE).href;
 const DATA = PREFIX + 'offline-v1';
-const CORE = ['./', 'index.html', 'app.js', 'style.css', 'pwa.js', 'manifest.webmanifest', 'icon.svg', 'review-import.js'];
+const CORE = ['./', 'index.html', 'usul-al-shatibiyya.html', 'usul-al-durra.html', 'app.js', 'style.css', 'pwa.js', 'manifest.webmanifest', 'icon.svg', 'review-import.js'];
 const absolute = path => new URL(path, SCOPE).href;
 function scopedPath(url) {
   return url.startsWith(SCOPE) ? url.slice(SCOPE.length) : null;

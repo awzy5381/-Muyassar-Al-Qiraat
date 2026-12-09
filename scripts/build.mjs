@@ -7,7 +7,7 @@ const output = join(root, 'dist');
 const outputContent = join(output, 'content');
 await rm(outputContent, { recursive: true, force: true });
 await mkdir(outputContent, { recursive: true });
-for (const filename of ['index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'sw.js', 'pwa.js', 'review-import.js']) {
+for (const filename of ['index.html', 'usul-al-shatibiyya.html', 'usul-al-durra.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'sw.js', 'pwa.js', 'review-import.js']) {
   await cp(join(root, 'site', filename), join(output, filename));
 }
 if (process.argv.includes('--with-review')) {

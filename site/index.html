@@ -14,14 +14,6 @@
 </head>
 <body>
 <header><a href="#">مُيسّر القراءات</a></header>
-<section class="offline-panel import-panel" aria-label="النسخة الكاملة الخاصة">
-<h2>النسخة الكاملة الخاصة</h2>
-<p id="review-import-status" role="status" aria-live="polite">جارٍ التحقق من الحزمة…</p>
-<label for="review-zip">استيراد الفهرس النصي من الحزمة (ZIP)</label>
-<input id="review-zip" type="file" accept=".zip,application/zip">
-<progress id="review-import-progress" hidden aria-label="تقدم الاستيراد"></progress>
-<button type="button" id="review-import-clear" hidden>حذف الحزمة من المتصفح</button>
-</section>
 <main id="main" tabindex="-1"></main>
 <details id="offline-panel" class="offline-panel" hidden>
 <summary>تثبيت التطبيق والتشغيل دون إنترنت</summary>
@@ -31,6 +23,17 @@
 <div class="actions"><button id="install-app" type="button" hidden>تثبيت التطبيق</button><button id="offline-save" type="button" hidden>حفظ الشروح دون إنترنت</button><button id="offline-clear" type="button" hidden>حذف النسخة المحفوظة</button></div>
 <p class="muted">لا تُرسل الملفات إلى أي خدمة خارجية. قد يحذف المتصفح التخزين المحلي عند نقص المساحة. تُعرض القراءات كنص تفاعلي.</p>
 </details>
-<footer>مُيسّر القراءات مشروع تعليمي لتنظيم مواد القراءات من المصادر المرفقة. حقوق المادة لأصحابها كما وردت في الصفحات الأصلية.</footer>
+<details id="private-index" class="offline-panel import-panel">
+<summary>استيراد فهرس الفرش الخاص</summary>
+<p id="review-import-status" role="status" aria-live="polite">جارٍ التحقق من الحزمة…</p>
+<label for="review-zip">استيراد الفهرس النصي من الحزمة (ZIP)</label>
+<input id="review-zip" type="file" accept=".zip,application/zip">
+<progress id="review-import-progress" hidden aria-label="تقدم الاستيراد"></progress>
+<button type="button" id="review-import-clear" hidden>حذف الحزمة من المتصفح</button>
+</details>
+<footer><section id="telegram-sources" class="telegram-links" aria-labelledby="telegram-title">
+<h2 id="telegram-title">قنوات ملفات الشرح على التليجرام</h2>
+<ul><li><a href="https://t.me/Alraasikhatshatiba" target="_blank" rel="noopener noreferrer">شرح أصول الشاطبية</a></li><li><a href="https://t.me/alraasiktaldora" target="_blank" rel="noopener noreferrer">شرح أصول الدرة</a></li><li><a href="https://t.me/Alraasikhatfaarsh" target="_blank" rel="noopener noreferrer">شرح فرش متني الشاطبية والدرة</a></li><li><a href="https://t.me/imanidlibi" target="_blank" rel="noopener noreferrer">برنامج الراسخات العامة</a></li></ul>
+<p>الروابط كما وردت في الصفحة الثالثة من ملف «المفيد».</p></section>مُيسّر القراءات مشروع تعليمي لتنظيم مواد القراءات من المصادر المرفقة. حقوق المادة لأصحابها كما وردت في الصفحات الأصلية.</footer>
 </body>
 </html>

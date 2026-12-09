@@ -29,21 +29,22 @@
       const manifest = await readJson('content/manifest.json');
       const base = await readJson('content/verses.json');
       const readings = await readJson('content/readings.json');
-      const localData = await readJson('content/local-review/index.json');
-      if (!Array.isArray(manifest.data.sources) || !manifest.data.sources.length || !Array.isArray(base.data) || !base.data.length || !localData || !Array.isArray(localData.data.verses) || !localData.data.verses.length || !localData.data.readings || typeof readings.data !== 'object') throw Error('Missing review data');
+      const localData = await readJson('content/local-review/index.json', true);
+      if (!Array.isArray(manifest.data.sources) || !manifest.data.sources.length || !Array.isArray(base.data) || !base.data.length || (localData && (!Array.isArray(localData.data.verses) || !localData.data.readings)) || typeof readings.data !== 'object') throw Error('Missing review data');
       const cache = await caches.open(name);
       await cache.delete(marker);
-      const files = [manifest,base,readings,localData];
+      const files = [manifest,base,readings,...(localData ? [localData] : [])];
+      if (!localData) await cache.delete(url('content/local-review/index.json'));
       progress.max=files.length;progress.value=0;
       for (const item of files) {
         await cache.put(url(item.path),item.response);
         progress.value++;
       }
-      await cache.put(marker,new Response(JSON.stringify({records:base.data.length+localData.data.verses.filter(v=>!v.pageReview).length,at:new Date().toISOString()})));
+      await cache.put(marker,new Response(JSON.stringify({records:base.data.length+(localData?.data.verses.filter(v=>!v.pageReview).length || 0),at:new Date().toISOString()})));
       message('تم حفظ فهرس القراءات النصي للاستخدام دون اتصال.');
 
     } catch {
-      message('لم يكتمل الحفظ. تحقق من تركيب حزمة المراجعة، واتصال الخادم المحلي ومساحة التخزين، ثم أعد المحاولة.');
+      message('لم يكتمل الحفظ. تحقق من الاتصال ومساحة التخزين، ثم أعد المحاولة.');
     } finally { busy=false; save.disabled=clear.disabled=false; progress.hidden=true; }
   }
   if (!panel) return;
@@ -61,7 +62,7 @@
     const cache=await caches.open(name);
     const stored=await cache.match(marker);
     if(stored){const data=await stored.json();message('توجد نسخة محفوظة. يمكنك تحديثها أو حذفها.');}
-    else message('يمكن حفظ الفهرس النصي بعد استيراد الحزمة الخاصة.');
+    else message('يمكن حفظ الفهرس الحالي للعمل دون إنترنت.');
   }).catch(()=>message('تعذّر تفعيل التشغيل دون اتصال في هذا المتصفح.'));
   save.onclick=download;
   clear.onclick=async()=>{if(busy)return;try{await caches.delete(name);message('حُذفت نسخة الشروح المحفوظة في المتصفح. ملفات جهازك الأصلية لم تتغير.');}catch{message('تعذّر حذف التخزين المحلي.');}};

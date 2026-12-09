@@ -2,6 +2,7 @@
 
 const content = 'content/';
 const main = document.querySelector('main');
+const farshTelegram = 'https://t.me/Alraasikhatfaarsh';
 const sections = {
   farsh: 'المصحف التفاعلي',
   shatibiyyah: 'أصول الشاطبية',
@@ -78,13 +79,15 @@ function titleFor(source) {
     .replace(/\s+من الشاطبية والدرة\s*الراسخات\s*$|\s+الراسخات\s*$/g, '').trim();
 }
 
+const homeOrder = Object.freeze(['farsh', 'shatibiyyah', 'durrah', 'supplements']);
+
 function cover() {
   const hero = el('section', '', { class: 'hero' });
   hero.append(el('h1', 'مُيسّر القراءات'), el('p', 'القراءات العشر بين يديك'));
-  const cards = cardList();
-  for (const [key, title] of Object.entries(sections)) {
-    const card = link('', `#section/${key}`);
-    card.append(el('strong', title), el('div', descriptions[key], { class: 'muted' }));
+  const cards = el('nav', '', { class: 'grid home-grid', 'aria-label': 'أقسام مُيسّر القراءات' });
+  for (const key of homeOrder) {
+    const card = link('', key === 'durrah' ? 'usul-al-durra.html' : key === 'shatibiyyah' ? 'usul-al-shatibiyya.html' : `#section/${key}`);
+    card.append(el('strong', sections[key]), el('div', descriptions[key], { class: 'muted' }));
     cards.append(card);
   }
   main.append(hero, link('افتح الآيات التفاعلية', '#verses', 'button primary'), cards);
@@ -318,7 +321,10 @@ function verseView(verse, index) {
   const provenance = el('p', '', { class: 'verse-source' });
   const source = sources.find(item => item.id === verse.source);
   if (source) provenance.append(el('span', titleFor(source) + ' · ص ' + verse.page));
-  provenance.append(link('العودة إلى الفهرس', '#verses', 'button'));
+  const sourceLinks = el('div', '', { class: 'actions' });
+  sourceLinks.append(link('العودة إلى الفهرس', '#verses', 'button'),
+    el('a', 'قناة شرح الفرش على التليجرام', { href: farshTelegram, target: '_blank', rel: 'noopener noreferrer', class: 'button' }));
+  provenance.append(sourceLinks);
   sheet.append(el('p', verse.pageReview ? 'اضغط عنوان الموضوع لعرض ما توفر من النص.' : fullAyah ? 'اضغط الآية لعرض أوجه القراءة.' : 'اضغط كلمة القراءة لعرض الأوجه والتوجيه. المعروض هو موضع القراءة وليس نص الآية كاملًا.', { class: 'verse-hint' }),
     trigger, panel);
   main.append(sheet, provenance);
@@ -389,13 +395,12 @@ async function loadSources() {
         if (!Array.isArray(local.verses) || !local.readings || typeof local.readings !== 'object') throw new Error('Invalid local data');
         const ids = new Set(verses.map(verse => verse.id));
         const localIds = new Set();
-        const validPath = path => typeof path === 'string' && /^local-review\/[a-zA-Z0-9/_-]+\.webp$/.test(path);
         for (const verse of local.verses) {
           const source = sources.find(item => item.id === verse.source);
           if (!source || !source.pages.some(page => String(page.number) === String(verse.page)) ||
             ids.has(verse.id) || localIds.has(verse.id) || Object.hasOwn(readings, verse.reading) ||
-            !Array.isArray(local.readings[verse.reading]) || !validPath(verse.localExcerpt) ||
-            !Array.isArray(verse.localPages) || !verse.localPages.every(item => validPath(item.image) && source.pages.some(page => String(page.number) === String(item.page)))) throw new Error('Invalid local record');
+            typeof verse.id !== 'string' || typeof verse.word !== 'string' ||
+            !Array.isArray(local.readings[verse.reading]) || local.readings[verse.reading].some(row => !Array.isArray(row) || row.length !== 4 || row.some(value => typeof value !== 'string'))) throw new Error('Invalid local text record');
           localIds.add(verse.id);
         }
         for (const verse of local.verses) {
@@ -422,7 +427,12 @@ async function render() {
   main.replaceChildren();
   const route = location.hash;
   const [kind, id, number] = route.slice(1).split('/');
+  document.body.classList.toggle('is-home', !kind);
   if (!kind) return cover();
+  if (kind === 'section' && (id === 'durrah' || id === 'shatibiyyah')) {
+    location.replace(id === 'durrah' ? 'usul-al-durra.html' : 'usul-al-shatibiyya.html');
+    return;
+  }
   main.append(link('الرئيسية', '#', 'button'));
   const status = el('p', 'جارٍ تحميل فهرس المصادر…', { role: 'status' });
   main.append(status);
