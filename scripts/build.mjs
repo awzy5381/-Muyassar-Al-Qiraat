@@ -12,6 +12,11 @@ for (const filename of ['index.html', 'style.css', 'app.js', 'manifest.webmanife
 }
 if (process.argv.includes('--with-review')) {
     await cp(join(root, 'site', 'content'), outputContent, { recursive: true });
+} else if (process.argv.includes('--vercel-preview') && process.env.VERCEL_ENV === 'preview') {
+    // Only committed basic data; never include private local-review or original PDFs.
+    for (const filename of ['manifest.json', 'verses.json', 'readings.json', 'positions']) {
+        await cp(join(root, 'site', 'content', filename), join(outputContent, filename), { recursive: true });
+    }
 } else {
     await writeFile(join(outputContent, 'manifest.json'), '{"sources":[]}\n');
 }
