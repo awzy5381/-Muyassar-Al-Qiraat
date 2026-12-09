@@ -90,11 +90,24 @@ function cover() {
   main.append(hero, link('افتح الآيات التفاعلية', '#verses', 'button primary'), cards);
 }
 
+let placementIndex = new Map();
+let indexedVerseCount = -1;
 function linkedPositions(source, page) {
-  return verses.filter(verse => verse.source === source.id).flatMap(verse => {
-    const placement = [verse, ...(verse.relatedImages || [])].find(item => String(item.page) === String(page.number));
-    return placement ? [{ ...verse, rect: placement.rect }] : [];
-  });
+  if (indexedVerseCount !== verses.length) {
+    placementIndex = new Map();
+    for (const verse of verses) {
+      const seen = new Set();
+      for (const placement of [verse, ...(verse.relatedImages || []), ...(verse.localPages || [])]) {
+        const key = verse.source + '/' + String(placement.page);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        if (!placementIndex.has(key)) placementIndex.set(key, []);
+        placementIndex.get(key).push({ ...verse, rect: placement.rect });
+      }
+    }
+    indexedVerseCount = verses.length;
+  }
+  return placementIndex.get(source.id + '/' + String(page.number)) || [];
 }
 
 function coverageText(entries) {
@@ -167,48 +180,93 @@ function verseRoute(verse) {
   return '#verse/' + verse.id;
 }
 
-function interactiveIndex() {
-  main.append(el('h1', 'الآيات التفاعلية والمراجعة المصورة'),
-    el('p', 'اختر موضع القراءة أو بطاقة صفحة الشرح. البطاقات المصورة ليست ربطًا مستقلًا لكل كلمة أو آية.'));
+const mushafOrder = 'الفاتحة|البقرة|آل عمران|النساء|المائدة|الأنعام|الأعراف|الأنفال|التوبة|يونس|هود|يوسف|الرعد|إبراهيم|الحجر|النحل|الإسراء|الكهف|مريم|طه|الأنبياء|الحج|المؤمنون|النور|الفرقان|الشعراء|النمل|القصص|العنكبوت|الروم|لقمان|السجدة|الأحزاب|سبأ|فاطر|يس|الصافات|ص|الزمر|غافر|فصلت|الشورى|الزخرف|الدخان|الجاثية|الأحقاف|محمد|الفتح|الحجرات|ق|الذاريات|الطور|النجم|القمر|الرحمن|الواقعة|الحديد|المجادلة|الحشر|الممتحنة|الصف|الجمعة|المنافقون|التغابن|الطلاق|التحريم|الملك|القلم|الحاقة|المعارج|نوح|الجن|المزمل|المدثر|القيامة|الإنسان|المرسلات|النبأ|النازعات|عبس|التكوير|الانفطار|المطففين|الانشقاق|البروج|الطارق|الأعلى|الغاشية|الفجر|البلد|الشمس|الليل|الضحى|الشرح|التين|العلق|القدر|البينة|الزلزلة|العاديات|القارعة|التكاثر|العصر|الهمزة|الفيل|قريش|الماعون|الكوثر|الكافرون|النصر|المسد|الإخلاص|الفلق|الناس'.split('|');
+const surahRank = new Map(mushafOrder.map((name, i) => [normalize(name), i]));
+function ayahNumber(verse) {
+  const match = normalize(verse.reference || '').match(/(?:الاية|اية)\s*(\d+)/);
+  return match ? Number(match[1]) : null;
+}
+function verseOrder(a, b) {
+  return (surahRank.get(normalize(a.surah || '')) ?? 999) -
+    (surahRank.get(normalize(b.surah || '')) ?? 999) ||
+    Number(!!a.pageReview) - Number(!!b.pageReview) ||
+    (ayahNumber(a) ?? 9999) - (ayahNumber(b) ?? 9999) ||
+    Number(a.page) - Number(b.page);
+}
+function verseMatches(verse, query, surah, type, number) {
+  if (surah && verse.surah !== surah) return false;
+  if (type === 'words' && verse.pageReview) return false;
+  if (type === 'pages' && !verse.pageReview) return false;
+  if (number && (verse.pageReview || ayahNumber(verse) !== Number(number))) return false;
+  const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
+  const candidate = normalize([verse.reference, verse.surah, verse.word,
+    ...(readings[verse.reading] || []).map(row => row.slice(0,3).join(' '))].join(' '));
+  return terms.every(term => /^\d+$/.test(term) ? ayahNumber(verse) === Number(term) : candidate.includes(term));
+}
+function interactiveIndex(state) {
+  main.append(el('h1', 'مواضع القراءات'),
+    el('p', 'ابحث بالسورة أو الآية أو الكلمة أو القارئ. اختر الموضع لعرض الأوجه والشاهد من المصدر.'));
   if (localReviewError) main.append(el('p', 'تعذّر تحميل الإضافات المحلية؛ تُعرض المواضع الأساسية فقط.', { role: 'status' }));
-  const label = el('label', 'ابحث بالسورة أو رقم الآية أو كلمة القراءة', { for: 'verse-search' });
-  const input = el('input', '', { id: 'verse-search', type: 'search' });
-  const status = el('p', '', { role: 'status' });
-  const labelType = el('label', 'نوع الموضع', { for: 'verse-type' });
+  const controls = el('div', '', { class: 'search-controls' });
+  function field(labelText, input) {
+    const wrapper = el('div', '', { class: 'search-field' });
+    wrapper.append(el('label', labelText, { for: input.id }), input);
+    controls.append(wrapper);
+  }
+  const input = el('input', '', { id: 'verse-search', type: 'search', placeholder: 'مثال: البقرة ١٧٣ أو ورش', autocomplete: 'off' });
+  const surah = el('select', '', { id: 'verse-surah' });
+  surah.append(el('option', 'جميع السور', { value: '' }));
+  const names = [...new Set(verses.map(verse => verse.surah).filter(Boolean))].sort((a,b) =>
+    (surahRank.get(normalize(a)) ?? 999) - (surahRank.get(normalize(b)) ?? 999) || a.localeCompare(b,'ar'));
+  for (const name of names) surah.append(el('option', name, { value: name }));
+  const number = el('input', '', { id: 'verse-number', type: 'text', inputmode: 'numeric', placeholder: 'رقم الآية' });
   const filter = el('select', '', { id: 'verse-type' });
-  for (const [value, title] of [['all','الكل'],['words','مواضع الآيات'],['pages','بطاقات مراجعة الصفحات']]) filter.append(el('option', title, { value }));
+  for (const [value, title] of [['words','مواضع الآيات'],['pages','بطاقات مراجعة الصفحات'],['all','الكل']]) filter.append(el('option', title, { value }));
+  field('البحث', input); field('السورة', surah); field('رقم الآية', number); field('نوع الموضع', filter);
+  const clear = el('button', 'مسح البحث', { type: 'button', class: 'clear-search' });
+  const status = el('p', '', { role: 'status', 'aria-live': 'polite' });
   const list = cardList();
-  const update = () => {
-    const query = normalize(input.value).trim().split(/\s+/);
-    const matches = verses.filter(verse => {
-      if (filter.value === 'words' && verse.pageReview) return false;
-      if (filter.value === 'pages' && !verse.pageReview) return false;
-      const candidate = normalize([verse.reference, verse.word, verse.id].join(' '));
-      return query.every(term => candidate.includes(term));
-    });
-    list.replaceChildren(...matches.map(verse => {
+  list.classList.add('verse-results');
+  const more = el('button', 'عرض المزيد', { type: 'button', class: 'load-more' });
+  const format = new Intl.NumberFormat('ar');
+  const ordered = verses.slice().sort(verseOrder);
+  input.value = state.query || ''; surah.value = state.surah || '';
+  number.value = state.number || ''; filter.value = state.type || 'words';
+  let limit = state.limit || 36;
+  function update(reset = false) {
+    if (reset) limit = 36;
+    Object.assign(state, { query: input.value, surah: surah.value, number: number.value, type: filter.value, limit });
+    const numeric = normalize(number.value.trim());
+    const validNumber = !numeric || /^[0-9]+$/.test(numeric) && Number(numeric) > 0;
+    number.setAttribute('aria-invalid', String(!validNumber));
+    const matches = validNumber ? ordered.filter(verse => verseMatches(verse, input.value, surah.value, filter.value, numeric)) : [];
+    list.replaceChildren(...matches.slice(0, limit).map(verse => {
       const card = link('', verseRoute(verse));
-      card.append(el('strong', verse.reference + ' · ' + verse.word));
-      if (verse.pageReview) card.append(el('div', 'مراجعة مصورة للصفحة فقط', { class: 'muted' }));
+      card.append(el('span', verse.reference, { class: 'muted result-reference' }), el('strong', verse.word));
+      if (verse.pageReview) card.append(el('div', 'بطاقة مراجعة صفحة', { class: 'muted' }));
       else if (verse.imageOnly) card.append(el('div', 'الأوجه في صورة المصدر', { class: 'muted' }));
       return card;
     }));
-    const format = new Intl.NumberFormat('ar');
     const pages = matches.filter(verse => verse.pageReview).length;
-    status.textContent = !verses.length ? 'تعذّر تحميل الفهرس.' :
-      matches.length ? format.format(matches.length - pages) + ' موضع آية · ' + format.format(pages) + ' بطاقة مراجعة صفحة' : 'لا توجد نتائج مطابقة.';
-  };
-  input.addEventListener('input', update);
-  filter.addEventListener('change', update);
+    status.textContent = !validNumber ? 'أدخل رقم آية صحيحًا.' : !verses.length ? 'تعذّر تحميل الفهرس.' :
+      matches.length ? 'عرض ' + format.format(Math.min(limit,matches.length)) + ' من ' + format.format(matches.length) + ' نتيجة · ' + format.format(matches.length - pages) + ' موضع آية · ' + format.format(pages) + ' بطاقة صفحة' : 'لا توجد نتائج مطابقة.';
+    more.hidden = matches.length <= limit;
+  }
+  for (const element of [input, number]) element.addEventListener('input', () => update(true));
+  for (const element of [surah, filter]) element.addEventListener('change', () => update(true));
+  clear.onclick = () => { input.value = ''; surah.value = ''; number.value = ''; filter.value = 'words'; update(true); input.focus(); };
+  more.onclick = () => { limit += 36; update(); };
   update();
-  main.append(label, input, labelType, filter, status, list);
+  main.append(controls, clear, status, list, more);
 }
 
 function verseView(verse, index) {
   const navigation = el('nav', '', { 'aria-label': 'التنقل بين المواضع' });
   navigation.append(link('فهرس الآيات', '#verses', 'button'));
-  if (verses[index - 1]) navigation.append(link('الموضع السابق', verseRoute(verses[index - 1]), 'button'));
-  if (verses[index + 1]) navigation.append(link('الموضع التالي', verseRoute(verses[index + 1]), 'button'));
+  const sequence = verses.filter(item => item.surah === verse.surah && !!item.pageReview === !!verse.pageReview).sort(verseOrder);
+  const position = sequence.findIndex(item => item.id === verse.id);
+  if (sequence[position - 1]) navigation.append(link('السابق في السورة', verseRoute(sequence[position - 1]), 'button'));
+  if (sequence[position + 1]) navigation.append(link('التالي في السورة', verseRoute(sequence[position + 1]), 'button'));
   main.append(navigation);
   const sheet = el('article', '', { class: 'reading-sheet' });
   const title = el('header', '', { class: 'reading-title' });
@@ -254,15 +312,18 @@ function verseView(verse, index) {
     panel.append(original);
   }
   if (verse.localNote) panel.append(el('p', verse.localNote, { class: 'muted' }));
+  const toggleLabel = el('span', 'عرض أوجه القراءة والشرح', { class: 'reading-toggle-label' });
+  trigger.append(toggleLabel);
   trigger.onclick = () => {
     panel.hidden = !panel.hidden;
     trigger.setAttribute('aria-expanded', String(!panel.hidden));
+    toggleLabel.textContent = panel.hidden ? 'عرض أوجه القراءة والشرح' : 'إخفاء أوجه القراءة والشرح';
   };
   const provenance = el('p', '', { class: 'verse-source' });
   const source = sources.find(item => item.id === verse.source);
   if (source) {
     provenance.append(el('span', titleFor(source) + ' · ص ' + verse.page + ' '));
-    if (verse.pageReview) originalSourceLink(source, { number: verse.page }, provenance);
+    originalSourceLink(source, { number: verse.page }, provenance);
   }
   provenance.append(link('العودة إلى الموضع', '#page/' + verse.source + '/' + verse.page, 'button'));
   sheet.append(el('p', verse.pageReview ? 'اضغط صورة الصفحة لعرض الشرح الأصلي. يمكنك فتح PDF إن كان مثبتًا محليًا.' : verse.localExcerpt ? 'اضغط المقتطف المصوّر من المصدر لعرض الأوجه. هذه مراجعة محلية وليست نص الآية كاملة.' : 'اضغط الآية لعرض أوجه القراءة. النص برواية حفص.', { class: 'verse-hint' }),
@@ -404,7 +465,7 @@ async function render() {
   const state = routeState.get(route) || {};
   routeState.set(route, state);
   if (kind === 'section') return section(id, state);
-  if (kind === 'verses') return interactiveIndex();
+  if (kind === 'verses') return interactiveIndex(state);
   if (kind === 'verse') {
     const index = verses.findIndex(verse => verse.id === id);
     return index < 0 ? missing() : verseView(verses[index], index);
