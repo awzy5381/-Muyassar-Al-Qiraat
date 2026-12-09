@@ -78,17 +78,17 @@ function Reader() {
       const value=privateIndex.fromZip(await pickedFile.bytes(),content);
       const raw=JSON.stringify(value);
       if(raw.length*3>privateIndex.LIMIT)throw Error('الفهرس كبير جدًا.');
-      saved.write(raw);
+      await saved.write(raw);
       setData(value);setLoading(true);setFailed(false);bump(x=>x+1);
       Alert.alert('تم الاستيراد','حُفظ فهرس الفرش على هذا الجهاز فقط.');
     }catch(error){Alert.alert('تعذّر الاستيراد',error instanceof Error?error.message:'اختر حزمة فهرس نصية صحيحة.');}
-    finally{try{if(pickedFile?.exists&&pickedFile.uri.startsWith(Paths.cache.uri))pickedFile.delete();}catch{}busy.current=false;}
+    finally{try{if(pickedFile?.exists&&pickedFile.uri.startsWith(Paths.cache.uri))await pickedFile.delete();}catch{}busy.current=false;}
   }
   function clear(){
     if(busy.current)return;
     Alert.alert('حذف الفهرس الخاص؟','يبقى المحتوى الأساسي في التطبيق، ولا يتغير ملفك الأصلي.',[
-      {text:'إلغاء',style:'cancel'},{text:'حذف',style:'destructive',onPress:()=>{
-        try{if(saved.exists)saved.delete();setData(null);setLoading(true);setFailed(false);bump(x=>x+1);}
+      {text:'إلغاء',style:'cancel'},{text:'حذف',style:'destructive',onPress:async()=>{
+        try{if(saved.exists)await saved.delete();setData(null);setLoading(true);setFailed(false);bump(x=>x+1);}
         catch{Alert.alert('تعذّر حذف الفهرس');}
       }}
     ]);
