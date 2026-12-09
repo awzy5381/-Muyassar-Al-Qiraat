@@ -1,0 +1,371 @@
+{
+  "version": "V36",
+  "previous_version": "V35",
+  "records": 1719,
+  "reviewed_source_pages": 18,
+  "reviewed_records": 34,
+  "new_guidance_rows": 31,
+  "records_with_filled_fields": 12,
+  "partially_filled_records": 4,
+  "held_records": 18,
+  "missing_before": 324,
+  "missing_after": 312,
+  "review": [
+    {
+      "id": "local-tawba-33-51-turji",
+      "source_pages": [
+        "manifest:4d8d328c513030be/page-23"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "الصفحة تعلل مرجؤون ومرجون تحديدًا، فنقل الأصل اللغوي المشترك فقط، دون إعلال اسم المفعول إلى الفعل. رقم الآية المطبوع في المصدر مختلف عن رقم الفهرس؛ لم يغيّر رقم الفهرس."
+    },
+    {
+      "id": "local-tawba-9-83-maiya-abada",
+      "source_pages": [
+        "manifest:4d8d328c513030be/page-32"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الجدول يذكر القراء والحكم والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-tawba-9-83-maiya-aduwwan",
+      "source_pages": [
+        "manifest:4d8d328c513030be/page-32"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الجدول يذكر القراء والحكم والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-imran-42-23-yubashshir",
+      "source_pages": [
+        "manifest:9919ab9d3d7a68c4/page-23",
+        "manifest:9919ab9d3d7a68c4/page-24"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "الصفحة 23 توضح أصل التخفيف والتثقيل؛ اقتصر النقل على المعنى اللغوي المشترك، دون تغيير الأوجه أو القراء."
+    },
+    {
+      "id": "local-imran-9-21-bashshir",
+      "source_pages": [
+        "manifest:9919ab9d3d7a68c4/page-23",
+        "manifest:9919ab9d3d7a68c4/page-25"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "الصفحة 23 توضح أصل التخفيف والتثقيل؛ اقتصر النقل على المعنى اللغوي المشترك، دون تغيير الأوجه أو القراء."
+    },
+    {
+      "id": "local-imran-19-7-bashshir",
+      "source_pages": [
+        "manifest:9919ab9d3d7a68c4/page-23",
+        "manifest:9919ab9d3d7a68c4/page-25"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "الصفحة 23 توضح أصل التخفيف والتثقيل؛ اقتصر النقل على المعنى اللغوي المشترك، دون تغيير الأوجه أو القراء."
+    },
+    {
+      "id": "local-imran-19-97-bashshir",
+      "source_pages": [
+        "manifest:9919ab9d3d7a68c4/page-23",
+        "manifest:9919ab9d3d7a68c4/page-25"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "الصفحة 23 توضح أصل التخفيف والتثقيل؛ اقتصر النقل على المعنى اللغوي المشترك، دون تغيير الأوجه أو القراء."
+    },
+    {
+      "id": "local-imran-15-53-bashshir",
+      "source_pages": [
+        "manifest:9919ab9d3d7a68c4/page-23",
+        "manifest:9919ab9d3d7a68c4/page-25"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "الصفحة 23 توضح أصل التخفيف والتثقيل؛ اقتصر النقل على المعنى اللغوي المشترك، دون تغيير الأوجه أو القراء."
+    },
+    {
+      "id": "local-yunus-10-1-ra",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تذكر توجيه الإمالة الكبرى والفتح الموجودين بالفعل، ولا تعلل التقليل أو السكت تعليلًا مستقلًا."
+    },
+    {
+      "id": "local-yunus-11-1-ra",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تذكر توجيه الإمالة الكبرى والفتح الموجودين بالفعل، ولا تعلل التقليل أو السكت تعليلًا مستقلًا."
+    },
+    {
+      "id": "local-yunus-12-1-ra",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تذكر توجيه الإمالة الكبرى والفتح الموجودين بالفعل، ولا تعلل التقليل أو السكت تعليلًا مستقلًا."
+    },
+    {
+      "id": "local-yunus-13-1-ra",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تذكر توجيه الإمالة الكبرى والفتح الموجودين بالفعل، ولا تعلل التقليل أو السكت تعليلًا مستقلًا."
+    },
+    {
+      "id": "local-yunus-14-1-ra",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تذكر توجيه الإمالة الكبرى والفتح الموجودين بالفعل، ولا تعلل التقليل أو السكت تعليلًا مستقلًا."
+    },
+    {
+      "id": "local-yunus-15-1-ra",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تذكر توجيه الإمالة الكبرى والفتح الموجودين بالفعل، ولا تعلل التقليل أو السكت تعليلًا مستقلًا."
+    },
+    {
+      "id": "local-yunus-20-1-ta",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2",
+        "manifest:c951f029b10e3968/page-3"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "جدول الموضع لا يتضمن تعليلًا منفردًا؛ نقل التوجيه العام لحروف التهجي من الصفحة 2 مع التصريح بذلك."
+    },
+    {
+      "id": "local-yunus-26-1-ta",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2",
+        "manifest:c951f029b10e3968/page-3"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "جدول الموضع لا يتضمن تعليلًا منفردًا؛ نقل التوجيه العام لحروف التهجي من الصفحة 2 مع التصريح بذلك."
+    },
+    {
+      "id": "local-yunus-27-1-ta",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2",
+        "manifest:c951f029b10e3968/page-3"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "جدول الموضع لا يتضمن تعليلًا منفردًا؛ نقل التوجيه العام لحروف التهجي من الصفحة 2 مع التصريح بذلك."
+    },
+    {
+      "id": "local-yunus-28-1-ta",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2",
+        "manifest:c951f029b10e3968/page-3"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "جدول الموضع لا يتضمن تعليلًا منفردًا؛ نقل التوجيه العام لحروف التهجي من الصفحة 2 مع التصريح بذلك."
+    },
+    {
+      "id": "local-yunus-36-1-ya",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2",
+        "manifest:c951f029b10e3968/page-3"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "جدول الموضع لا يتضمن تعليلًا منفردًا؛ نقل التوجيه العام لحروف التهجي من الصفحة 2 مع التصريح بذلك."
+    },
+    {
+      "id": "local-yunus-20-1-ha",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2",
+        "manifest:c951f029b10e3968/page-6"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "جدول الموضع لا يتضمن تعليلًا منفردًا؛ نقل التوجيه العام لحروف التهجي من الصفحة 2 مع التصريح بذلك."
+    },
+    {
+      "id": "local-yunus-19-1-ya",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2",
+        "manifest:c951f029b10e3968/page-4"
+      ],
+      "status": "partial",
+      "empty_before": 3,
+      "empty_after": 1,
+      "note": "اقتصر على التوجيه العام للإمالة والفتح؛ ترك التقليل فارغًا لغياب التعليل المستقل. لم يعدل تصنيف القراء المطبوع."
+    },
+    {
+      "id": "local-yunus-19-1-ha",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2",
+        "manifest:c951f029b10e3968/page-5"
+      ],
+      "status": "partial",
+      "empty_before": 3,
+      "empty_after": 1,
+      "note": "اقتصر على التوجيه العام للإمالة والفتح؛ ترك التقليل فارغًا لغياب التعليل المستقل. لم يعدل تصنيف القراء المطبوع."
+    },
+    {
+      "id": "local-page-c951f029b10e3968-7",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-2",
+        "manifest:c951f029b10e3968/page-7"
+      ],
+      "status": "partial",
+      "empty_before": 3,
+      "empty_after": 1,
+      "note": "اقتصر على التوجيه العام للإمالة والفتح؛ ترك التقليل فارغًا لغياب التعليل المستقل. لم يعدل تصنيف القراء المطبوع."
+    },
+    {
+      "id": "local-yunus-10-16-adrakum-ra",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-8"
+      ],
+      "status": "held",
+      "empty_before": 4,
+      "empty_after": 4,
+      "note": "جدول الوجوه دون تعليل؛ كلمة أدراكم ليست من حروف التهجي، فلا يعمم عليها توجيه صفحة 2."
+    },
+    {
+      "id": "local-yunus-75-1-la-uqsim",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-15",
+        "manifest:c951f029b10e3968/page-16"
+      ],
+      "status": "partial",
+      "empty_before": 2,
+      "empty_after": 1,
+      "note": "أثبت المثال المذكور ص15 للوجه بالألف فقط؛ لم يعمم التعليل الخاص بأدراكم على الوجه بالقصر."
+    },
+    {
+      "id": "local-yunus-30-40-yushrikun",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-17"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الجدول يثبت الوجهين في هذه المواضع، لكن التعليل المطبوع متعلق بسياق يونس 18؛ لم يعمم السياق على الروم والنحل."
+    },
+    {
+      "id": "local-yunus-16-1-yushrikun",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-17"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الجدول يثبت الوجهين في هذه المواضع، لكن التعليل المطبوع متعلق بسياق يونس 18؛ لم يعمم السياق على الروم والنحل."
+    },
+    {
+      "id": "local-yunus-16-3-yushrikun",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-17"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الجدول يثبت الوجهين في هذه المواضع، لكن التعليل المطبوع متعلق بسياق يونس 18؛ لم يعمم السياق على الروم والنحل."
+    },
+    {
+      "id": "local-yunus-10-87-tabawwaa",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-32"
+      ],
+      "status": "held",
+      "empty_before": 1,
+      "empty_after": 1,
+      "note": "المصدر يثبت تحقيق الهمزة عند حفص ويرد وجه الإبدال، وهو مثبت بالفعل في وصف الوجه. لا تعليل لغوي مستقل إضافي."
+    },
+    {
+      "id": "local-yunus-10-15-li-an",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-38"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل؛ عناوين بعض الجداول فيها خطأ طباعي باسم السورة."
+    },
+    {
+      "id": "local-yunus-10-15-inni-akhaf",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-38"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل؛ عناوين بعض الجداول فيها خطأ طباعي باسم السورة."
+    },
+    {
+      "id": "local-yunus-10-15-nafsi-in",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-38"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل؛ عناوين بعض الجداول فيها خطأ طباعي باسم السورة."
+    },
+    {
+      "id": "local-yunus-10-53-rabbi-innahu",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-38"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل؛ عناوين بعض الجداول فيها خطأ طباعي باسم السورة."
+    },
+    {
+      "id": "local-yunus-10-72-ajri",
+      "source_pages": [
+        "manifest:c951f029b10e3968/page-39"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل؛ عناوين بعض الجداول فيها خطأ طباعي باسم السورة."
+    }
+  ],
+  "limits": "من ملفات فرش التوبة ويونس وآل عمران الأصلية فقط. التوجيه العام لحروف التهجي مميز عن التوجيه الخاص بكل موضع. لم يتغير أي وجه أو قارئ أو توجيه سابق. بقيت المواضع التي لا تتضمن تعليلًا مستقلًا فارغة، بما فيها التقليل والسكت وياءات الإضافة. لوحظت أخطاء طباعية في بعض أرقام الآيات وعناوين الجداول، ولم تعدل الأرقام أو القراء في هذه الدفعة. إكمال الحقول لا يعني اكتمال المراجعة العلمية."
+}
