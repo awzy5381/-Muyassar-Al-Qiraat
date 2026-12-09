@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "مُيسّر القراءات",
+  "short_name": "ميسّر القراءات",
+  "description": "واجهة محلية لدراسة القراءات العشر من ملفات الشرح",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7ee",
+  "theme_color": "#143b30",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
