@@ -1,0 +1,544 @@
+{
+  "version": "V37",
+  "previous_version": "V36",
+  "records": 1719,
+  "reviewed_source_pages": 24,
+  "reviewed_records": 52,
+  "new_guidance_rows": 5,
+  "records_with_filled_fields": 4,
+  "held_records": 48,
+  "missing_before": 312,
+  "missing_after": 308,
+  "review": [
+    {
+      "id": "local-hud-31-17-bunayya",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-8",
+        "manifest:6d2074773243d3bb/page-9"
+      ],
+      "status": "held",
+      "empty_before": 1,
+      "empty_after": 1,
+      "note": "الصفحة 9 تعلل الفتح والكسر الموجودين سابقًا، ولا تعلل التخفيف والإسكان استقلالًا."
+    },
+    {
+      "id": "local-hud-31-13-bunayya",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-8",
+        "manifest:6d2074773243d3bb/page-9"
+      ],
+      "status": "held",
+      "empty_before": 1,
+      "empty_after": 1,
+      "note": "الصفحة 9 تعلل الفتح والكسر الموجودين سابقًا، ولا تعلل التخفيف والإسكان استقلالًا."
+    },
+    {
+      "id": "local-hud-70-11-yawmaidh",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-13",
+        "manifest:6d2074773243d3bb/page-14"
+      ],
+      "status": "fields_filled_scope_limited",
+      "empty_before": 1,
+      "empty_after": 0,
+      "note": "اقتصر على أصل الإعراب المشترك؛ تعليل الخفض بإضافة خزي في الصفحة 14 خاص بآية هود."
+    },
+    {
+      "id": "local-hud-27-89-faza",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-13",
+        "manifest:6d2074773243d3bb/page-14"
+      ],
+      "status": "fields_filled_scope_limited",
+      "empty_before": 1,
+      "empty_after": 0,
+      "note": "اقتصر على أصل الإعراب؛ لم ينقل تعليل إضافة خزي من سياق هود إلى النمل، ولم يضف تعليلًا غير مذكور لحذف التنوين."
+    },
+    {
+      "id": "local-hud-86-4-lamma",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-24",
+        "manifest:6d2074773243d3bb/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تثبت الوجه؛ تعليل الصفحة 27 مرتبط بتركيب آية هود 111، فلم ينقل إلى تركيب آخر بغير نص مطابق."
+    },
+    {
+      "id": "local-hud-36-32-lamma",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-25",
+        "manifest:6d2074773243d3bb/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تثبت الوجه؛ تعليل الصفحة 27 مرتبط بتركيب آية هود 111، فلم ينقل إلى تركيب آخر بغير نص مطابق."
+    },
+    {
+      "id": "local-hud-43-35-lamma",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-26",
+        "manifest:6d2074773243d3bb/page-27"
+      ],
+      "status": "held",
+      "empty_before": 3,
+      "empty_after": 3,
+      "note": "الصفحة تثبت الوجه؛ تعليل الصفحة 27 مرتبط بتركيب آية هود 111، فلم ينقل إلى تركيب آخر بغير نص مطابق."
+    },
+    {
+      "id": "local-hud-27-93-tamalun",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-31"
+      ],
+      "status": "fields_filled_scope_limited",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "نقل المعنى العام للخطاب والغيبة دون تعميم الاستشهاد بسياق هود على النمل."
+    },
+    {
+      "id": "local-hud-11-10-anni",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-32"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-31-inni-idha",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-32"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-34-nushi",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-32"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-78-dayfi",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-32"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-29-lakinni",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-33"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-84-inni-ara",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-33"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-51-fatarani",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-33"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-92-rahti",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-34"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-29-ajri",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-34"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-51-ajri",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-34"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-88-tawfiqi",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-35"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-54-ushhid",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-35"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-3-akhaf",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-36"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-26-akhaf",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-36"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-84-akhaf",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-36"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-46-aizuka",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-36"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-47-audhu",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-36"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-hud-11-89-shiqaqi",
+      "source_pages": [
+        "manifest:6d2074773243d3bb/page-36"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-4-abat-waqf",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-2",
+        "manifest:539e71adbb1f7221/page-3"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة 2 تعلل الفتح والكسر وصلًا، والصفحة 3 تعرض الوقف بالهاء أو التاء بلا تعليل مستقل."
+    },
+    {
+      "id": "local-yusuf-12-100-abat-waqf",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-2",
+        "manifest:539e71adbb1f7221/page-3"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة 2 تعلل الفتح والكسر وصلًا، والصفحة 3 تعرض الوقف بالهاء أو التاء بلا تعليل مستقل."
+    },
+    {
+      "id": "local-yusuf-12-23-hayta",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-10"
+      ],
+      "status": "fields_filled_scope_limited",
+      "empty_before": 1,
+      "empty_after": 0,
+      "note": "الحقل يتضمن وجه الفتح فقط؛ الصفحة لا تفصل توجيه الضم مع الهمز، ولذلك لا يعد اكتمالًا علميًا للوجه المركب."
+    },
+    {
+      "id": "local-yusuf-19-51-mukhlasa",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-11"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تثبت ضبط اللام وأسماء القراء دون تعليل مستقل."
+    },
+    {
+      "id": "local-yusuf-12-24-mukhlasin",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-11"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تثبت ضبط اللام وأسماء القراء دون تعليل مستقل."
+    },
+    {
+      "id": "local-yusuf-12-23-rabbi-ahsan",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-43-inni-ara",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-36-arani-asir",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-36-arani-ahmil",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-69-inni-ana",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-86-inni-alam",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-96-inni-alam",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-80-abi-aw",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-27"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-53-nafsi-in",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-28"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-37-rabbi-inni",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-28"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-98-rabbi-innahu",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-28"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-100-bi-idh",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-28"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-108-sabili",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-28"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-36-inni-arani",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-29"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-80-li-abi",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-29"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-86-huzni",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-29"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-38-abai",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-30"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-100-ikhwati",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-30"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-13-yahzununi",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-31"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-46-laalli",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-31"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    },
+    {
+      "id": "local-yusuf-12-59-anni-ufi",
+      "source_pages": [
+        "manifest:539e71adbb1f7221/page-32"
+      ],
+      "status": "held",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون توجيه مستقل."
+    }
+  ],
+  "limits": "مراجعة بصرية للصفحات المشار إليها من ملفي هود ويوسف المستخرجين من الأرشيف الأصلي. لا تعديل للقراء أو الأوجه أو التوجيهات السابقة. لا تعميم لتعليل نحوي متعلق بسياق مختلف. موضع هئت يتضمن تعليل الفتح فقط في الحقل المشترك. حقول ياءات الإضافة بقيت فارغة لأن الجداول لا تذكر تعليلًا مستقلاً. الإحصاء يخص اكتمال الحقول لا الاعتماد العلمي."
+}
