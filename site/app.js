@@ -2,6 +2,7 @@
 
 const content = 'content/';
 const main = document.querySelector('main');
+const farshTelegram = 'https://t.me/Alraasikhatfaarsh';
 const sections = {
   farsh: 'المصحف التفاعلي',
   shatibiyyah: 'أصول الشاطبية',
@@ -80,9 +81,10 @@ function titleFor(source) {
 function cover() {
   const hero = el('section', '', { class: 'hero' });
   hero.append(el('h1', 'مُيسّر القراءات'), el('p', 'القراءات العشر بين يديك'));
-  const cards = cardList();
-  for (const [key, title] of Object.entries(sections)) {
-    const card = link('', `#section/${key}`);
+  const cards = el('nav', '', { class: 'grid home-grid', 'aria-label': 'أقسام مُيسّر القراءات' });
+  for (const key of ['farsh', 'shatibiyyah', 'durrah', 'supplements']) {
+    const title = sections[key];
+    const card = link('', key === 'durrah' ? 'usul-al-durra.html' : key === 'shatibiyyah' ? 'usul-al-shatibiyya.html' : `#section/${key}`);
     card.append(el('strong', title), el('div', descriptions[key], { class: 'muted' }));
     cards.append(card);
   }
@@ -316,7 +318,7 @@ function verseView(verse, index) {
   const provenance = el('p', '', { class: 'verse-source' });
   const source = sources.find(item => item.id === verse.source);
   if (source) provenance.append(el('span', titleFor(source) + ' · ص ' + verse.page));
-  provenance.append(link('العودة إلى الفهرس', '#verses', 'button'));
+  provenance.append(link('العودة إلى الفهرس', '#verses', 'button'), el('a', 'قناة شرح الفرش على التليجرام', { href: farshTelegram, target: '_blank', rel: 'noopener noreferrer', class: 'button' }));
   sheet.append(el('p', verse.pageReview ? 'اضغط عنوان الموضوع لعرض ما توفر من النص.' : fullAyah ? 'اضغط الآية لعرض أوجه القراءة.' : 'اضغط كلمة القراءة لعرض الأوجه والتوجيه. المعروض هو موضع القراءة وليس نص الآية كاملًا.', { class: 'verse-hint' }),
     trigger, panel);
   main.append(sheet, provenance);
@@ -394,7 +396,12 @@ async function render() {
   main.replaceChildren();
   const route = location.hash;
   const [kind, id, number] = route.slice(1).split('/');
+  document.body.classList.toggle('is-home', !kind);
   if (!kind) return cover();
+  if (kind === 'section' && (id === 'durrah' || id === 'shatibiyyah')) {
+    location.replace(id === 'durrah' ? 'usul-al-durra.html' : 'usul-al-shatibiyya.html');
+    return;
+  }
   main.append(link('الرئيسية', '#', 'button'));
   const status = el('p', 'جارٍ تحميل فهرس المصادر…', { role: 'status' });
   main.append(status);
