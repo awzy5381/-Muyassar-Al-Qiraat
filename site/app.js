@@ -456,6 +456,91 @@ const reviewedPerformanceNotes = Object.freeze({
   },
 });
 
+// Exact exceptions named in the supplied Shatibiyya chapter, pages 6 and 22.
+const hishamExceptions = [
+  {
+    "id": "local-usul-maryam-19-66-hisham",
+    "surah": "مريم",
+    "number": "٦٦",
+    "word": "أئذا",
+    "aliases": [
+      "إذا"
+    ],
+    "both": false
+  },
+  {
+    "id": "local-usul-araf-7-113-hisham",
+    "surah": "الأعراف",
+    "number": "١١٣",
+    "word": "أئن لنا",
+    "aliases": [
+      "إن لنا"
+    ],
+    "both": false
+  },
+  {
+    "id": "local-usul-shuara-26-41-hisham",
+    "surah": "الشعراء",
+    "number": "٤١",
+    "word": "أئن لنا",
+    "aliases": [
+      "إن لنا"
+    ],
+    "both": false
+  },
+  {
+    "id": "local-usul-saffat-37-52-hisham",
+    "surah": "الصافات",
+    "number": "٥٢",
+    "word": "أئنك",
+    "aliases": [
+      "إنك"
+    ],
+    "both": false
+  },
+  {
+    "id": "local-usul-saffat-37-86-hisham",
+    "surah": "الصافات",
+    "number": "٨٦",
+    "word": "أئفكًا",
+    "aliases": [],
+    "both": false
+  },
+  {
+    "id": "local-usul-fussilat-41-9-hisham",
+    "surah": "فصلت",
+    "number": "٩",
+    "word": "أئنكم",
+    "aliases": [
+      "إنكم"
+    ],
+    "both": true
+  }
+];
+const hishamSourceLink = 'usul-al-shatibiyya.html#hamz-one-7';
+
+function hishamExceptionFor(verse) {
+  if (verse.pageReview) return null;
+  const word = normalize(verse.word || '');
+  return hishamExceptions.find(entry =>
+    normalize(entry.surah) === normalize(verse.surah || '') &&
+    Number(normalize(entry.number)) === ayahNumber(verse) &&
+    [entry.word, ...entry.aliases].some(form => normalize(form) === word)) || null;
+}
+
+function addMissingHishamExamples() {
+  const covered = new Set(verses.map(verse => hishamExceptionFor(verse)?.id).filter(Boolean));
+  for (const entry of hishamExceptions) {
+    if (covered.has(entry.id) || Object.hasOwn(readings, entry.id)) continue;
+    const localNote = 'هذه البطاقة توثّق أداء هشام فقط؛ وليست جدولًا لجميع القرّاء.';
+    verses.push({ id: entry.id, surah: entry.surah, reference: entry.surah + ' · الآية ' + entry.number,
+      word: entry.word, reading: entry.id, localNote });
+    readings[entry.id] = [[entry.word,
+      entry.both ? 'تحقيق الثانية أو تسهيلها، كلاهما مع الإدخال' : 'تحقيق الهمزة الثانية المكسورة مع الإدخال فقط',
+      'هشام', '']];
+  }
+}
+
 function applyReviewedFarsh() {
   verses = verses.filter(verse => !reviewedVerseAliases.has(verse.id));
   const byId = new Map(verses.map(verse => [verse.id, verse]));
@@ -824,9 +909,19 @@ function verseView(verse, index) {
     details.append(bibliography);
     panel.append(details);
   }
+  const exception = hishamExceptionFor(verse);
+  if (exception) {
+    const detail = el('section', '', { class: 'reading-guidance reading-performance' });
+    detail.append(el('h3', 'أداء هشام'),
+      el('p', exception.both
+        ? 'لهشام في هذا الموضع وجهان: تحقيق الثانية أو تسهيلها، كلاهما مع الإدخال، والتسهيل مقدّم في الشرح.'
+        : 'يحقّق هشام الهمزة الثانية المكسورة مع الإدخال فقط في هذا الموضع.'),
+      link('استثناءات هشام في باب الهمزتين من كلمة · ص ٦ و٢٢', hishamSourceLink, 'muted'));
+    panel.append(detail);
+  }
   const facesShown = readings[verse.reading] || [];
   const missingCount = facesShown.filter((row) => !row[3]?.trim()).length;
-  if (!verse.pageReview && missingCount) {
+  if (!verse.pageReview && missingCount && exception?.id !== verse.id) {
     panel.append(el('p', missingCount === facesShown.length ?
       'الأوجه معروضة كما في الجدول، ولا يوجد لها توجيه معتمد في هذه البطاقة.' :
       'بعض الأوجه معروضة دون توجيه معتمد في هذه البطاقة.',
@@ -952,6 +1047,7 @@ async function loadSources() {
       } else if (localResponse.status !== 404) throw new Error('Local data unavailable');
     } catch { localReviewError = true; }
     applyReviewedFarsh();
+    addMissingHishamExamples();
   } catch {
     sourceError = true;
   }
