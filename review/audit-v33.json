@@ -1,0 +1,186 @@
+{
+  "version": "V33",
+  "previous_version": "V32",
+  "records": 1719,
+  "reviewed_source_pages": 16,
+  "visually_checked_guidance_pages": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    37,
+    39,
+    41,
+    43,
+    44,
+    46
+  ],
+  "reviewed_records": 15,
+  "new_guidance_rows": 31,
+  "records_completed": 15,
+  "missing_before": 377,
+  "missing_after": 362,
+  "review": [
+    {
+      "id": "local-araf-7-127-sanaqtul",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-31"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 694–695"
+    },
+    {
+      "id": "local-araf-7-141-yaqtulun",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-32"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 694–695؛ د: 115"
+    },
+    {
+      "id": "local-araf-7-137-yarishun",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-33"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 695"
+    },
+    {
+      "id": "local-araf-16-68-yarishun",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-33"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 695"
+    },
+    {
+      "id": "local-araf-7-138-yakifun",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-34"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 696"
+    },
+    {
+      "id": "local-araf-7-141-anjakum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-35"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 696"
+    },
+    {
+      "id": "local-araf-7-143-dakka",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-36",
+        "manifest:d533487f725a1c52/page-37"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 697"
+    },
+    {
+      "id": "local-araf-18-98-dakka",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-36",
+        "manifest:d533487f725a1c52/page-37"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 697",
+      "note": "اقتصر النقل على التوجيه اللغوي المشترك، دون تعميم التعليل الخاص بالجبل في الأعراف."
+    },
+    {
+      "id": "local-araf-7-144-risalati",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-38",
+        "manifest:d533487f725a1c52/page-39"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 698؛ د: 116"
+    },
+    {
+      "id": "local-araf-7-146-rushd",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-40",
+        "manifest:d533487f725a1c52/page-41"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 698–699"
+    },
+    {
+      "id": "local-araf-18-66-rushda",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-40",
+        "manifest:d533487f725a1c52/page-41"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 698–699"
+    },
+    {
+      "id": "local-araf-7-148-huliyy",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-42",
+        "manifest:d533487f725a1c52/page-43"
+      ],
+      "status": "completed",
+      "empty_before": 3,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 699؛ د: 116"
+    },
+    {
+      "id": "local-araf-7-149-yarhamna",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-44"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 700"
+    },
+    {
+      "id": "local-araf-7-150-ibna-umm",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-45",
+        "manifest:d533487f725a1c52/page-46"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 701"
+    },
+    {
+      "id": "local-araf-20-94-ibna-umm",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-45",
+        "manifest:d533487f725a1c52/page-46"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 701"
+    }
+  ],
+  "limits": "من ملف فرش الأعراف ص31–46 فقط: النص المستخرج للصفحات كلها، ومطابقة بصرية لصفحات التوجيه الإحدى عشرة. اقتصر توجيه دكاء في الكهف على المشترك اللغوي. لم تتغير الأوجه أو القراء أو التوجيهات السابقة. الأرقام تخص السجلات ذات حقول التوجيه الفارغة ولا تعني اكتمال المراجعة العلمية."
+}
