@@ -3,7 +3,7 @@
     "name": "MuyassarAlQiraat",
     "slug": "muyassar-al-qiraat",
     "scheme": "muyassar-qiraat",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "platforms": [
       "ios",
       "android"
@@ -16,6 +16,10 @@
       "supportsTablet": true,
       "infoPlist": {
         "CFBundleDisplayName": "مُيسّر القراءات"
+      },
+      "buildNumber": "2",
+      "config": {
+        "usesNonExemptEncryption": false
       }
     },
     "android": {
