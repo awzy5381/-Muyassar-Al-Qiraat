@@ -167,3 +167,17 @@ nav .button,.verse-source .button{min-height:44px;display:inline-flex;align-item
 .offline-panel progress{display:block;width:100%;height:1rem;margin-bottom:1rem;accent-color:#143b30}
 
 .import-panel{background:var(--white);border:1px solid var(--border);border-radius:.85rem;margin:1rem auto 0}.import-panel h2{font-size:1.1rem}.import-panel input{margin-bottom:.3rem}.import-panel progress{width:100%}
+
+/* Compact mobile reading view */
+@media (max-width: 600px) {
+  :root { font-size: 16px; }
+  main, footer { width: min(100% - 1.25rem, 66rem); }
+  main { padding-block: 1rem 2rem; }
+  .hero { padding-block: .8rem 1.25rem; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
+  .reading-sheet { padding: .75rem; }
+  .reading-face, .reading-guidance { padding: .8rem; }
+  .reading-face h3 { margin-bottom: .65rem; }
+  nav .button { padding: .4rem .65rem; }
+  .ayah { font-size: 1.3rem; line-height: 1.95; }
+}
