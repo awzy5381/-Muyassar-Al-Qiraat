@@ -4,33 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#143b30">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>مُيسّر القراءات</title>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
-<script src="pwa.js" defer></script>
-<script src="review-import.js" defer></script>
 </head>
 <body>
 <header><a href="#">مُيسّر القراءات</a></header>
-<section class="offline-panel import-panel" aria-label="النسخة الكاملة الخاصة">
-<h2>النسخة الكاملة الخاصة</h2>
-<p id="review-import-status" role="status" aria-live="polite">جارٍ التحقق من الحزمة…</p>
-<label for="review-zip">استيراد الفهرس النصي من الحزمة (ZIP)</label>
-<input id="review-zip" type="file" accept=".zip,application/zip">
-<progress id="review-import-progress" hidden aria-label="تقدم الاستيراد"></progress>
-<button type="button" id="review-import-clear" hidden>حذف الحزمة من المتصفح</button>
-</section>
 <main id="main" tabindex="-1"></main>
-<details id="offline-panel" class="offline-panel" hidden>
-<summary>تثبيت التطبيق والتشغيل دون إنترنت</summary>
-<p id="offline-status" role="status" aria-live="polite">جارٍ التحقق من دعم المتصفح…</p>
-<p class="muted">على iPhone: افتح الموقع في Safari ثم المشاركة ← إضافة إلى الشاشة الرئيسية. يجب استخدام عنوان آمن يدعمه المتصفح. النسخة المحلية تخص الجهاز الذي يشغّلها.</p>
-<progress id="offline-progress" hidden aria-label="تقدم حفظ المحتوى النصي"></progress>
-<div class="actions"><button id="install-app" type="button" hidden>تثبيت التطبيق</button><button id="offline-save" type="button" hidden>حفظ الشروح دون إنترنت</button><button id="offline-clear" type="button" hidden>حذف النسخة المحفوظة</button></div>
-<p class="muted">لا تُرسل الملفات إلى أي خدمة خارجية. قد يحذف المتصفح التخزين المحلي عند نقص المساحة. تُعرض القراءات كنص تفاعلي.</p>
-</details>
 <footer>مُيسّر القراءات مشروع تعليمي لتنظيم مواد القراءات من المصادر المرفقة. حقوق المادة لأصحابها كما وردت في الصفحات الأصلية.</footer>
 </body>
 </html>
