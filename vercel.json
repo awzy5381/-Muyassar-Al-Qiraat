@@ -1,5 +1,10 @@
 {
   "framework": null,
   "buildCommand": "node scripts/build.mjs --vercel-preview",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "expo-mobile": false
+    }
+  }
 }

@@ -1,0 +1,24 @@
+{
+  "name":"muyassar-mobile",
+  "version":"0.1.0",
+  "private":true,
+  "main":"index.js",
+  "scripts":{
+    "prepare:content":"node scripts/prepare-content.mjs",
+    "postinstall":"npm run prepare:content",
+    "start":"npm run prepare:content && expo start --go",
+    "check":"node --test scripts/*.test.cjs",
+    "export:mobile":"npm run prepare:content && expo export --platform ios --platform android"
+  },
+  "dependencies":{
+    "expo":"~58.1.2",
+    "expo-document-picker":"~58.0.5",
+    "expo-file-system":"~58.0.17",
+    "expo-status-bar":"~58.0.6",
+    "fflate":"0.8.2",
+    "react":"19.3.0",
+    "react-native":"0.88.2",
+    "react-native-safe-area-context":"~5.11.1",
+    "react-native-webview":"14.0.1"
+  }
+}

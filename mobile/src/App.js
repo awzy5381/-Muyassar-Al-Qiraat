@@ -1,0 +1,129 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Alert, BackHandler, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { WebView } from 'react-native-webview';
+import * as DocumentPicker from 'expo-document-picker';
+import { File, Paths } from 'expo-file-system';
+import content from './offline.generated.json';
+import privateIndex from './private-index.cjs';
+const base='https://muyassar.invalid';
+const bookPaths={home:'/index.html',shat:'/usul-al-shatibiyya.html',durra:'/usul-al-durra.html'};
+const pathBooks=Object.fromEntries(Object.entries(bookPaths).map(([key,path])=>[path,key]));
+const tg=new Set(['imanidlibi','alraasikhatshatiba','alraasiktaldora','alraasikhatfaarsh']);
+function telegram(url){
+  try{const u=new URL(url);return u.origin==='https://t.me'&&tg.has(u.pathname.toLowerCase().replace(/^\//,''))&&!u.search&&!u.hash;}
+  catch{return false;}
+}
+function Reader() {
+  const [page,setPage]=useState('home');
+  const [revision,bump]=useState(0);
+  const [ready,setReady]=useState(false);
+  const [failed,setFailed]=useState(false);
+  const [loading,setLoading]=useState(true);
+  const [data,setData]=useState(null);
+  const currentHash=useRef('');
+  const ref=useRef(null);
+  const busy=useRef(false);
+  const saved=useMemo(()=>new File(Paths.document,'muyassar-private-index.json'),[]);
+  useEffect(()=>{
+    let alive=true;
+    (async()=>{
+      try{if(saved.exists&&saved.size<=privateIndex.LIMIT){const value=privateIndex.validate(JSON.parse(await saved.text()),content);if(alive)setData(value);}}
+      catch{if(alive)Alert.alert('فهرس الفرش','تعذّر قراءة الفهرس المحفوظ. يمكنك استيراده مرة ثانية.');}
+      finally{if(alive)setReady(true);}
+    })();
+    return()=>{alive=false;};
+  },[saved]);
+  const go=useCallback(next=>{
+    if(!Object.hasOwn(bookPaths,next)||next===page)return;
+    setLoading(true);setFailed(false);currentHash.current='';setPage(next);
+  },[page]);
+  useEffect(()=>{
+    if(Platform.OS!=='android')return;
+    const sub=BackHandler.addEventListener('hardwareBackPress',()=>{
+      if(page!=='home'){go('home');return true;}
+      if(currentHash.current){ref.current?.injectJavaScript("location.hash=''; true;");return true;}
+      return false;
+    });
+    return()=>sub.remove();
+  },[page,go]);
+  const uri=base+bookPaths[page];
+  const source=useMemo(()=>({
+    baseUrl:uri,
+    html:page==='home'?content.home.replace('/*NATIVE_PRIVATE_INDEX*/null',()=>JSON.stringify(data).replaceAll('<','\\u003c')):content[page]
+  }),[page,uri,data]);
+  function openTelegram(value){if(telegram(value))Linking.openURL(value).catch(()=>Alert.alert('تليجرام','تعذّر فتح الرابط.'));}
+  function onNavigate({url}){
+    if(url==='about:blank'||url.startsWith('data:text/html'))return true;
+    try{
+      const u=new URL(url);
+      if(u.origin===base && u.pathname===bookPaths[page])return true;
+      if(u.origin===base && pathBooks[u.pathname])go(pathBooks[u.pathname]);
+      else if(telegram(url))openTelegram(url);
+    }catch{}
+    return false;
+  }
+  async function importIndex(){
+    if(busy.current)return;
+    busy.current=true;
+    let pickedFile;
+    try{
+      const result=await DocumentPicker.getDocumentAsync({type:['application/zip','application/x-zip-compressed','application/octet-stream'],copyToCacheDirectory:true});
+      if(result.canceled)return;
+      const picked=result.assets[0];
+      if(!picked?.name?.toLowerCase().endsWith('.zip'))throw Error('اختر ملف ZIP للفهرس النصي.');
+      pickedFile=new File(picked.uri);
+      if((picked.size||pickedFile.size)>privateIndex.LIMIT)throw Error('الحزمة أكبر من ٢٠ ميغابايت.');
+      const value=privateIndex.fromZip(await pickedFile.bytes(),content);
+      const raw=JSON.stringify(value);
+      if(raw.length*3>privateIndex.LIMIT)throw Error('الفهرس كبير جدًا.');
+      saved.write(raw);
+      setData(value);setLoading(true);setFailed(false);bump(x=>x+1);
+      Alert.alert('تم الاستيراد','حُفظ فهرس الفرش على هذا الجهاز فقط.');
+    }catch(error){Alert.alert('تعذّر الاستيراد',error instanceof Error?error.message:'اختر حزمة فهرس نصية صحيحة.');}
+    finally{try{if(pickedFile?.exists&&pickedFile.uri.startsWith(Paths.cache.uri))pickedFile.delete();}catch{}busy.current=false;}
+  }
+  function clear(){
+    if(busy.current)return;
+    Alert.alert('حذف الفهرس الخاص؟','يبقى المحتوى الأساسي في التطبيق، ولا يتغير ملفك الأصلي.',[
+      {text:'إلغاء',style:'cancel'},{text:'حذف',style:'destructive',onPress:()=>{
+        try{if(saved.exists)saved.delete();setData(null);setLoading(true);setFailed(false);bump(x=>x+1);}
+        catch{Alert.alert('تعذّر حذف الفهرس');}
+      }}
+    ]);
+  }
+  function onMessage({nativeEvent}){
+    try{
+      if(nativeEvent.data.length>2000)return;
+      const {action,value}=JSON.parse(nativeEvent.data);
+      if(action==='page')go(value);
+      if(action==='external')openTelegram(value);
+      if(action==='location'&&typeof value==='string')currentHash.current=value;
+      if(action==='import'&&page==='home')void importIndex();
+      if(action==='clear'&&page==='home')clear();
+    }catch{}
+  }
+  return <SafeAreaView style={styles.safe} edges={['top','bottom','left','right']}>
+    <StatusBar style="light" />
+    {failed
+      ? <View style={styles.center}><Text style={styles.error}>تعذّر فتح صفحة الشرح.</Text>
+          <Pressable accessibilityRole="button" onPress={()=>{setFailed(false);setLoading(true);bump(x=>x+1);}}><Text style={styles.error}>إعادة المحاولة</Text></Pressable>
+        </View>
+      : ready && <WebView ref={ref} key={page+':'+revision} style={styles.web} source={source}
+          originWhitelist={['*']} onShouldStartLoadWithRequest={onNavigate} onMessage={onMessage}
+          onError={()=>{setLoading(false);setFailed(true);}}
+          onLoadEnd={()=>setLoading(false)} onContentProcessDidTerminate={()=>{setLoading(false);setFailed(true);}}
+          javaScriptEnabled domStorageEnabled={false} allowFileAccess={false} mixedContentMode="never"
+          setSupportMultipleWindows={false} allowsBackForwardNavigationGestures={false} />}
+    {!failed&&loading&&<View pointerEvents="none" style={styles.loading}><ActivityIndicator color="#143b30" /></View>}
+  </SafeAreaView>;
+}
+export default function App() {return <SafeAreaProvider><Reader /></SafeAreaProvider>;}
+const styles=StyleSheet.create({
+  safe:{flex:1,backgroundColor:'#143b30'},
+  web:{flex:1,backgroundColor:'#faf7ee'},
+  center:{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:'#faf7ee',gap:16},
+  error:{color:'#143b30',fontSize:18,textAlign:'center',writingDirection:'rtl'},
+  loading:{position:'absolute',alignItems:'center',justifyContent:'center',top:50,bottom:30,left:0,right:0}
+});
