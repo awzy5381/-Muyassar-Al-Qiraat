@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "مُيسّر القراءات",
+    "name": "MuyassarAlQiraat",
     "slug": "muyassar-al-qiraat",
     "scheme": "muyassar-qiraat",
     "version": "0.1.0",
@@ -13,7 +13,10 @@
     "icon": "./assets/icon.png",
     "ios": {
       "bundleIdentifier": "com.awzy5381.muyassaralqiraat",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "CFBundleDisplayName": "مُيسّر القراءات"
+      }
     },
     "android": {
       "package": "com.awzy5381.muyassaralqiraat",
