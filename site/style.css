@@ -127,3 +127,35 @@ small,.muted{color:#4f6558}
   object-fit: contain;
   object-position: right center;
 }
+
+/* Mobile-first verse finder and reading controls */
+.search-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;background:var(--white);border:1px solid var(--border);border-radius:.85rem;padding:1rem;margin-bottom:.7rem}
+.search-field{min-width:0}
+.search-field:first-child{grid-column:1/-1}
+.search-field label{display:block;font-size:.88rem}
+.search-field input,.search-field select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;border:1px solid var(--border);border-radius:.55rem;background:white;padding:.55rem .65rem;margin:.25rem 0 0;font-size:1rem}
+.search-field [aria-invalid="true"]{border-color:var(--source-red);outline:1px solid var(--source-red)}
+.clear-search{margin-bottom:.7rem;min-height:44px}
+.verse-results .card{padding:.85rem 1rem;min-height:78px;display:flex;flex-direction:column;justify-content:center;gap:.25rem}
+.result-reference{font-size:.85rem}
+.verse-results strong{font-size:1.13rem;line-height:1.55;color:var(--source-red)}
+.load-more{display:block;margin:1rem auto;min-height:44px;min-width:10rem;background:#143b30;color:#fff}
+[hidden]{display:none!important}
+.reading-toggle-label{display:block;font-size:.86rem;line-height:1.5;background:#143b30;color:#fff;text-align:center;border-radius:.45rem;padding:.55rem .75rem;margin-top:.65rem}
+.verse-source{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.verse-source>span{flex-basis:100%}
+nav .button,.verse-source .button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:600px){
+ :root{font-size:16px}
+ main,footer{width:calc(100% - 1.25rem)}
+ main{padding-top:1rem}
+ .search-controls{gap:.65rem;padding:.75rem}
+ .reading-sheet{padding:.65rem}
+ .reading-title{padding:.7rem}
+ .ayah{padding:.65rem;margin-bottom:.75rem}
+ .reading-face{padding:.75rem}
+ nav{gap:.4rem}
+ nav .button{flex:1 1 auto;padding:.45rem .65rem}
+ .verse-results{gap:.55rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
