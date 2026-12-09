@@ -40,7 +40,7 @@ const verses = [...base, ...extra.verses].map(v => {
 });
 await rm(output, { recursive: true, force: true });
 await mkdir(join(output, 'content'), { recursive: true });
-for (const filename of ['index.html', 'style.css', 'app.js', 'icon.svg']) {
+for (const filename of ['index.html', 'usul-al-durra.html', 'style.css', 'app.js', 'icon.svg']) {
   await cp(join(root, 'site', filename), join(output, filename));
 }
 for (const [name, data] of Object.entries({ manifest, verses, readings })) {

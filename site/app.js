@@ -82,7 +82,7 @@ function cover() {
   hero.append(el('h1', 'مُيسّر القراءات'), el('p', 'القراءات العشر بين يديك'));
   const cards = cardList();
   for (const [key, title] of Object.entries(sections)) {
-    const card = link('', `#section/${key}`);
+    const card = link('', key === 'durrah' ? 'usul-al-durra.html' : `#section/${key}`);
     card.append(el('strong', title), el('div', descriptions[key], { class: 'muted' }));
     cards.append(card);
   }
@@ -395,6 +395,10 @@ async function render() {
   const route = location.hash;
   const [kind, id, number] = route.slice(1).split('/');
   if (!kind) return cover();
+  if (kind === 'section' && id === 'durrah') {
+    location.replace('usul-al-durra.html');
+    return;
+  }
   main.append(link('الرئيسية', '#', 'button'));
   const status = el('p', 'جارٍ تحميل فهرس المصادر…', { role: 'status' });
   main.append(status);
