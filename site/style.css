@@ -159,3 +159,9 @@ nav .button,.verse-source .button{min-height:44px;display:inline-flex;align-item
  .verse-results{gap:.55rem}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.offline-panel{width:min(100% - 2rem,66rem);margin:0 auto 1rem;padding:1rem}
+.offline-panel summary{min-height:44px;display:flex;align-items:center}
+.offline-panel p{font-size:.9rem;overflow-wrap:anywhere}
+.offline-panel button{min-height:44px}
+.offline-panel progress{display:block;width:100%;height:1rem;margin-bottom:1rem;accent-color:#143b30}
