@@ -13609,15 +13609,329 @@
     "limits": "تلخيص من صور صفحات ملف فرش الأنعام المرفق فقط. لا تغيير في الأوجه أو القراء أو التوجيهات السابقة. بقيت 12 بطاقة من جداول الانفرادات للمطابقة مع المواضع التفصيلية، ولم يعمم توجيه قبلا في الأنعام على الكهف، أو تعليل فتحنا على فتحت وففتحنا، أو ينجيكم على وينجي في الزمر. لم تستكمل نصوص الشواهد والمراجعة العلمية المستقلة."
   },
   "records": 1719,
-  "reviewed_records": 12,
-  "reviewed_source_pages": 4,
-  "new_guidance_rows": 0,
-  "records_completed": 0,
-  "partially_completed": 0,
-  "no_guidance_for_missing_face": 12,
+  "reviewed_records": 27,
+  "reviewed_source_pages": 26,
+  "new_guidance_rows": 57,
+  "records_completed": 25,
+  "partially_completed": 1,
+  "no_guidance_for_missing_face": 1,
   "missing_before": 414,
-  "missing_after": 414,
+  "missing_after": 389,
   "review": [
+    {
+      "id": "local-anaam-6-161-ibraham",
+      "source_pages": [
+        "local-review/remaining/77ce402218125d23/page-102.webp",
+        "local-review/remaining/79f0eb3bf32f4124/page-64.webp",
+        "local-review/remaining/79f0eb3bf32f4124/page-67.webp"
+      ],
+      "status": "completed",
+      "empty_before": 1,
+      "empty_after": 0,
+      "note": "مطابقة موضع الأنعام 161 مع الشرح في ملف البقرة ص64 و67.",
+      "witness_reference_as_printed": "ش: 481"
+    },
+    {
+      "id": "local-anaam-6-122-maytan",
+      "source_pages": [
+        "local-review/remaining/77ce402218125d23/page-104.webp",
+        "local-review/remaining/79f0eb3bf32f4124/page-90.webp",
+        "local-review/remaining/79f0eb3bf32f4124/page-94.webp"
+      ],
+      "status": "completed",
+      "empty_before": 1,
+      "empty_after": 0,
+      "note": "مطابقة موضع الأنعام 122 مع ملف البقرة ص94 وتعليل التشديد ص90.",
+      "witness_reference_as_printed": "ش: 551؛ د: 71"
+    },
+    {
+      "id": "local-araf-7-3-tadhakkarun",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-2.webp"
+      ],
+      "status": "completed",
+      "empty_before": 3,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 681"
+    },
+    {
+      "id": "local-araf-7-25-tukhrajun",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-3.webp",
+        "local-review/remaining/d533487f725a1c52/page-6.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 682؛ د: 113"
+    },
+    {
+      "id": "local-araf-43-11-tukhrajun",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-4.webp",
+        "local-review/remaining/d533487f725a1c52/page-6.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "لم يعمم التعليل الخاص بالسياق في الأعراف.",
+      "witness_reference_as_printed": "ش: 682–683"
+    },
+    {
+      "id": "local-araf-30-19-tukhrajun",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-4.webp",
+        "local-review/remaining/d533487f725a1c52/page-6.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "لم يعمم التعليل الخاص بالسياق في الأعراف.",
+      "witness_reference_as_printed": "ش: 682–683"
+    },
+    {
+      "id": "local-araf-45-35-yukhrajun",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-5.webp",
+        "local-review/remaining/d533487f725a1c52/page-6.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "اقتصر النقل على أصل البناء للفاعل والمفعول.",
+      "witness_reference_as_printed": "ش: 682–683"
+    },
+    {
+      "id": "local-araf-7-26-libas",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-7.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 683"
+    },
+    {
+      "id": "local-araf-7-32-khalisa",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-8.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 684؛ د: 113"
+    },
+    {
+      "id": "local-araf-7-38-talamu",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-9.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 684"
+    },
+    {
+      "id": "local-araf-7-40-tufattah",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-10.webp"
+      ],
+      "status": "completed",
+      "empty_before": 3,
+      "empty_after": 0,
+      "note": "في المصدر وصف طباعي لتخفيف التاء؛ لم تتغير الأوجه.",
+      "witness_reference_as_printed": "ش: 684–685؛ د: 113"
+    },
+    {
+      "id": "local-araf-7-43-wama",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-11.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 685"
+    },
+    {
+      "id": "local-araf-7-44-naam",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-12.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 685"
+    },
+    {
+      "id": "local-araf-7-114-naam",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-12.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 685"
+    },
+    {
+      "id": "local-araf-26-42-naam",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-12.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 685"
+    },
+    {
+      "id": "local-araf-37-18-naam",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-12.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 685"
+    },
+    {
+      "id": "local-araf-7-44-lana",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-13.webp",
+        "local-review/remaining/d533487f725a1c52/page-14.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 686؛ د: 114"
+    },
+    {
+      "id": "local-araf-24-7-lana",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-13.webp",
+        "local-review/remaining/d533487f725a1c52/page-14.webp"
+      ],
+      "status": "no_guidance_for_missing_face",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "صفحة 14 تخص الاسم «لعنة» في الأعراف؛ لم يُعمم الإعراب على «لعنت» في النور، وعبارة الرفع والنصب في جدول النور تحتاج تدقيقًا.",
+      "witness_reference_as_printed": "ش: 686؛ د: 168–169"
+    },
+    {
+      "id": "local-araf-7-54-yughshi",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-15.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 687؛ د: 113–114"
+    },
+    {
+      "id": "local-araf-13-3-yughshi",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-15.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 687؛ د: 113–114"
+    },
+    {
+      "id": "local-araf-7-58-yakhruj",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-16.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "د: 114"
+    },
+    {
+      "id": "local-araf-7-58-nakida",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-17.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "د: 115"
+    },
+    {
+      "id": "local-araf-7-54-shams",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-18.webp",
+        "local-review/remaining/d533487f725a1c52/page-19.webp"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 687–688"
+    },
+    {
+      "id": "local-araf-16-12-shams",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-18.webp",
+        "local-review/remaining/d533487f725a1c52/page-19.webp"
+      ],
+      "status": "partial",
+      "empty_before": 3,
+      "empty_after": 2,
+      "note": "نُقل تعليل الرفع فقط؛ لم يعمم تعليل النصب المتعلق بخلق السماوات في الأعراف على سياق سخر لكم في النحل.",
+      "witness_reference_as_printed": "ش: 687–688"
+    },
+    {
+      "id": "local-araf-7-57-bushra",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-20.webp",
+        "local-review/remaining/d533487f725a1c52/page-21.webp"
+      ],
+      "status": "completed",
+      "empty_before": 4,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 688–689"
+    },
+    {
+      "id": "local-araf-25-48-bushra",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-20.webp",
+        "local-review/remaining/d533487f725a1c52/page-21.webp"
+      ],
+      "status": "completed",
+      "empty_before": 4,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 688–689"
+    },
+    {
+      "id": "local-araf-27-63-bushra",
+      "source_pages": [
+        "local-review/remaining/d533487f725a1c52/page-20.webp",
+        "local-review/remaining/d533487f725a1c52/page-21.webp"
+      ],
+      "status": "completed",
+      "empty_before": 4,
+      "empty_after": 0,
+      "note": "",
+      "witness_reference_as_printed": "ش: 688–689"
+    }
+  ],
+  "preliminary_table_checks": [
     {
       "id": "local-anaam-6-33-yuhzin",
       "source_pages": [
@@ -13627,7 +13941,7 @@
       "empty_before": 1,
       "empty_after": 1,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     },
     {
       "id": "local-anaam-6-89-nubuaa",
@@ -13638,7 +13952,7 @@
       "empty_before": 1,
       "empty_after": 1,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     },
     {
       "id": "local-anaam-6-112-nabi",
@@ -13649,7 +13963,7 @@
       "empty_before": 1,
       "empty_after": 1,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     },
     {
       "id": "local-anaam-6-19-quran",
@@ -13660,7 +13974,7 @@
       "empty_before": 1,
       "empty_after": 1,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     },
     {
       "id": "local-anaam-6-37-yunzil",
@@ -13671,7 +13985,7 @@
       "empty_before": 1,
       "empty_after": 1,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     },
     {
       "id": "local-anaam-6-61-rusuluna",
@@ -13682,7 +13996,7 @@
       "empty_before": 1,
       "empty_after": 1,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     },
     {
       "id": "local-anaam-6-109-yushir",
@@ -13693,29 +14007,7 @@
       "empty_before": 2,
       "empty_after": 2,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
-    },
-    {
-      "id": "local-anaam-6-161-ibraham",
-      "source_pages": [
-        "manifest:77ce402218125d23/page-102"
-      ],
-      "status": "no_guidance_for_missing_face",
-      "empty_before": 1,
-      "empty_after": 1,
-      "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
-    },
-    {
-      "id": "local-anaam-6-122-maytan",
-      "source_pages": [
-        "manifest:77ce402218125d23/page-104"
-      ],
-      "status": "no_guidance_for_missing_face",
-      "empty_before": 1,
-      "empty_after": 1,
-      "note": "جدول الانفرادات يذكر الوجه والشاهد؛ لم يُعمم شرح سياق آخر.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     },
     {
       "id": "local-anaam-6-145-idtur",
@@ -13726,7 +14018,7 @@
       "empty_before": 1,
       "empty_after": 1,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     },
     {
       "id": "local-anaam-6-36-yarjiun",
@@ -13737,7 +14029,7 @@
       "empty_before": 1,
       "empty_after": 1,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     },
     {
       "id": "local-anaam-6-48-khawf",
@@ -13748,10 +14040,10 @@
       "empty_before": 1,
       "empty_after": 1,
       "note": "جدول الانفرادات يذكر الوجه والشاهد دون تعليل مستقل.",
-      "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
+      "basis": "تمت معاينة صور الجداول ص101 و106 في هذه الدفعة؛ لا تعليل مستقل في الجدول، ولم تستكمل مطابقة الشرح التفصيلي. لا يُحتسب ضمن المراجعة المكتملة."
     }
   ],
-  "rechecked_records": [
+  "prior_rechecks": [
     {
       "id": "local-anaam-21-96-futihat",
       "source_pages": [
@@ -13945,5 +14237,5 @@
       "basis": "النص المستخرج المفهرس من صفحات المصدر؛ لم تتحقق المطابقة البصرية في هذه الدفعة"
     }
   ],
-  "limits": "فحص النص المفهرس للصفحات 101 و102 و104 و106 من ملف فرش الأنعام، لا فحص بصري مستقل. الجداول تعرض الأوجه والشواهد دون توجيه مستقل، وتبقى المطابقة مع الشروح التفصيلية ضمن المراجعة العلمية اللاحقة. استُعيد سجل V30 الأصلي، وحُفظت بياناته دون أي تغيير."
+  "limits": "تلخيص من صور فرش الأعراف ص2–21 وجداول الأنعام ص101 و102 و104 و106 وملف البقرة ص64 و67 و90 و94 فقط. لم تُغيّر الأوجه أو القراء أو التوجيهات السابقة. عشرة سجلات من جداول الأنعام لا تزال تحتاج إلى مطابقة تفصيلية، ونصوص الشواهد والمراجعة العلمية غير مكتملة."
 }
