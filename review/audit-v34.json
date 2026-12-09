@@ -1,0 +1,324 @@
+{
+  "version": "V34",
+  "previous_version": "V33",
+  "records": 1719,
+  "reviewed_source_pages": 25,
+  "reviewed_records": 29,
+  "new_guidance_rows": 50,
+  "records_completed": 22,
+  "no_independent_guidance": 7,
+  "missing_before": 362,
+  "missing_after": 340,
+  "review": [
+    {
+      "id": "local-araf-7-157-israhum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-47"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 701"
+    },
+    {
+      "id": "local-araf-7-161-khatiatukum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-48",
+        "manifest:d533487f725a1c52/page-50"
+      ],
+      "status": "completed_fields",
+      "empty_before": 4,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 701–703؛ د: 116–117"
+    },
+    {
+      "id": "local-araf-71-25-khatiatihim",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-49",
+        "manifest:d533487f725a1c52/page-50"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 703",
+      "note": "اقتصر على نوع الجمع المشترك دون نقل إعراب الأعراف."
+    },
+    {
+      "id": "local-araf-7-164-madhira",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-51"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 703"
+    },
+    {
+      "id": "local-araf-7-165-bais",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-52",
+        "manifest:d533487f725a1c52/page-53"
+      ],
+      "status": "completed_fields",
+      "empty_before": 4,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 704–705"
+    },
+    {
+      "id": "local-araf-7-170-yumsikun",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-54"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 705"
+    },
+    {
+      "id": "local-araf-7-172-dhurriyya",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-55"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 706"
+    },
+    {
+      "id": "local-araf-52-21-dhurriyya-second",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-55"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 706",
+      "note": "اقتصر على دلالة الإفراد والجمع دون تعميم تعليل ظهور بني آدم."
+    },
+    {
+      "id": "local-araf-36-41-dhurriyya",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-55",
+        "manifest:d533487f725a1c52/page-56"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 706–707؛ د: 190",
+      "note": "صفحة 56 تعرض الوجه، والتوجيه اللغوي المشترك في صفحة 55؛ لم ينقل التعليل الخاص بسياق الأعراف."
+    },
+    {
+      "id": "local-araf-52-21-dhurriyya-first",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-55",
+        "manifest:d533487f725a1c52/page-57"
+      ],
+      "status": "completed_fields",
+      "empty_before": 3,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 706–707؛ د: 210",
+      "note": "اقتصر على الإفراد والجمع؛ الصفحة 57 لا تعلل اختلاف الرفع والخفض استقلالًا."
+    },
+    {
+      "id": "local-araf-7-172-taqulu",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-58"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 708؛ د: 117"
+    },
+    {
+      "id": "local-araf-7-173-taqulu",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-58"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 708؛ د: 117"
+    },
+    {
+      "id": "local-araf-7-180-yulhidun",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-59",
+        "manifest:d533487f725a1c52/page-60"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 708–709؛ د: 117"
+    },
+    {
+      "id": "local-araf-41-40-yulhidun",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-59",
+        "manifest:d533487f725a1c52/page-60"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 708–709؛ د: 117"
+    },
+    {
+      "id": "local-araf-16-103-yulhidun",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-59",
+        "manifest:d533487f725a1c52/page-60"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 708–709؛ د: 117"
+    },
+    {
+      "id": "local-araf-7-186-yadharhum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-61"
+      ],
+      "status": "completed_fields",
+      "empty_before": 3,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 709"
+    },
+    {
+      "id": "local-araf-7-190-shuraka",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-62"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 710"
+    },
+    {
+      "id": "local-araf-7-193-yattabiukum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-63"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 711؛ د: 115"
+    },
+    {
+      "id": "local-araf-26-224-yattabiuhum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-63"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 711؛ د: 115"
+    },
+    {
+      "id": "local-araf-7-201-taif",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-64"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 712"
+    },
+    {
+      "id": "local-araf-7-202-yamudduhum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-65"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 712"
+    },
+    {
+      "id": "local-araf-7-195-yabtishun",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-66"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "د: 117"
+    },
+    {
+      "id": "local-araf-7-33-rabbi",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-67"
+      ],
+      "status": "no_independent_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "witness_reference_as_printed": "ش: 713، 407، 410",
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون تعليل مستقل؛ لم يضف توجيه من خارج الملف."
+    },
+    {
+      "id": "local-araf-7-146-ayati",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-68"
+      ],
+      "status": "no_independent_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "witness_reference_as_printed": "ش: 713، 407، 408",
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون تعليل مستقل؛ لم يضف توجيه من خارج الملف."
+    },
+    {
+      "id": "local-araf-7-105-maiya",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-69"
+      ],
+      "status": "no_independent_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "witness_reference_as_printed": "ش: 417",
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون تعليل مستقل؛ لم يضف توجيه من خارج الملف."
+    },
+    {
+      "id": "local-araf-7-150-badi",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-69"
+      ],
+      "status": "no_independent_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "witness_reference_as_printed": "ش: 390",
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون تعليل مستقل؛ لم يضف توجيه من خارج الملف."
+    },
+    {
+      "id": "local-araf-7-59-inni-akhaf",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-70"
+      ],
+      "status": "no_independent_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "witness_reference_as_printed": "ش: 390",
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون تعليل مستقل؛ لم يضف توجيه من خارج الملف."
+    },
+    {
+      "id": "local-araf-7-144-inni-istafaytuk",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-70"
+      ],
+      "status": "no_independent_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "witness_reference_as_printed": "ش: 411",
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون تعليل مستقل؛ لم يضف توجيه من خارج الملف."
+    },
+    {
+      "id": "local-araf-7-156-adhabi",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-71"
+      ],
+      "status": "no_independent_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "witness_reference_as_printed": "ش: 405–406",
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون تعليل مستقل؛ لم يضف توجيه من خارج الملف."
+    }
+  ],
+  "limits": "مطابقة بصرية لصفحات فرش الأعراف 47–71. لم تتغير الأوجه أو القراء أو التوجيهات السابقة. اقتصر توجيه المواضع المشتركة على ما يصح نقله من الأصل اللغوي، ولم تعلل أوجه إعراب الذرية في الطور من خارج المصدر. جداول ياءات الإضافة السبعة بقيت دون توجيه مستقل. إكمال الحقول لا يعني اكتمال المراجعة العلمية."
+}
