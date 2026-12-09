@@ -18,7 +18,6 @@ let sources = [];
 let verses = [];
 let readings = {};
 let sourceError = false;
-let localReviewError = false;
 let sourceRequest;
 const routeState = new Map();
 let currentRoute = location.hash;
@@ -123,7 +122,7 @@ function section(key, state) {
   if (!Object.hasOwn(sections, key)) return missing();
   main.append(el('h1', sections[key]));
   if (sourceError) {
-    main.append(el('p', 'تُعرض ملفات الشرح في نسخة المراجعة الخاصة.'));
+    main.append(el('p', 'تعذّر تحميل فهرس الشروح الكامل.'));
     return;
   }
   const entries = sources.filter(source => source.section === key);
@@ -206,7 +205,6 @@ function verseMatches(verse, query, surah, type, number) {
 function interactiveIndex(state) {
   main.append(el('h1', 'مواضع القراءات'),
     el('p', 'ابحث بالسورة أو الآية أو الكلمة أو القارئ. اختر الموضع لعرض أوجه القراءة والتوجيه المتاح نصيًا.'));
-  if (localReviewError) main.append(el('p', 'تعذّر تحميل الإضافات المحلية؛ تُعرض المواضع الأساسية فقط.', { role: 'status' }));
   const controls = el('div', '', { class: 'search-controls' });
   function field(labelText, input) {
     const wrapper = el('div', '', { class: 'search-field' });
@@ -248,7 +246,7 @@ function interactiveIndex(state) {
       return card;
     }));
     const pages = matches.filter(verse => verse.pageReview).length;
-    status.textContent = !validNumber ? 'أدخل رقم آية صحيحًا.' : !verses.length ? 'تعذّر تحميل الفهرس.' :
+    status.textContent = !validNumber ? 'أدخل رقم آية صحيحًا.' : !verses.length ? 'تعذّر تحميل الفهرس الكامل. أعد تحميل الصفحة.' :
       matches.length ? 'عرض ' + format.format(Math.min(limit,matches.length)) + ' من ' + format.format(matches.length) + ' نتيجة · ' + format.format(matches.length - pages) + ' موضع آية · ' + format.format(pages) + ' بطاقة صفحة' : 'لا توجد نتائج مطابقة.';
     more.hidden = matches.length <= limit;
   }
@@ -372,46 +370,20 @@ function pageView(source, page) {
 
 async function loadSources() {
   try {
-    const response = await fetch(content + 'manifest.json');
-    if (!response.ok) throw new Error('Missing local manifest');
-    ({ sources } = await response.json());
-    const [addedVerses, addedReadings] = await Promise.all([
-      fetch(content + 'verses.json').then(response => response.json()),
-      fetch(content + 'readings.json').then(response => response.json()),
-    ]).catch(() => [[], {}]);
+    const read = async name => {
+      const response = await fetch(content + name + '.json');
+      if (!response.ok) throw new Error('Missing text data: ' + name);
+      return response.json();
+    };
+    const [manifest, addedVerses, addedReadings] = await Promise.all([
+      read('manifest'), read('verses'), read('readings'),
+    ]);
+    if (!Array.isArray(manifest.sources) || !Array.isArray(addedVerses) ||
+        addedVerses.filter(v => !v.pageReview).length < 1894 ||
+        !addedReadings || typeof addedReadings !== 'object') throw new Error('Incomplete text data');
+    sources = manifest.sources;
     verses = addedVerses;
     readings = addedReadings;
-    // Local-only supplemental records are never required for the public build.
-    try {
-      const localResponse = await fetch(content + 'local-review/index.json');
-      if (localResponse.ok) {
-        const local = await localResponse.json();
-        if (!Array.isArray(local.verses) || !local.readings || typeof local.readings !== 'object') throw new Error('Invalid local data');
-        const ids = new Set(verses.map(verse => verse.id));
-        const localIds = new Set();
-        const validPath = path => typeof path === 'string' && /^local-review\/[a-zA-Z0-9/_-]+\.webp$/.test(path);
-        for (const verse of local.verses) {
-          const source = sources.find(item => item.id === verse.source);
-          if (!source || !source.pages.some(page => String(page.number) === String(verse.page)) ||
-            ids.has(verse.id) || localIds.has(verse.id) || Object.hasOwn(readings, verse.reading) ||
-            !Array.isArray(local.readings[verse.reading]) || !validPath(verse.localExcerpt) ||
-            !Array.isArray(verse.localPages) || !verse.localPages.every(item => validPath(item.image) && source.pages.some(page => String(page.number) === String(item.page)))) throw new Error('Invalid local record');
-          localIds.add(verse.id);
-        }
-        for (const verse of local.verses) {
-          const last = verses.findLastIndex(item => item.source === verse.source);
-          if (last >= 0) {
-            verses.splice(last + 1, 0, verse);
-          } else {
-            const sourceOrder = sources.findIndex(item => item.id === verse.source);
-            const nextSource = verses.findIndex(item => sources.findIndex(source => source.id === item.source) > sourceOrder);
-            if (nextSource >= 0) verses.splice(nextSource, 0, verse);
-            else verses.push(verse);
-          }
-          readings[verse.reading] = local.readings[verse.reading];
-        }
-      } else if (localResponse.status !== 404) throw new Error('Local data unavailable');
-    } catch { localReviewError = true; }
   } catch {
     sourceError = true;
   }
