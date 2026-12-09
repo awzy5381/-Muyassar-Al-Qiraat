@@ -4,11 +4,33 @@
     "slug": "muyassar-al-qiraat",
     "scheme": "muyassar-qiraat",
     "version": "0.1.0",
-    "platforms": ["ios", "android"],
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "icon": "./assets/icon.png",
-    "ios": {"bundleIdentifier": "com.awzy5381.muyassaralqiraat", "supportsTablet": true},
-    "android": {"package": "com.awzy5381.muyassaralqiraat", "adaptiveIcon":{"foregroundImage":"./assets/adaptive-icon.png","backgroundColor":"#143b30"}, "blockedPermissions":["android.permission.READ_EXTERNAL_STORAGE","android.permission.WRITE_EXTERNAL_STORAGE"]}
+    "ios": {
+      "bundleIdentifier": "com.awzy5381.muyassaralqiraat",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.awzy5381.muyassaralqiraat",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#143b30"
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "owner": "awzy9",
+    "extra": {
+      "eas": {
+        "projectId": "68d7831c-3319-4ab2-87c5-81ef1f54e252"
+      }
+    }
   }
 }
