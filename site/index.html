@@ -10,9 +10,18 @@
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 <script src="pwa.js" defer></script>
+<script src="review-import.js" defer></script>
 </head>
 <body>
 <header><a href="#">مُيسّر القراءات</a></header>
+<section class="offline-panel import-panel" aria-label="النسخة الكاملة الخاصة">
+<h2>النسخة الكاملة الخاصة</h2>
+<p id="review-import-status" role="status" aria-live="polite">جارٍ التحقق من الحزمة…</p>
+<label for="review-zip">استيراد حزمة الشرح الكاملة (ZIP)</label>
+<input id="review-zip" type="file" accept=".zip,application/zip">
+<progress id="review-import-progress" hidden aria-label="تقدم الاستيراد"></progress>
+<button type="button" id="review-import-clear" hidden>حذف الحزمة من المتصفح</button>
+</section>
 <main id="main" tabindex="-1"></main>
 <details id="offline-panel" class="offline-panel" hidden>
 <summary>تثبيت التطبيق والتشغيل دون إنترنت</summary>
