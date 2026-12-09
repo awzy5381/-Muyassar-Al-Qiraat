@@ -1,0 +1,169 @@
+{
+  "version": "V32",
+  "previous_version": "V31",
+  "records": 1719,
+  "reviewed_source_pages": 9,
+  "reviewed_records": 15,
+  "new_guidance_rows": 24,
+  "records_completed": 12,
+  "verified_existing": 2,
+  "no_guidance_on_page": 1,
+  "missing_before": 389,
+  "missing_after": 377,
+  "review": [
+    {
+      "id": "local-araf-7-62-ubligh",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-23"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 690–691؛ د: 113"
+    },
+    {
+      "id": "local-araf-7-68-ubligh",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-23"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 690–691؛ د: 113"
+    },
+    {
+      "id": "local-araf-46-23-ubligh",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-23"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 690–691؛ د: 113"
+    },
+    {
+      "id": "local-araf-7-75-qala",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-24"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 691"
+    },
+    {
+      "id": "local-araf-7-113-inna-lana",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-26"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 692"
+    },
+    {
+      "id": "local-araf-7-98-awa-amina",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-27"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 692"
+    },
+    {
+      "id": "local-araf-7-105-alayya",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-28"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 693؛ د: 115"
+    },
+    {
+      "id": "local-araf-7-112-sahir",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-29"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 693"
+    },
+    {
+      "id": "local-araf-10-79-sahir",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-29"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 693"
+    },
+    {
+      "id": "local-araf-7-117-talqaf",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-30"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 694"
+    },
+    {
+      "id": "local-araf-20-69-talqaf",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-30"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 694"
+    },
+    {
+      "id": "local-araf-26-45-talqaf",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-30"
+      ],
+      "status": "completed",
+      "empty_before": 2,
+      "empty_after": 0,
+      "witness_reference_as_printed": "ش: 694"
+    },
+    {
+      "id": "local-araf-7-59-ghayruh",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-22"
+      ],
+      "status": "verified_existing",
+      "empty_before": 0,
+      "empty_after": 0,
+      "note": "التوجيه الموجود مطابق للصفحة؛ لم تُضف مواضع غير مطبوعة.",
+      "witness_reference_as_printed": "ش: 690؛ د: 115"
+    },
+    {
+      "id": "local-araf-7-65-ghayruh",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-22"
+      ],
+      "status": "verified_existing",
+      "empty_before": 0,
+      "empty_after": 0,
+      "note": "التوجيه الموجود مطابق للصفحة؛ لم تُضف مواضع غير مطبوعة.",
+      "witness_reference_as_printed": "ش: 690؛ د: 115"
+    },
+    {
+      "id": "local-araf-7-81-innakum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-25"
+      ],
+      "status": "no_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "الصفحة تعرض الأوجه والقراء والشاهد فقط؛ لم ينقل توجيه خاص بموضع آخر.",
+      "witness_reference_as_printed": "ش: 691–692"
+    }
+  ],
+  "limits": "مطابقة بصرية لصفحات فرش الأعراف 22–30 من الأرشيف الأصلي فقط. لا إضافة لمواضع غير مطبوعة، ولا تعديل للأوجه أو القراء أو التوجيهات السابقة. صفحة 25 لا تتضمن تعليلا مستقلا."
+}
