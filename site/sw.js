@@ -1,7 +1,7 @@
 'use strict';
 const SCOPE = self.registration.scope;
 const PREFIX = 'muyassar:' + SCOPE + ':';
-const SHELL = PREFIX + 'shell-v14';
+const SHELL = PREFIX + 'shell-v15';
 const IMPORT = PREFIX + 'import-v1';
 const importMarker = new URL('__review_import__', SCOPE).href;
 const DATA = PREFIX + 'offline-v1';
