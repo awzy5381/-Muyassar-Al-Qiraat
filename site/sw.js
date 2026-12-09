@@ -1,7 +1,7 @@
 'use strict';
 const SCOPE = self.registration.scope;
 const PREFIX = 'muyassar:' + SCOPE + ':';
-const SHELL = PREFIX + 'shell-v2';
+const SHELL = PREFIX + 'shell-v3';
 const IMPORT = PREFIX + 'import-v1';
 const importMarker = new URL('__review_import__', SCOPE).href;
 const DATA = PREFIX + 'offline-v1';
@@ -14,7 +14,7 @@ function dataPath(path) {
   return typeof path === 'string' && /^(?:content\/(?:manifest|verses|readings)\.json|content\/local-review\/index\.json|content\/(?:positions|local-review)\/[a-zA-Z0-9/_-]+\.webp)$/.test(path);
 }
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(CORE.map(absolute))));
+  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(CORE.map(absolute))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -44,7 +44,7 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   const path = scopedPath(req.url);
   if (path === null) return;
-  const privatePath = path === 'content/local-review/index.json' || /^content\/local-review\/[a-zA-Z0-9/_-]+\.webp$/.test(path) || /^content\/originals\/[a-f0-9]{16}\.pdf$/.test(path);
+  const privatePath = path === 'content/local-review/index.json';
   if (privatePath && ['GET','HEAD'].includes(req.method)) {
     event.respondWith((async()=>{
       const imported=await importedResponse(req);
