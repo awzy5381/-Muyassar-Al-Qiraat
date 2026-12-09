@@ -1,0 +1,204 @@
+{
+  "version": "V35",
+  "previous_version": "V34",
+  "records": 1719,
+  "reviewed_source_pages": 23,
+  "reviewed_records": 18,
+  "new_guidance_rows": 17,
+  "records_with_filled_fields": 16,
+  "missing_before": 340,
+  "missing_after": 324,
+  "review": [
+    {
+      "id": "local-araf-7-94-nabi-hamz",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-72",
+        "manifest:79f0eb3bf32f4124/page-27",
+        "manifest:79f0eb3bf32f4124/page-28"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-157-nabi-hamz",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-72",
+        "manifest:79f0eb3bf32f4124/page-27",
+        "manifest:79f0eb3bf32f4124/page-28"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-158-nabi-hamz",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-72",
+        "manifest:79f0eb3bf32f4124/page-27",
+        "manifest:79f0eb3bf32f4124/page-28"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-188-ana",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-72",
+        "manifest:79f0eb3bf32f4124/page-161",
+        "manifest:79f0eb3bf32f4124/page-162"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-37-rusuluna",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-72",
+        "manifest:79f0eb3bf32f4124/page-123",
+        "manifest:79f0eb3bf32f4124/page-127"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-101-rusuluhum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-72",
+        "manifest:79f0eb3bf32f4124/page-123",
+        "manifest:79f0eb3bf32f4124/page-127"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-157-yamuruhum",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-73",
+        "manifest:79f0eb3bf32f4124/page-23",
+        "manifest:79f0eb3bf32f4124/page-24"
+      ],
+      "status": "completed_fields",
+      "empty_before": 2,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-143-arini",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-73",
+        "manifest:79f0eb3bf32f4124/page-70"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-142-waadna",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-76",
+        "manifest:79f0eb3bf32f4124/page-22"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-96-fatahna",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-76",
+        "manifest:77ce402218125d23/page-18"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-11-malaika",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-77",
+        "manifest:79f0eb3bf32f4124/page-17"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-35-khawf",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-77",
+        "manifest:79f0eb3bf32f4124/page-20"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-araf-7-49-khawf",
+      "source_pages": [
+        "manifest:d533487f725a1c52/page-77",
+        "manifest:79f0eb3bf32f4124/page-20"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-anfal-8-64-nabi-hamz",
+      "source_pages": [
+        "manifest:7035b94487fe11d2/page-30",
+        "manifest:79f0eb3bf32f4124/page-27",
+        "manifest:79f0eb3bf32f4124/page-28"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-anfal-8-65-nabi-hamz",
+      "source_pages": [
+        "manifest:7035b94487fe11d2/page-30",
+        "manifest:79f0eb3bf32f4124/page-27",
+        "manifest:79f0eb3bf32f4124/page-28"
+      ],
+      "status": "completed_fields",
+      "empty_before": 1,
+      "empty_after": 0
+    },
+    {
+      "id": "local-anfal-24-57-yahsaban",
+      "source_pages": [
+        "manifest:7035b94487fe11d2/page-14",
+        "manifest:7035b94487fe11d2/page-15"
+      ],
+      "status": "fields_filled_scope_limited",
+      "empty_before": 1,
+      "empty_after": 0,
+      "note": "نقل التوجيه المشترك لفتح السين فقط؛ صفحة 15 تعلل ياء الغيب في سياق الأنفال، فلم ينقل هذا التعليل إلى آية النور."
+    },
+    {
+      "id": "local-anfal-8-48-inni-ara",
+      "source_pages": [
+        "manifest:7035b94487fe11d2/page-29"
+      ],
+      "status": "no_independent_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون تعليل مستقل."
+    },
+    {
+      "id": "local-anfal-8-48-inni-akhaf",
+      "source_pages": [
+        "manifest:7035b94487fe11d2/page-29"
+      ],
+      "status": "no_independent_guidance_on_page",
+      "empty_before": 2,
+      "empty_after": 2,
+      "note": "جدول ياءات الإضافة يذكر الحكم والقراء والشاهد دون تعليل مستقل."
+    }
+  ],
+  "limits": "مراجعة جداول الأعراف ص72–77 والأنفال ص14–15 و29–30 مع صفحات البقرة والأنعام المذكورة. نقل التوجيه المشترك من الملفات الأصلية فقط؛ لم يتغير أي وجه أو قارئ أو توجيه سابق. توجيه ياء الغيب في النور لم يثبت في الصفحة الخاصة به، واقتصر الحقل على فتح السين. بقي موضعا ياءات الإضافة في الأنفال دون توجيه مستقل. لا يعني ملء الحقول اكتمال المراجعة العلمية."
+}
