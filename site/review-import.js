@@ -67,21 +67,12 @@
         }
       }
       const cache=await caches.open(cacheName);
-      await cache.delete(marker);
-      progress.max=entries.size;progress.value=0;
-      const list=[...entries.values()];let cursor=0,done=0;
-      set('جارٍ حفظ الحزمة على جهازك…');
-      async function worker(){
-        while(cursor<list.length){
-          const item=list[cursor++];
-          await cache.put(new URL(item.path,scope).href,new Response(await entryBlob(file,item)));
-          progress.value=++done;
-          if(done%25===0||done===list.length)set('حُفظ '+done+' من '+list.length+' ملفًا.');
-        }
-      }
-      await Promise.all(Array.from({length:3},worker));
+      progress.max=1; progress.value=0;
+      set('جارٍ حفظ فهرس القراءات النصي…');
+      await cache.put(new URL(root,scope).href,new Response(JSON.stringify(index),{headers:{'Content-Type':'application/json; charset=utf-8'}}));
       const count=index.verses.filter(v=>!v.pageReview).length;
-      await cache.put(marker,new Response(JSON.stringify({records:count,files:list.length})));
+      await cache.put(marker,new Response(JSON.stringify({records:count,files:1})));
+      progress.value=1;
       set('اكتمل الاستيراد. افتح فهرس الآيات…');
       location.href=scope+'#verses';location.reload();
     }catch(error){
@@ -92,7 +83,7 @@
   clear.onclick=async()=>{if(busy)return;await caches.delete(cacheName);location.reload();};
   if(!isSecureContext||!('serviceWorker' in navigator)||!('caches' in window)){input.disabled=clear.disabled=true;set('يلزم متصفح يدعم التخزين المحلي وHTTPS.');return;}
   caches.open(cacheName).then(c=>c.match(marker)).then(async r=>{
-    if(r){const info=await r.json();set('الحزمة الكاملة مستوردة: '+info.records+' موضعًا إضافيًا و'+info.files+' ملفًا.');clear.hidden=false;}
-    else set('اختر الحزمة الكاملة من جهازك مرة واحدة. تبقى الملفات في متصفحك فقط.');
+    if(r){const info=await r.json();set('الحزمة الكاملة مستوردة: '+info.records+' موضعًا إضافيًا.');clear.hidden=false;}
+    else set('اختر الحزمة الكاملة من جهازك مرة واحدة. يُستورد الفهرس النصي فقط، دون الصور أو ملفات الشرح الأصلية.');
   }).catch(()=>set('التخزين المحلي غير متاح.'));
 })();
