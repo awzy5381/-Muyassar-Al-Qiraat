@@ -27,11 +27,29 @@ self.addEventListener('fetch', event => {
   const path = scopedPath(req.url);
   if (req.method !== 'GET' || req.headers.has('range') || path === null) return;
   if (req.mode === 'navigate' && (path === '' || /^index\.html(?:\?.*)?$/.test(path))) {
-    event.respondWith(fetch(req).catch(async () => (await caches.open(SHELL)).match(absolute('index.html'))));
+    event.respondWith((async () => {
+      const cache = await caches.open(SHELL);
+      try {
+        const response = await fetch(req);
+        if (response.ok) await cache.put(absolute('index.html'), response.clone()).catch(() => {});
+        return response;
+      } catch {
+        return (await cache.match(absolute('index.html'))) || Response.error();
+      }
+    })());
     return;
   }
   if (CORE.includes(path)) {
-    event.respondWith((async () => (await (await caches.open(SHELL)).match(req)) || fetch(req))());
+    event.respondWith((async () => {
+      const cache = await caches.open(SHELL);
+      try {
+        const response = await fetch(req);
+        if (response.ok) await cache.put(req, response.clone()).catch(() => {});
+        return response;
+      } catch {
+        return (await cache.match(req)) || Response.error();
+      }
+    })());
     return;
   }
   if (dataPath(path)) {
