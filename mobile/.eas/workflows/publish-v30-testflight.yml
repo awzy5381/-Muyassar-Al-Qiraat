@@ -1,0 +1,17 @@
+name: Publish Muyassar V30 to TestFlight
+on:
+  workflow_dispatch: {}
+jobs:
+  publish_v30:
+    name: Publish V30 for iOS runtime 0.1.3
+    environment: preview
+    steps:
+      - uses: eas/checkout
+      - name: Validate and publish signed-in project update
+        run: |
+          set -eu
+          if [ -f mobile/eas.json ]; then cd mobile; fi
+          node -e 'const a=require("./app.json").expo;const e=require("./eas.json");if(a.extra.eas.projectId!=="68d7831c-3319-4ab2-87c5-81ef1f54e252"||a.version!=="0.1.3"||e.build.testflight.channel!=="testflight")process.exit(1)'
+          npm ci --no-audit --no-fund
+          npm run check
+          npx --yes eas-cli@latest update --channel testflight --platform ios --environment preview --message "Muyassar: V30 farsh, 1719 additional positions" --non-interactive
