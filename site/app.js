@@ -528,6 +528,28 @@ function hishamExceptionFor(verse) {
     [entry.word, ...entry.aliases].some(form => normalize(form) === word)) || null;
 }
 
+// V31–V37 checked against V30 by position and exact reading face.
+const supplementalGuidance = [["local-araf-7-58-yakhruj",["لَا يُخْرِجُ","بضم الياء وكسر الراء","ابن وردان بوجه"],"من أخرج إخراجًا، أي إن البلد الذي خبث لا يُخرج من الثمار إلا ثمارًا ذات نكد.",["d533487f725a1c52:16"]],["local-araf-7-58-yakhruj",["لَا يَخْرُجُ","بفتح الياء وضم الراء","باقي القراء وابن وردان بوجه"],"من خرج يخرج، أي إن هذا البلد الذي خبث لا يخرج نباته من الأرض إلا وهو ذو نكد.",["d533487f725a1c52:16"]],["local-araf-7-188-ana",["أَنَا","بإثبات الألف وصلا بخلف","قالون"],"إثبات الألف وصلًا على حمل الوصل على الوقف؛ فالألف زيدت في الوقف لبيان حركة النون، وقيل هي أصلية كالتاء في أنت. وهذا أحد وجهي قالون قبل همزة القطع المكسورة.",["d533487f725a1c52:72","79f0eb3bf32f4124:161","79f0eb3bf32f4124:162"]],["local-araf-7-157-yamuruhum",["يَأْمُرْهُمْ","بإسكان الراء","أبو عمرو"],"إسكان الراء للتخفيف واجتناب كثرة الحركات؛ من مجموعة الألفاظ الواردة في صفحة 23.",["d533487f725a1c52:73","79f0eb3bf32f4124:23","79f0eb3bf32f4124:24"]],["local-araf-7-157-yamuruhum",["يَأْمُرُهُمْ","باختلاس حركة الراء","الدوري عن أبي عمرو"],"الاختلاس الإتيان بثلثي الحركة، أي معظمها، للتخفيف مع الإبقاء على بعض الحركة الأصلية للدلالة عليها.",["d533487f725a1c52:73","79f0eb3bf32f4124:23","79f0eb3bf32f4124:24"]],["local-araf-7-143-arini",["أَرِنِي","باختلاس حركة الراء","الدوري عن أبي عمرو"],"اختلاس كسرة الراء للتخفيف مع الإبقاء على بعض الحركة للدلالة على أصلها.",["d533487f725a1c52:73","79f0eb3bf32f4124:70"]],["local-araf-7-142-waadna",["وَعَدْنَا","بحذف الألف","أبو عمرو وأبو جعفر ويعقوب"],"من الوعد الذي يكون من طرف واحد؛ وهو هنا وعد الله لموسى عليه السلام.",["d533487f725a1c52:76","79f0eb3bf32f4124:22"]],["local-anfal-24-57-yahsaban",["يَحْسَبَنَّ","بياء الغيب وفتح السين","حمزة وابن عامر"],"فتح السين وكسرها لغتان بمعنى واحد.",["7035b94487fe11d2:14","7035b94487fe11d2:15"]],["local-yunus-20-1-ta",["الطاء","بالإمالة","شعبة وحمزة والكسائي وخلف العاشر"],"من التوجيه العام لحروف التهجي في ص2: الإمالة الكبرى لغة أهل نجد، وفيها التفريق بين حروف التهجي وحروف المعاني التي تمتنع فيها الإمالة.",["c951f029b10e3968:2","c951f029b10e3968:3"]],["local-yunus-26-1-ta",["الطاء","بالإمالة","شعبة وحمزة والكسائي وخلف العاشر"],"من التوجيه العام لحروف التهجي في ص2: الإمالة الكبرى لغة أهل نجد، وفيها التفريق بين حروف التهجي وحروف المعاني التي تمتنع فيها الإمالة.",["c951f029b10e3968:2","c951f029b10e3968:3"]],["local-yunus-27-1-ta",["الطاء","بالإمالة","شعبة وحمزة والكسائي وخلف العاشر"],"من التوجيه العام لحروف التهجي في ص2: الإمالة الكبرى لغة أهل نجد، وفيها التفريق بين حروف التهجي وحروف المعاني التي تمتنع فيها الإمالة.",["c951f029b10e3968:2","c951f029b10e3968:3"]],["local-yunus-28-1-ta",["الطاء","بالإمالة","شعبة وحمزة والكسائي وخلف العاشر"],"من التوجيه العام لحروف التهجي في ص2: الإمالة الكبرى لغة أهل نجد، وفيها التفريق بين حروف التهجي وحروف المعاني التي تمتنع فيها الإمالة.",["c951f029b10e3968:2","c951f029b10e3968:3"]],["local-yunus-36-1-ya",["الياء","بالإمالة","شعبة وحمزة والكسائي وخلف العاشر وروح"],"من التوجيه العام لحروف التهجي في ص2: الإمالة الكبرى لغة أهل نجد، وفيها التفريق بين حروف التهجي وحروف المعاني التي تمتنع فيها الإمالة.",["c951f029b10e3968:2","c951f029b10e3968:3"]],["local-yunus-19-1-ya",["الياء","بالإمالة","ابن عامر وشعبة وحمزة والكسائي وخلف العاشر"],"من التوجيه العام لحروف التهجي في ص2: الإمالة الكبرى لغة أهل نجد، وفيها التفريق بين حروف التهجي وحروف المعاني التي تمتنع فيها الإمالة.",["c951f029b10e3968:2","c951f029b10e3968:4"]],["local-yunus-19-1-ha",["الهاء","بالإمالة","شعبة وأبو عمرو والكسائي"],"من التوجيه العام لحروف التهجي في ص2: الإمالة الكبرى لغة أهل نجد، وفيها التفريق بين حروف التهجي وحروف المعاني التي تمتنع فيها الإمالة.",["c951f029b10e3968:2","c951f029b10e3968:5"]],["local-yunus-20-1-ha",["الهاء","بالإمالة","ورش وأبو عمرو وحمزة والكسائي وشعبة وخلف العاشر"],"من التوجيه العام لحروف التهجي في ص2: الإمالة الكبرى لغة أهل نجد، وفيها التفريق بين حروف التهجي وحروف المعاني التي تمتنع فيها الإمالة.",["c951f029b10e3968:2","c951f029b10e3968:6"]],["local-page-c951f029b10e3968-7",["حا (بالإمالة)","إمالة الحاء في حم","ابن ذكوان وشعبة وحمزة والكسائي وخلف العاشر"],"من التوجيه العام لحروف التهجي في ص2: الإمالة الكبرى لغة أهل نجد، وفيها التفريق بين حروف التهجي وحروف المعاني التي تمتنع فيها الإمالة.",["c951f029b10e3968:2","c951f029b10e3968:7"]],["local-page-c951f029b10e3968-7",["حا (بالفتح)","فتح الحاء في حم","قالون وابن كثير وهشام وحفص وأبو جعفر ويعقوب"],"من التوجيه العام في ص2: الفتح على أصل الكلمة، وهو لغة أهل الحجاز.",["c951f029b10e3968:2","c951f029b10e3968:7"]],["local-hud-27-93-tamalun",["تَعْمَلُونَ","بتاء الخطاب","حفص ونافع وابن عامر وأبو جعفر ويعقوب"],"الخطاب للنبي وأصحابه وكل من يصلح للخطاب، كما ورد في التوجيه.",["6d2074773243d3bb:31"]],["local-hud-27-93-tamalun",["يَعْمَلُونَ","بياء الغيب","أبو عمرو وابن كثير وشعبة وحمزة والكسائي وخلف العاشر"],"بياء الغيبة للإخبار عن الغائبين.",["6d2074773243d3bb:31"]]];
+function fillSupplementalGuidance() {
+  const byId = new Map(verses.map(v => [v.id, v]));
+  const bySource = new Map(sources.map(source => [source.id, source]));
+  for (const [id, face, note, refs] of supplementalGuidance) {
+    const verse = byId.get(id);
+    const rows = (verse ? readings[verse.reading] : []).filter(row => face.every((value, i) => row[i] === value));
+    if (rows.length !== 1 || rows[0][3].trim()) continue;
+    const citations = refs.map(ref => {
+      const [sourceId, number] = ref.split(':');
+      const source = bySource.get(sourceId);
+      const page = source?.pages.find(page => String(page.number) === number);
+      return page ? { label: titleFor(source) + ' · ص ' + number, route: page.route } : null;
+    }).filter(Boolean);
+    if (citations.length !== refs.length) continue;
+    rows[0][3] = note;
+    verse.supplementalSources ??= {};
+    verse.supplementalSources[rows[0].slice(0, 3).join('\0')] = citations;
+  }
+}
+
 function addMissingHishamExamples() {
   const covered = new Set(verses.map(verse => hishamExceptionFor(verse)?.id).filter(Boolean));
   for (const entry of hishamExceptions) {
@@ -927,6 +949,13 @@ function verseView(verse, index) {
       'بعض الأوجه معروضة دون توجيه معتمد في هذه البطاقة.',
       { class: 'muted guidance-availability' }));
   }
+  if (verse.supplementalSources) {
+    const refs = new Map(Object.values(verse.supplementalSources).flat().map(ref => [ref.route, ref.label]));
+    const section = el('section', '', { class: 'reading-guidance' });
+    section.append(el('h3', 'صفحات مراجعة التوجيه'));
+    for (const [route, label] of refs) { const p = el('p', ''); p.append(link(label, route, 'muted')); section.append(p); }
+    panel.append(section);
+  }
   const witnesses = (Array.isArray(verse.witnesses) ? verse.witnesses : [verse.witnesses]).filter(item => typeof item === 'string' && item.trim());
   if (witnesses.length) {
     const evidence = el('section', '', { class: 'reading-guidance' });
@@ -1048,6 +1077,7 @@ async function loadSources() {
     } catch { localReviewError = true; }
     applyReviewedFarsh();
     addMissingHishamExamples();
+    fillSupplementalGuidance();
   } catch {
     sourceError = true;
   }
