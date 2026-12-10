@@ -6,6 +6,10 @@ const farshTelegram = 'https://t.me/Alraasikhatfaarsh';
 // Text-only additions, checked against the cited pages of the supplied Farsh PDFs.
 // Kept separate from the base files so existing V30 imports can still be read.
 const reviewedFarsh = [
+  [{"id":"local-durra-baq-2-115-thamma","source":"usul-durra-raa-lam-rasm","reference":"البقرة · الآية ١١٥","surah":"البقرة","word":"ثَمَّ","page":"8","reading":"local-durra-baq-2-115-thamma","guidanceRule":"thammaRuwais","localNote":"شاهد الموضع في المصدر: «فثَمَّ وجه الله». هذه البطاقة توثّق أداء رويس فقط، ولا تحصر أوجه القرّاء الآخرين."},[["ثَمَّهْ / ثَمَّ","بإثبات هاء السكت وقفًا، وحذفها وصلًا","رويس","ذكر الشرح أن من توجيه زيادة الهاء عند الوقف التمييز بين «ثَمَّ» الظرفية و«ثُمَّ» العاطفة."]]],
+  [{"id":"local-durra-shuara-26-64-thamma","source":"usul-durra-raa-lam-rasm","reference":"الشعراء · الآية ٦٤","surah":"الشعراء","word":"ثَمَّ","page":"8","reading":"local-durra-shuara-26-64-thamma","guidanceRule":"thammaRuwais","localNote":"شاهد الموضع في المصدر: «وأزلفنا ثَمَّ الآخرين». هذه البطاقة توثّق أداء رويس فقط، ولا تحصر أوجه القرّاء الآخرين."},[["ثَمَّهْ / ثَمَّ","بإثبات هاء السكت وقفًا، وحذفها وصلًا","رويس","ذكر الشرح أن من توجيه زيادة الهاء عند الوقف التمييز بين «ثَمَّ» الظرفية و«ثُمَّ» العاطفة."]]],
+  [{"id":"local-durra-insan-76-20-thamma","source":"usul-durra-raa-lam-rasm","reference":"الإنسان · الآية ٢٠","surah":"الإنسان","word":"ثَمَّ","page":"8","reading":"local-durra-insan-76-20-thamma","guidanceRule":"thammaRuwais","localNote":"شاهد الموضع في المصدر: «وإذا رأيت ثَمَّ رأيت». هذه البطاقة توثّق أداء رويس فقط، ولا تحصر أوجه القرّاء الآخرين."},[["ثَمَّهْ / ثَمَّ","بإثبات هاء السكت وقفًا، وحذفها وصلًا","رويس","ذكر الشرح أن من توجيه زيادة الهاء عند الوقف التمييز بين «ثَمَّ» الظرفية و«ثُمَّ» العاطفة."]]],
+  [{"id":"local-durra-takwir-81-21-thamma","source":"usul-durra-raa-lam-rasm","reference":"التكوير · الآية ٢١","surah":"التكوير","word":"ثَمَّ","page":"8","reading":"local-durra-takwir-81-21-thamma","guidanceRule":"thammaRuwais","localNote":"شاهد الموضع في المصدر: «مطاع ثَمَّ أمين». هذه البطاقة توثّق أداء رويس فقط، ولا تحصر أوجه القرّاء الآخرين."},[["ثَمَّهْ / ثَمَّ","بإثبات هاء السكت وقفًا، وحذفها وصلًا","رويس","ذكر الشرح أن من توجيه زيادة الهاء عند الوقف التمييز بين «ثَمَّ» الظرفية و«ثُمَّ» العاطفة."]]],
   [{"id":"local-araf-7-25-tukhrajun","source":"d533487f725a1c52","reference":"الأعراف · الآية ٢٥","surah":"الأعراف","word":"تخرجون","page":"3","reading":"local-araf-7-25-tukhrajun","guidancePage":"6"},[["تَخْرُجُونَ","فتح التاء وضم الراء","حمزة والكسائي وابن ذكوان ويعقوب وخلف العاشر","بُني الفعل للفاعل وأُسند إلى المخاطبين؛ ويذكر المصدر موافقته لسياق «تحيون» و«تموتون» في الأعراف."],["تُخْرَجُونَ","ضم التاء وفتح الراء","أهل سما وهشام وعاصم وأبو جعفر","بُني الفعل للمفعول؛ لأنهم لا يخرجون حتى يُخرَجوا."]]],
   [{"id":"local-araf-43-11-tukhrajun","source":"d533487f725a1c52","reference":"الزخرف · الآية ١١","surah":"الزخرف","word":"تخرجون","page":"4","reading":"local-araf-43-11-tukhrajun","guidancePage":"6"},[["تَخْرُجُونَ","فتح التاء وضم الراء","حمزة والكسائي وابن ذكوان وخلف العاشر","بُني الفعل للفاعل وأُسند إلى المخاطبين؛ ويذكر المصدر موافقته لسياق «تحيون» و«تموتون» في الأعراف."],["تُخْرَجُونَ","ضم التاء وفتح الراء","أهل سما وهشام وعاصم ويعقوب وأبو جعفر","بُني الفعل للمفعول؛ لأنهم لا يخرجون حتى يُخرَجوا."]]],
   [{"id":"local-araf-30-19-tukhrajun","source":"d533487f725a1c52","reference":"الروم · الآية ١٩","surah":"الروم","word":"تخرجون","page":"4","reading":"local-araf-30-19-tukhrajun","guidancePage":"6"},[["تَخْرُجُونَ","فتح التاء وضم الراء","حمزة والكسائي وابن ذكوان بخلف وخلف العاشر","بُني الفعل للفاعل وأُسند إلى المخاطبين؛ ويذكر المصدر موافقته لسياق «تحيون» و«تموتون» في الأعراف."],["تُخْرَجُونَ","ضم التاء وفتح الراء","أهل سما وهشام وعاصم ويعقوب وأبو جعفر وابن ذكوان بخلف","بُني الفعل للمفعول؛ لأنهم لا يخرجون حتى يُخرَجوا."]]],
@@ -295,9 +299,9 @@ const reviewedFarsh = [
   [{"id":"local-nisa-65-11-mubayyinat","source":"196aaea9e27dab95","reference":"الطلاق · الآية ١١","surah":"الطلاق","word":"مبينات","page":"20","reading":"local-nisa-65-11-mubayyinat","guidancePage":"19","localNote":"ص١٩ يشرح الفرق الصرفي في المفرد، وص٢٠ يثبت القراء في صيغة الجمع. اقتصرنا على الفرق الصرفي المشترك."},[["مُبَيِّنَاتٍ","بكسر الياء","ابن عامر وحمزة والكسائي وحفص وخلف العاشر","اسم فاعل من «بَيَّنَ يُبَيِّنُ»."],["مُبَيَّنَاتٍ","بفتح الياء","باقي القراء","اسم مفعول من «بَيَّنَ يُبَيِّنُ»."]]],
   [{"id":"local-tawba-33-51-turji","source":"4d8d328c513030be","reference":"الأحزاب · الآية ٥١","surah":"الأحزاب","word":"ترجي","page":"23","reading":"local-tawba-33-51-turji","guidancePage":"23","localNote":"الجدول يجمع «ترجي» و«مرجون»؛ تعليل أصل الفعل مأخوذ من شرح «مرجون»، ولم يُنقل إعراب اسم المفعول إلى الفعل."},[["تُرْجِئُ","بهمز بعد الجيم","شعبة وابن كثير وأبو عمرو وابن عامر ويعقوب","من «أرجأ» المهموز، بمعنى أخَّر، ونسبه الملف إلى لغة تميم."],["تُرْجِي","بدون همز","نافع وحفص وحمزة والكسائي وأبو جعفر وخلف العاشر","من «أرجى» غير المهموز، بمعنى أخَّر، ونسبه الملف إلى لغة قريش."]]],
   [{"id":"local-nisa-35-33-yadkhulunaha","source":"196aaea9e27dab95","reference":"فاطر · الآية ٣٣","surah":"فاطر","word":"يدخلونها","page":"47","reading":"local-nisa-35-33-yadkhulunaha","localNote":"أُخذ الفرق النحوي بين البناءين من شرح الموضع النظير في فرش غافر، ص١٥، دون نقل سياق الآية الأخرى.","guidanceRule":"entryForms"},[["يُدْخَلُونَهَا","بضم الياء وفتح الخاء","أبو عمرو","صيغة البناء للمفعول؛ وواو الجماعة نائب فاعل."],["يَدْخُلُونَهَا","بفتح الياء وضم الخاء","باقي القراء","صيغة البناء للفاعل؛ وواو الجماعة فاعل."]]],
-  [{"id":"local-qalammud-101-10-mahiya","source":"3a7e60047af0964e","reference":"القارعة · الآية ١٠","surah":"القارعة","word":"ماهيه","page":"5","reading":"local-qalammud-101-10-mahiya","localNote":"هذه الهاء ثابتة في الرسم، ويثبتها الثلاثة في الوقف تبعًا للرسم. ذكر المصدر مَن يثبتها عند الوصل، ولم يفرد تعليلًا لذلك في هذا الموضع.","guidanceRule":"haaSakt"},[["ماهي","حذف هاء السكت وصلا","حمزة ويعقوب","أصل هاء السكت أنها تُزاد عند الوقف لبيان الحركة، وتسقط في الإدراج. وعلى هذا يُفهم حذفها في الوصل."],["ماهيه","إثبات الهاء ساكنة","باقي القراء",""]]],
-  [{"id":"local-qalammud-69-28-mali","source":"3a7e60047af0964e","reference":"الحاقة · الآية ٢٨","surah":"الحاقة","word":"ماليه","page":"5","reading":"local-qalammud-69-28-mali","localNote":"هذه الهاء ثابتة في الرسم، ويثبتها الثلاثة في الوقف تبعًا للرسم. ذكر المصدر مَن يثبتها عند الوصل، ولم يفرد تعليلًا لذلك في هذا الموضع.","guidanceRule":"haaSakt"},[["مالي","حذف هاء السكت وصلا","حمزة ويعقوب","أصل هاء السكت أنها تُزاد عند الوقف لبيان الحركة، وتسقط في الإدراج. وعلى هذا يُفهم حذفها في الوصل."],["ماليه","إثبات الهاء ساكنة","باقي القراء",""]]],
-  [{"id":"local-qalammud-69-29-sultani","source":"3a7e60047af0964e","reference":"الحاقة · الآية ٢٩","surah":"الحاقة","word":"سلطانيه","page":"5","reading":"local-qalammud-69-29-sultani","localNote":"هذه الهاء ثابتة في الرسم، ويثبتها الثلاثة في الوقف تبعًا للرسم. ذكر المصدر مَن يثبتها عند الوصل، ولم يفرد تعليلًا لذلك في هذا الموضع.","guidanceRule":"haaSakt"},[["سلطاني","حذف هاء السكت وصلا","حمزة ويعقوب","أصل هاء السكت أنها تُزاد عند الوقف لبيان الحركة، وتسقط في الإدراج. وعلى هذا يُفهم حذفها في الوصل."],["سلطانيه","إثبات الهاء ساكنة","باقي القراء",""]]],
+  [{"id":"local-qalammud-101-10-mahiya","source":"3a7e60047af0964e","reference":"القارعة · الآية ١٠","surah":"القارعة","word":"ماهيه","page":"5","reading":"local-qalammud-101-10-mahiya","localNote":"هذه الهاء ثابتة في الرسم، ويثبتها الثلاثة في الوقف تبعًا للرسم. ذكر المصدر مَن يثبتها عند الوصل، ولم يفرد تعليلًا لذلك في هذا الموضع.","guidanceRule":"haaSakt","performanceRule":"haaSaktWaqf"},[["ماهي","حذف هاء السكت وصلا","حمزة ويعقوب","أصل هاء السكت أنها تُزاد عند الوقف لبيان الحركة، وتسقط في الإدراج. وعلى هذا يُفهم حذفها في الوصل."],["ماهيه","إثبات الهاء ساكنة","باقي القراء",""]]],
+  [{"id":"local-qalammud-69-28-mali","source":"3a7e60047af0964e","reference":"الحاقة · الآية ٢٨","surah":"الحاقة","word":"ماليه","page":"5","reading":"local-qalammud-69-28-mali","localNote":"هذه الهاء ثابتة في الرسم، ويثبتها الثلاثة في الوقف تبعًا للرسم. ذكر المصدر مَن يثبتها عند الوصل، ولم يفرد تعليلًا لذلك في هذا الموضع.","guidanceRule":"haaSakt","performanceRule":"haaSaktWaqf"},[["مالي","حذف هاء السكت وصلا","حمزة ويعقوب","أصل هاء السكت أنها تُزاد عند الوقف لبيان الحركة، وتسقط في الإدراج. وعلى هذا يُفهم حذفها في الوصل."],["ماليه","إثبات الهاء ساكنة","باقي القراء",""]]],
+  [{"id":"local-qalammud-69-29-sultani","source":"3a7e60047af0964e","reference":"الحاقة · الآية ٢٩","surah":"الحاقة","word":"سلطانيه","page":"5","reading":"local-qalammud-69-29-sultani","localNote":"هذه الهاء ثابتة في الرسم، ويثبتها الثلاثة في الوقف تبعًا للرسم. ذكر المصدر مَن يثبتها عند الوصل، ولم يفرد تعليلًا لذلك في هذا الموضع.","guidanceRule":"haaSakt","performanceRule":"haaSaktWaqf"},[["سلطاني","حذف هاء السكت وصلا","حمزة ويعقوب","أصل هاء السكت أنها تُزاد عند الوقف لبيان الحركة، وتسقط في الإدراج. وعلى هذا يُفهم حذفها في الوصل."],["سلطانيه","إثبات الهاء ساكنة","باقي القراء",""]]],
   [{"id":"local-yunus-20-1-ta","source":"c951f029b10e3968","reference":"طه · الآية ١","surah":"طه","word":"الطاء في فاتحة السورة","page":"3","reading":"local-yunus-20-1-ta","localNote":"أُضيف توجيه الفتح العام من باب الفتح والإمالة؛ لا يتضمن الجدول تعليلًا مستقلًا لكل وجه في هذا الموضع.","guidanceRule":"imalaOpen"},[["الطاء","بالإمالة","شعبة وحمزة والكسائي وخلف العاشر",""],["الطاء","بالفتح","أهل سما وابن عامر وحفص وأبو جعفر ويعقوب","الفتح هو أصل النطق بالألف المفتوحة، فلا يحتاج إلى سبب خاص كما يذكر باب الفتح والإمالة."]]],
   [{"id":"local-yunus-26-1-ta","source":"c951f029b10e3968","reference":"الشعراء · الآية ١","surah":"الشعراء","word":"الطاء في فاتحة السورة","page":"3","reading":"local-yunus-26-1-ta","localNote":"أُضيف توجيه الفتح العام من باب الفتح والإمالة؛ لا يتضمن الجدول تعليلًا مستقلًا لكل وجه في هذا الموضع.","guidanceRule":"imalaOpen"},[["الطاء","بالإمالة","شعبة وحمزة والكسائي وخلف العاشر",""],["الطاء","بالفتح","أهل سما وابن عامر وحفص وأبو جعفر ويعقوب","الفتح هو أصل النطق بالألف المفتوحة، فلا يحتاج إلى سبب خاص كما يذكر باب الفتح والإمالة."]]],
   [{"id":"local-yunus-27-1-ta","source":"c951f029b10e3968","reference":"النمل · الآية ١","surah":"النمل","word":"الطاء في فاتحة السورة","page":"3","reading":"local-yunus-27-1-ta","localNote":"أُضيف توجيه الفتح العام من باب الفتح والإمالة؛ لا يتضمن الجدول تعليلًا مستقلًا لكل وجه في هذا الموضع.","guidanceRule":"imalaOpen"},[["الطاء","بالإمالة","شعبة وحمزة والكسائي وخلف العاشر",""],["الطاء","بالفتح","أهل سما وابن عامر وحفص وأبو جعفر ويعقوب","الفتح هو أصل النطق بالألف المفتوحة، فلا يحتاج إلى سبب خاص كما يذكر باب الفتح والإمالة."]]],
@@ -385,10 +389,11 @@ const reviewedVerseAliases = new Map([
   ['local-nisa-40-60-sayadkhulun', 'local-ghafir-40-60-sayadkhulun'],
 ]);
 const reviewedGuidanceRules = Object.freeze({
+  thammaRuwais: { label: 'أصول الدرة، ثَمَّ الظرفية · ص ٢، ٨، ١٨، ٢٣', href: 'usul-al-durra.html#raa-lam-rasm-11', title: 'توجيه الوقف عند رويس', specific: true },
   qunbulMulk: { label: 'باب الهمزتين من كلمة · ص ١٥–١٦', href: 'usul-al-shatibiyya.html#hamz-one-14', specific: true },
   idghamWajh: { label: 'باب الإدغام الكبير من الدرة · ص ١١–١٤', href: 'usul-al-durra.html#idgham-14', title: 'تفصيل الأداء وتوجيهه', specific: true },
-  hishamAraf: { label: 'باب الهمزتين من كلمة · ص ٦ و٩–١٠', href: 'usul-al-shatibiyya.html#hamz-one-7', title: 'توجيه وجه هشام', specific: true },
-  abatTwoSources: { label: 'المفيد، باب الوقف على مرسوم الخط · ص ٣٩٣', href: 'usul-al-shatibiyya.html#full-rasm', specific: true },
+  hishamAraf: { label: 'باب الهمزتين من كلمة · ص ٦ و٢٢', href: 'usul-al-shatibiyya.html#hamz-one-7', title: 'توجيه وجه هشام', specific: true },
+  abatTwoSources: { label: 'المفيد، باب الوقف على مرسوم الخط · ص ٣٩٣', href: 'usul-al-shatibiyya.html#full-rasm-5', specific: true },
   thirdRoot: { label: 'فرش البقرة · ص ١٢٣ و١٢٧', href: '#page/79f0eb3bf32f4124/127', title: 'التوجيه العام للضم والإسكان', specific: true },
   naja: {"label": "فرش الأنعام · ص ٢٦", "href": "#page/77ce402218125d23/26", "specific": true},
   taIdgham2: { label: "باب إدغام المتقاربين · ص ٩", href: "usul-al-shatibiyya.html#idgham-near-12", title: "التوجيه العام للإدغام", specific: true },
@@ -410,6 +415,11 @@ const reviewedGuidanceRules = Object.freeze({
 });
 
 const reviewedPerformanceNotes = Object.freeze({
+  haaSaktWaqf: {
+    title: 'الفرق بين الوصل والوقف في هاء السكت',
+    paragraphs: ['الهاء ثابتة رسمًا في هذه الألفاظ. في الوصل يحذفها حمزة ويعقوب كما في ملخّص القرّاء العشرة. وفي الوقف يثبتها أبو جعفر ويعقوب وخلف العاشر تبعًا للرسم؛ فلا يُحمَل حذف يعقوب في الوصل على الوقف.'],
+    links: [['من أصول الدرة · ص ٣، ٩–١٠، ٢٣', 'usul-al-durra.html#raa-lam-rasm-12']]
+  },
   mukarrar: {
     title: 'أداء الهمزتين في الاستفهام المكرّر',
     paragraphs: [
@@ -445,6 +455,91 @@ const reviewedPerformanceNotes = Object.freeze({
     links: [['المفيد · ص ٥٧؛ ومعنى النقل في باب الهمزتين', 'usul-al-shatibiyya.html#hamz-one-2']]
   },
 });
+
+// Exact exceptions named in the supplied Shatibiyya chapter, pages 6 and 22.
+const hishamExceptions = [
+  {
+    "id": "local-usul-maryam-19-66-hisham",
+    "surah": "مريم",
+    "number": "٦٦",
+    "word": "أئذا",
+    "aliases": [
+      "إذا"
+    ],
+    "both": false
+  },
+  {
+    "id": "local-usul-araf-7-113-hisham",
+    "surah": "الأعراف",
+    "number": "١١٣",
+    "word": "أئن لنا",
+    "aliases": [
+      "إن لنا"
+    ],
+    "both": false
+  },
+  {
+    "id": "local-usul-shuara-26-41-hisham",
+    "surah": "الشعراء",
+    "number": "٤١",
+    "word": "أئن لنا",
+    "aliases": [
+      "إن لنا"
+    ],
+    "both": false
+  },
+  {
+    "id": "local-usul-saffat-37-52-hisham",
+    "surah": "الصافات",
+    "number": "٥٢",
+    "word": "أئنك",
+    "aliases": [
+      "إنك"
+    ],
+    "both": false
+  },
+  {
+    "id": "local-usul-saffat-37-86-hisham",
+    "surah": "الصافات",
+    "number": "٨٦",
+    "word": "أئفكًا",
+    "aliases": [],
+    "both": false
+  },
+  {
+    "id": "local-usul-fussilat-41-9-hisham",
+    "surah": "فصلت",
+    "number": "٩",
+    "word": "أئنكم",
+    "aliases": [
+      "إنكم"
+    ],
+    "both": true
+  }
+];
+const hishamSourceLink = 'usul-al-shatibiyya.html#hamz-one-7';
+
+function hishamExceptionFor(verse) {
+  if (verse.pageReview) return null;
+  const word = normalize(verse.word || '');
+  return hishamExceptions.find(entry =>
+    normalize(entry.surah) === normalize(verse.surah || '') &&
+    Number(normalize(entry.number)) === ayahNumber(verse) &&
+    [entry.word, ...entry.aliases].some(form => normalize(form) === word)) || null;
+}
+
+function addMissingHishamExamples() {
+  const covered = new Set(verses.map(verse => hishamExceptionFor(verse)?.id).filter(Boolean));
+  for (const entry of hishamExceptions) {
+    if (covered.has(entry.id) || Object.hasOwn(readings, entry.id)) continue;
+    const localNote = 'هذه البطاقة توثّق أداء هشام فقط؛ وليست جدولًا لجميع القرّاء.';
+    verses.push({ id: entry.id, surah: entry.surah, reference: entry.surah + ' · الآية ' + entry.number,
+      word: entry.word, reading: entry.id, localNote });
+    readings[entry.id] = [[entry.word,
+      entry.both ? 'تحقيق الثانية أو تسهيلها، كلاهما مع الإدخال' : 'تحقيق الهمزة الثانية المكسورة مع الإدخال فقط',
+      'هشام', '']];
+  }
+}
 
 function applyReviewedFarsh() {
   verses = verses.filter(verse => !reviewedVerseAliases.has(verse.id));
@@ -814,9 +909,19 @@ function verseView(verse, index) {
     details.append(bibliography);
     panel.append(details);
   }
+  const exception = hishamExceptionFor(verse);
+  if (exception) {
+    const detail = el('section', '', { class: 'reading-guidance reading-performance' });
+    detail.append(el('h3', 'أداء هشام'),
+      el('p', exception.both
+        ? 'لهشام في هذا الموضع وجهان: تحقيق الثانية أو تسهيلها، كلاهما مع الإدخال، والتسهيل مقدّم في الشرح.'
+        : 'يحقّق هشام الهمزة الثانية المكسورة مع الإدخال فقط في هذا الموضع.'),
+      link('استثناءات هشام في باب الهمزتين من كلمة · ص ٦ و٢٢', hishamSourceLink, 'muted'));
+    panel.append(detail);
+  }
   const facesShown = readings[verse.reading] || [];
   const missingCount = facesShown.filter((row) => !row[3]?.trim()).length;
-  if (!verse.pageReview && missingCount) {
+  if (!verse.pageReview && missingCount && exception?.id !== verse.id) {
     panel.append(el('p', missingCount === facesShown.length ?
       'الأوجه معروضة كما في الجدول، ولا يوجد لها توجيه معتمد في هذه البطاقة.' :
       'بعض الأوجه معروضة دون توجيه معتمد في هذه البطاقة.',
@@ -942,6 +1047,7 @@ async function loadSources() {
       } else if (localResponse.status !== 404) throw new Error('Local data unavailable');
     } catch { localReviewError = true; }
     applyReviewedFarsh();
+    addMissingHishamExamples();
   } catch {
     sourceError = true;
   }
