@@ -23,6 +23,7 @@ function Reader() {
   const [loading,setLoading]=useState(true);
   const [data,setData]=useState(null);
   const currentHash=useRef('');
+  const pendingHash=useRef('');
   const ref=useRef(null);
   const busy=useRef(false);
   const saved=useMemo(()=>new File(Paths.document,'muyassar-private-index.json'),[]);
@@ -35,8 +36,14 @@ function Reader() {
     })();
     return()=>{alive=false;};
   },[saved]);
-  const go=useCallback(next=>{
-    if(!Object.hasOwn(bookPaths,next)||next===page)return;
+  const go=useCallback((next, hash='')=>{
+    if(typeof next!=='string'||!Object.hasOwn(bookPaths,next))return;
+    const anchor=typeof hash==='string' && /^#[a-zA-Z0-9/_-]{1,120}$/.test(hash)?hash:'';
+    if(next===page){
+      if(anchor)ref.current?.injectJavaScript(`location.hash=${JSON.stringify(anchor)};true;`);
+      return;
+    }
+    pendingHash.current=anchor;
     setLoading(true);setFailed(false);currentHash.current='';setPage(next);
   },[page]);
   useEffect(()=>{
@@ -59,7 +66,7 @@ function Reader() {
     try{
       const u=new URL(url);
       if(u.origin===base && u.pathname===bookPaths[page])return true;
-      if(u.origin===base && pathBooks[u.pathname])go(pathBooks[u.pathname]);
+      if(u.origin===base && pathBooks[u.pathname])go(pathBooks[u.pathname],u.hash);
       else if(telegram(url))openTelegram(url);
     }catch{}
     return false;
@@ -97,7 +104,7 @@ function Reader() {
     try{
       if(nativeEvent.data.length>2000)return;
       const {action,value}=JSON.parse(nativeEvent.data);
-      if(action==='page')go(value);
+      if(action==='page')go(value?.key,value?.hash);
       if(action==='external')openTelegram(value);
       if(action==='location'&&typeof value==='string')currentHash.current=value;
       if(action==='import'&&page==='home')void importIndex();
@@ -113,7 +120,12 @@ function Reader() {
       : ready && <WebView ref={ref} key={page+':'+revision} style={styles.web} source={source}
           originWhitelist={['*']} onShouldStartLoadWithRequest={onNavigate} onMessage={onMessage}
           onError={()=>{setLoading(false);setFailed(true);}}
-          onLoadEnd={()=>setLoading(false)} onContentProcessDidTerminate={()=>{setLoading(false);setFailed(true);}}
+          onLoadEnd={()=>{
+            const next=pendingHash.current;
+            pendingHash.current='';
+            if(next)ref.current?.injectJavaScript(`location.hash=${JSON.stringify(next)};true;`);
+            setLoading(false);
+          }} onContentProcessDidTerminate={()=>{setLoading(false);setFailed(true);}}
           javaScriptEnabled domStorageEnabled={false} allowFileAccess={false} mixedContentMode="never"
           setSupportMultipleWindows={false} allowsBackForwardNavigationGestures={false} />}
     {!failed&&loading&&<View pointerEvents="none" style={styles.loading}><ActivityIndicator color="#143b30" /></View>}
