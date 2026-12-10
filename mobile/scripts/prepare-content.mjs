@@ -12,6 +12,7 @@ const publicData = { 'manifest.json': manifest, 'verses.json': verses, 'readings
 const js = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const bridge = `<script>
 const nativeSend=(action,value)=> window.ReactNativeWebView?.postMessage(JSON.stringify({action,value}));
+let readerProgress=/*NATIVE_READER_PROGRESS*/null;
 const localPages={'/index.html':'home','/usul-al-shatibiyya.html':'shat','/usul-al-durra.html':'durra','/':'home'};
 document.addEventListener('click',event=>{
   const target=event.target.closest('a[href]');
@@ -23,9 +24,49 @@ document.addEventListener('click',event=>{
   if(url.hostname==='muyassar.invalid'&&localPages[url.pathname]) nativeSend('page',{key:localPages[url.pathname],hash:url.hash});
   else if(url.protocol==='https:'&&url.hostname==='t.me') nativeSend('external',url.href);
 });
-addEventListener('hashchange',()=>nativeSend('location',location.hash));
+let pendingVerseObserver;
+function trackReading(){
+  pendingVerseObserver?.disconnect();
+  pendingVerseObserver=null;
+  const key=localPages[location.pathname], hash=location.hash;
+  if(key==='home' && hash.startsWith('#verse/')){
+    const main=document.getElementById('main');
+    if(!main)return;
+    const report=()=>{
+      const title=main.querySelector('.reading-title h1');
+      if(!title || location.hash!==hash)return false;
+      const reference=title.previousElementSibling?.textContent;
+      readerProgress={key,hash,label:[reference,title.textContent].filter(Boolean).join(' · ').slice(0,100)};
+      nativeSend('progress',readerProgress);
+      return true;
+    };
+    // The app swaps the main article after its embedded data is loaded.
+    pendingVerseObserver=new MutationObserver(()=>{if(report())pendingVerseObserver?.disconnect();});
+    pendingVerseObserver.observe(main,{childList:true});
+    setTimeout(()=>{if(location.hash===hash&&report())pendingVerseObserver?.disconnect();},0);
+    return;
+  }
+  if(key!=='shat' && key!=='durra')return;
+  const target=document.getElementById(hash.slice(1));
+  const chapter=target?.closest('article.chapter');
+  if(!chapter)return;
+  const label=chapter.querySelector('h2')?.textContent;
+  if(target.matches('details.topic'))target.open=true;
+  if(label)nativeSend('progress',{key,hash,label:label.slice(0,100)});
+}
+addEventListener('hashchange',()=>{
+  nativeSend('location',location.hash);
+  trackReading();
+});
 addEventListener('DOMContentLoaded',()=>{
   nativeSend('location',location.hash);
+  trackReading();
+  document.addEventListener('toggle',event=>{
+    const target=event.target, key=localPages[location.pathname];
+    if((key!=='shat'&&key!=='durra') || !target.matches?.('details.topic[id][open]'))return;
+    const label=target.closest('article.chapter')?.querySelector('h2')?.textContent;
+    if(label)nativeSend('progress',{key,hash:'#'+target.id,label:label.slice(0,100)});
+  },true);
   const size=document.querySelector('.reader-size');
   size?.setAttribute('aria-pressed',String(document.documentElement.classList.contains('reader-large')));
   size?.addEventListener('click',()=>{
@@ -87,6 +128,13 @@ body main,body footer,body .offline-panel,body #private-index{width:min(calc(100
 .reader-welcome h1{font-weight:800;line-height:1.22}
 .reader-welcome .reader-start{display:inline-flex;align-items:center;background:#f8e9bd;color:#193c30;text-decoration:none;font-weight:780;padding:.3rem .85rem;margin-top:.8rem;min-height:46px;border-radius:.65rem}
 .reader-deck{gap:.55rem}
+.reader-resume{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.7rem;margin:.85rem 0 0;padding:.65rem .8rem;min-height:52px;text-decoration:none;border:1px solid #a8bfae;border-radius:.72rem;background:#e8f0e5;color:#173f32}
+.reader-resume :is(strong,small){display:block}
+.reader-resume small{font-size:.82rem;color:#385e4e}
+.reader-filters{grid-column:1/-1;margin:0;border:1px solid var(--reader-line);padding:.2rem .6rem}
+.reader-filters summary{min-height:44px;align-content:center}
+.reader-filter-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem;padding-block:.1rem .65rem}
+.search-controls>.search-field{grid-column:1/-1}
 .reader-deck .reader-card{min-height:70px;background:var(--reader-card);padding:.75rem .7rem}
 .reader-deck .reader-feature{background:#eaf2e8}
 .reader-subtitle{color:var(--reader-muted)}
@@ -121,12 +169,20 @@ html{scroll-padding-top:5rem}
 @media(max-width:370px){body .reader-header a.reader-shortcut,body .reader-header button.reader-size,body .reader-header a.reader-home{padding-inline:.35rem;font-size:.76rem}}
 @media(prefers-contrast:more){.reader-card,.topic,.reading-face,.search-controls{border-color:#385e50!important}}
 </style>`;
-const readerCover = "function cover() {\n  const welcome = el('section', '', { class: 'reader-welcome' });\n  welcome.append(el('p', 'القراءات العشر', { class: 'reader-kicker' }), el('h1', 'مُيسّر القراءات'),\n    el('p', 'تصفّح مواضع القراءات في المصحف أو اختر بابًا لعرض الشرح تحت العبارة.'),\n    link('افتح الآيات التفاعلية', '#verses', 'reader-start'));\n  const decks = el('nav', '', { class: 'reader-deck', 'aria-label': 'الأقسام' });\n  const items = [\n    ['المصحف التفاعلي', 'ابحث بالسورة أو رقم الآية أو الكلمة', '#verses'],\n    ['أصول الشاطبية', 'تصفّح الأبواب والشروح والأسئلة', 'usul-al-shatibiyya.html'],\n    ['أصول الدرة', 'تصفّح الأبواب والشروح', 'usul-al-durra.html'],\n    ['التتمات', 'تصفّح العناوين المتاحة في الفهرس', '#section/supplements'],\n  ];\n  const sectionIcons = ['۞', 'ش', 'د', '≡'];\n  items.forEach(([title, subtitle, href], i) => {\n    const row = link('', href, i === 0 ? 'card reader-card reader-feature' : 'card reader-card');\n    const label = el('span');\n    label.append(el('strong', title, { class: 'reader-title' }), el('span', subtitle, { class: 'reader-subtitle' }));\n    row.append(el('span', sectionIcons[i], { class: 'reader-number', 'aria-hidden': 'true' }),\n      label, el('span', '‹', { class: 'reader-arrow', 'aria-hidden': 'true' }));\n    decks.append(row);\n  });\n  const extras = el('div', '', { class: 'reader-footer-actions' });\n  extras.append(link('ملفات الفرش', '#section/farsh', ''), link('قنوات الشرح على تليجرام', '#telegram-sources', ''));\n  extras.lastElementChild.addEventListener('click', event => {\n    event.preventDefault();\n    const sources = document.getElementById('telegram-sources');\n    sources.scrollIntoView({ block: 'start' });\n    sources.focus({ preventScroll: true });\n  });\n  main.append(welcome, el('h2', 'الأقسام', { class: 'reader-label' }), decks, extras);\n}";
+const readerCover = "function cover() {\n  const welcome = el('section', '', { class: 'reader-welcome' });\n  welcome.append(el('p', 'القراءات العشر', { class: 'reader-kicker' }), el('h1', 'مُيسّر القراءات'),\n    el('p', 'تصفّح مواضع القراءات في المصحف أو اختر بابًا لعرض الشرح تحت العبارة.'),\n    link('افتح الآيات التفاعلية', '#verses', 'reader-start'));\n  const decks = el('nav', '', { class: 'reader-deck', 'aria-label': 'الأقسام' });\n  const items = [\n    ['المصحف التفاعلي', 'ابحث بالسورة أو رقم الآية أو الكلمة', '#verses'],\n    ['أصول الشاطبية', 'تصفّح الأبواب والشروح والأسئلة', 'usul-al-shatibiyya.html'],\n    ['أصول الدرة', 'تصفّح الأبواب والشروح', 'usul-al-durra.html'],\n    ['التتمات', 'تصفّح العناوين المتاحة في الفهرس', '#section/supplements'],\n  ];\n  const sectionIcons = ['۞', 'ش', 'د', '≡'];\n  items.forEach(([title, subtitle, href], i) => {\n    const row = link('', href, i === 0 ? 'card reader-card reader-feature' : 'card reader-card');\n    const label = el('span');\n    label.append(el('strong', title, { class: 'reader-title' }), el('span', subtitle, { class: 'reader-subtitle' }));\n    row.append(el('span', sectionIcons[i], { class: 'reader-number', 'aria-hidden': 'true' }),\n      label, el('span', '‹', { class: 'reader-arrow', 'aria-hidden': 'true' }));\n    decks.append(row);\n  });\n  const extras = el('div', '', { class: 'reader-footer-actions' });\n  extras.append(link('ملفات الفرش', '#section/farsh', ''), link('قنوات الشرح على تليجرام', '#telegram-sources', ''));\n  extras.lastElementChild.addEventListener('click', event => {\n    event.preventDefault();\n    const sources = document.getElementById('telegram-sources');\n    sources.scrollIntoView({ block: 'start' });\n    sources.focus({ preventScroll: true });\n  });\n  main.append(welcome);\n  if (readerProgress) {\n    const target = {home:'',shat:'usul-al-shatibiyya.html',durra:'usul-al-durra.html'}[readerProgress.key];\n    if (typeof target === 'string') {\n      const resume = link('', target + readerProgress.hash, 'reader-resume');\n      const words = el('span');\n      words.append(el('strong', 'تابع القراءة'), el('small', readerProgress.label));\n      resume.append(words, el('span', '‹', {'aria-hidden':'true'}));\n      main.append(resume);\n    }\n  }\n  main.append(el('h2', 'الأقسام', { class: 'reader-label' }), decks, extras);\n}";
 const readerHeader = (home, indexId) => `<header class="reader-header ${home ? 'reader-header--cover' : ''}"><div class="reader-header-inner"><span class="reader-brand">مُيسّر القراءات</span><a class="reader-home" href="${home ? '#' : 'index.html'}"><span aria-hidden="true">⌂</span>القائمة الرئيسية</a>${home ? '<a class="reader-shortcut" href="#verses">بحث الآيات</a>' : '<a class="reader-shortcut" href="#'+indexId+'">فهرس الأبواب</a>'}<button type="button" class="reader-size" aria-label="تكبير نص القراءة" aria-pressed="false">أ+</button></div></header>`;
 const applyReaderChrome = (html, home, indexId) => html.replace(/<header>[\s\S]*?<\/header>/, () => readerHeader(home, indexId));
 const mobileApp = app.replace(/function cover\(\) \{[\s\S]*?\n\}/, () => readerCover)
   .replace("{ role: 'status', 'aria-live': 'polite' }", "{ class: 'reader-verse-status', role: 'status', 'aria-live': 'polite' }")
-  .replace("more.hidden = matches.length <= limit;", "status.dataset.empty = String(!matches.length); more.hidden = matches.length <= limit;");
+  .replace("more.hidden = matches.length <= limit;", "status.dataset.empty = String(!matches.length); more.hidden = matches.length <= limit;")
+  .replace("field('البحث', input); field('السورة', surah); field('رقم الآية', number); field('نوع الموضع', filter);",
+    `field('البحث', input); field('السورة', surah); field('رقم الآية', number); field('نوع الموضع', filter);
+    const extra = el('details', '', { class:'reader-filters' });
+    const fields = el('div', '', { class:'reader-filter-fields' });
+    fields.append(number.parentElement, filter.parentElement);
+    extra.append(el('summary','خيارات البحث'), fields);
+    extra.open = Boolean(state.number || (state.type && state.type !== 'words'));
+    controls.append(extra);`);
 if (mobileApp === app || !index.includes('id="telegram-sources"') || !shat.includes('id="index"') || !durra.includes('id="index-usul"')) throw Error('Mobile navigation targets changed');
 const page = applyReaderChrome(index, true)
   .replace('id="telegram-sources"', 'id="telegram-sources" tabindex="-1"')

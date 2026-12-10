@@ -7,6 +7,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import content from './offline.generated.json';
 import privateIndex from './private-index.cjs';
+import readerState from './reader-state.cjs';
 const palette={forest:'#133b30',paper:'#f7f4e9',muted:'#416055',white:'#fffdf7'};
 const base='https://muyassar.invalid';
 const bookPaths={home:'/index.html',shat:'/usul-al-shatibiyya.html',durra:'/usul-al-durra.html'};
@@ -27,17 +28,22 @@ function Reader() {
   const pendingHash=useRef('');
   const ref=useRef(null);
   const busy=useRef(false);
-  const enlarged=useRef(false);
+  const reading=useRef({large:false,last:null});
+  const readingFile=useMemo(()=>new File(Paths.document,'muyassar-reader-state.json'),[]);
   const saved=useMemo(()=>new File(Paths.document,'muyassar-private-index.json'),[]);
   useEffect(()=>{
     let alive=true;
     (async()=>{
       try{if(saved.exists&&saved.size<=privateIndex.LIMIT){const value=privateIndex.validate(JSON.parse(await saved.text()),content);if(alive)setData(value);}}
       catch{if(alive)Alert.alert('فهرس الفرش','تعذّر قراءة الفهرس المحفوظ. يمكنك استيراده مرة ثانية.');}
-      finally{if(alive)setReady(true);}
+      try{if(readingFile.exists && readingFile.size<=readerState.LIMIT){
+        const value=readerState.parseState(await readingFile.text());
+        if(alive)reading.current=value;
+      }}catch{} // A damaged preference file must not block offline reading.
+      if(alive)setReady(true);
     })();
     return()=>{alive=false;};
-  },[saved]);
+  },[saved,readingFile]);
   const go=useCallback((next, hash='')=>{
     if(typeof next!=='string'||!Object.hasOwn(bookPaths,next))return;
     const anchor=typeof hash==='string' && /^#[a-zA-Z0-9/_-]{1,120}$/.test(hash)?hash:'';
@@ -61,8 +67,13 @@ function Reader() {
   const source=useMemo(()=>({
     baseUrl:uri,
     html:(page==='home'?content.home.replace('/*NATIVE_PRIVATE_INDEX*/null',()=>JSON.stringify(data).replaceAll('<','\\u003c')):content[page])
-      .replace('<html lang=',enlarged.current?'<html class="reader-large" lang=':'<html lang=')
-  }),[page,uri,data,revision]);
+      .replace('/*NATIVE_READER_PROGRESS*/null',()=>JSON.stringify(reading.current.last).replaceAll('<','\\u003c'))
+      .replace('<html lang=',reading.current.large?'<html class="reader-large" lang=':'<html lang=')
+  }),[page,uri,data,revision,ready]);
+  function saveReading(next){
+    reading.current=next;
+    try{readingFile.write(JSON.stringify(next));}catch{}
+  }
   function openTelegram(value){if(telegram(value))Linking.openURL(value).catch(()=>Alert.alert('تليجرام','تعذّر فتح الرابط.'));}
   function onNavigate({url}){
     if(url==='about:blank'||url.startsWith('data:text/html'))return true;
@@ -108,7 +119,13 @@ function Reader() {
       if(nativeEvent.data.length>2000)return;
       const {action,value}=JSON.parse(nativeEvent.data);
       if(action==='page')go(value?.key,value?.hash);
-      if(action==='font'&&typeof value==='boolean')enlarged.current=value;
+      if(action==='font'&&typeof value==='boolean'&&value!==reading.current.large)
+        saveReading({...reading.current,large:value});
+      if(action==='progress'){
+        const last=readerState.cleanPosition(value,page);
+        if(last&&(last.hash!==reading.current.last?.hash||last.key!==reading.current.last?.key||last.label!==reading.current.last?.label))
+          saveReading({...reading.current,last});
+      }
       if(action==='external')openTelegram(value);
       if(action==='location'&&typeof value==='string')currentHash.current=value;
       if(action==='import'&&page==='home')void importIndex();
