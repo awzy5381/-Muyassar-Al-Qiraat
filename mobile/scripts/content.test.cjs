@@ -4,7 +4,8 @@ const { zipSync, strToU8 }=require('fflate');
 const bundle=require('../src/offline.generated.json');
 const {fromZip,validate}=require('../src/private-index.cjs');
 test('public offline pages preserve all homepage sections and both books',()=>{
-  assert.match(bundle.home,/افتح الآيات التفاعلية/);
+  assert.match(bundle.home,/href="#verses">بحث الآيات/);
+  assert.match(bundle.home,/\['المصحف التفاعلي', [^\n]+ '#verses'\]/);
   assert.match(bundle.home,/farsh: 'المصحف التفاعلي'/);
   assert.match(bundle.home,/shatibiyyah: 'أصول الشاطبية'/);
   assert.match(bundle.home,/durrah: 'أصول الدرة'/);
