@@ -18,6 +18,22 @@ test('public offline pages preserve all homepage sections and both books',()=>{
     assert.doesNotMatch(html,/<script src=|<img src=|content\/originals\//);
   }
 });
+test('reader controls preserve Arabic navigation and source text',()=>{
+  assert.match(bundle.home,/افتح الآيات التفاعلية/);
+  assert.match(bundle.home,/reader-verse-status/);
+  for (const [html, target] of [[bundle.shat,'index'],[bundle.durra,'index-usul']]) {
+    assert.ok(html.includes('href="#'+target+'">فهرس الأبواب'));
+    assert.match(html,/href="index\.html"><span[^>]*>⌂<\/span>القائمة الرئيسية/);
+    assert.match(html,/aria-label="تكبير نص القراءة" aria-pressed="false"/);
+  }
+  const {readFileSync}=require('node:fs');
+  for (const [name, html] of [['shatibiyya',bundle.shat],['durra',bundle.durra]]) {
+    const src=readFileSync(require('node:path').join(__dirname,'../../site/usul-al-'+name+'.html'),'utf8');
+    const start='<article class="chapter';
+    assert.ok(src.includes(start));
+    assert.ok(html.includes(src.slice(src.indexOf(start), src.lastIndexOf('</body>'))));
+  }
+});
 const source=bundle.manifest.sources[0];
 const v={id:'test-private',reference:'موضع اختبار',surah:'البقرة',word:'اختبار',source:source.id,page:String(source.pages[1].number),reading:'new-private',localExcerpt:'example.webp'};
 const model={verses:[v],readings:{'new-private':[['شكل','وصف','قارئ','شرح']]}};

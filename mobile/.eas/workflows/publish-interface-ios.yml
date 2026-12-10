@@ -1,0 +1,26 @@
+name: Publish Muyassar interface refresh to iOS TestFlight
+on:
+  workflow_dispatch: {}
+jobs:
+  publish_interface_ios:
+    type: update
+    environment: preview
+    params:
+      platform: ios
+      channel: testflight
+      message: "Muyassar: improved interface, offline reading resume, and simpler search"
+      upload_sentry_sourcemaps: false
+    hooks:
+      before_update:
+        - name: Check app, unchanged source, and verified interface
+          run: |
+            set -eu
+            test "$(git hash-object ../site/app.js)" = 3906a36dae8941f3245f6e6a8b5873a0d43212c9
+            test "$(git hash-object ../site/usul-al-durra.html)" = 344189d594b6a5fd437217e44b141e00cb333e0b
+            test "$(git hash-object ../site/usul-al-shatibiyya.html)" = 2bc604450b65f42855efbcd3d775222761a53b1b
+            node -e 'const a=require("./app.json").expo;const e=require("./eas.json");if(a.extra.eas.projectId!=="68d7831c-3319-4ab2-87c5-81ef1f54e252"||a.version!=="0.1.3"||e.build.testflight.channel!=="testflight")process.exit(1)'
+            test "$(git hash-object src/App.js)" = 1c58e5eb36f2b5345e70e9fd93e939c3a19e4ddd
+            test "$(git hash-object src/reader-state.cjs)" = 5ed990597598981ffb22d4e8486c4755b61bd2bd
+            test "$(git hash-object scripts/prepare-content.mjs)" = ebe5853255b5d7f17a934a2fe63573dfd4a56262
+            npm run prepare:content
+            npm run check

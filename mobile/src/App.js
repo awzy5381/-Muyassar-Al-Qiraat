@@ -7,6 +7,8 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import content from './offline.generated.json';
 import privateIndex from './private-index.cjs';
+import readerState from './reader-state.cjs';
+const palette={forest:'#133b30',paper:'#f7f4e9',muted:'#416055',white:'#fffdf7'};
 const base='https://muyassar.invalid';
 const bookPaths={home:'/index.html',shat:'/usul-al-shatibiyya.html',durra:'/usul-al-durra.html'};
 const pathBooks=Object.fromEntries(Object.entries(bookPaths).map(([key,path])=>[path,key]));
@@ -26,16 +28,22 @@ function Reader() {
   const pendingHash=useRef('');
   const ref=useRef(null);
   const busy=useRef(false);
+  const reading=useRef({large:false,last:null});
+  const readingFile=useMemo(()=>new File(Paths.document,'muyassar-reader-state.json'),[]);
   const saved=useMemo(()=>new File(Paths.document,'muyassar-private-index.json'),[]);
   useEffect(()=>{
     let alive=true;
     (async()=>{
       try{if(saved.exists&&saved.size<=privateIndex.LIMIT){const value=privateIndex.validate(JSON.parse(await saved.text()),content);if(alive)setData(value);}}
       catch{if(alive)Alert.alert('فهرس الفرش','تعذّر قراءة الفهرس المحفوظ. يمكنك استيراده مرة ثانية.');}
-      finally{if(alive)setReady(true);}
+      try{if(readingFile.exists && readingFile.size<=readerState.LIMIT){
+        const value=readerState.parseState(await readingFile.text());
+        if(alive)reading.current=value;
+      }}catch{} // A damaged preference file must not block offline reading.
+      if(alive)setReady(true);
     })();
     return()=>{alive=false;};
-  },[saved]);
+  },[saved,readingFile]);
   const go=useCallback((next, hash='')=>{
     if(typeof next!=='string'||!Object.hasOwn(bookPaths,next))return;
     const anchor=typeof hash==='string' && /^#[a-zA-Z0-9/_-]{1,120}$/.test(hash)?hash:'';
@@ -58,8 +66,14 @@ function Reader() {
   const uri=base+bookPaths[page];
   const source=useMemo(()=>({
     baseUrl:uri,
-    html:page==='home'?content.home.replace('/*NATIVE_PRIVATE_INDEX*/null',()=>JSON.stringify(data).replaceAll('<','\\u003c')):content[page]
-  }),[page,uri,data]);
+    html:(page==='home'?content.home.replace('/*NATIVE_PRIVATE_INDEX*/null',()=>JSON.stringify(data).replaceAll('<','\\u003c')):content[page])
+      .replace('/*NATIVE_READER_PROGRESS*/null',()=>JSON.stringify(reading.current.last).replaceAll('<','\\u003c'))
+      .replace('<html lang=',reading.current.large?'<html class="reader-large" lang=':'<html lang=')
+  }),[page,uri,data,revision,ready]);
+  function saveReading(next){
+    reading.current=next;
+    try{readingFile.write(JSON.stringify(next));}catch{}
+  }
   function openTelegram(value){if(telegram(value))Linking.openURL(value).catch(()=>Alert.alert('تليجرام','تعذّر فتح الرابط.'));}
   function onNavigate({url}){
     if(url==='about:blank'||url.startsWith('data:text/html'))return true;
@@ -105,6 +119,13 @@ function Reader() {
       if(nativeEvent.data.length>2000)return;
       const {action,value}=JSON.parse(nativeEvent.data);
       if(action==='page')go(value?.key,value?.hash);
+      if(action==='font'&&typeof value==='boolean'&&value!==reading.current.large)
+        saveReading({...reading.current,large:value});
+      if(action==='progress'){
+        const last=readerState.cleanPosition(value,page);
+        if(last&&(last.hash!==reading.current.last?.hash||last.key!==reading.current.last?.key||last.label!==reading.current.last?.label))
+          saveReading({...reading.current,last});
+      }
       if(action==='external')openTelegram(value);
       if(action==='location'&&typeof value==='string')currentHash.current=value;
       if(action==='import'&&page==='home')void importIndex();
@@ -114,8 +135,11 @@ function Reader() {
   return <SafeAreaView style={styles.safe} edges={['top','bottom','left','right']}>
     <StatusBar style="light" />
     {failed
-      ? <View style={styles.center}><Text style={styles.error}>تعذّر فتح صفحة الشرح.</Text>
-          <Pressable accessibilityRole="button" onPress={()=>{setFailed(false);setLoading(true);bump(x=>x+1);}}><Text style={styles.error}>إعادة المحاولة</Text></Pressable>
+      ? <View style={styles.center} accessibilityLiveRegion="polite">
+          <Text accessibilityRole="header" style={styles.error}>تعذّر فتح الصفحة</Text>
+          <Text style={styles.help}>جرّب فتحها مرة ثانية أو ارجع إلى القائمة الرئيسية.</Text>
+          <Pressable style={styles.retry} accessibilityRole="button" onPress={()=>{setFailed(false);setLoading(true);bump(x=>x+1);}}><Text style={styles.retryText}>إعادة المحاولة</Text></Pressable>
+          {page!=='home'&&<Pressable style={styles.returnHome} accessibilityRole="button" onPress={()=>go('home')}><Text style={styles.error}>القائمة الرئيسية</Text></Pressable>}
         </View>
       : ready && <WebView ref={ref} key={page+':'+revision} style={styles.web} source={source}
           originWhitelist={['*']} onShouldStartLoadWithRequest={onNavigate} onMessage={onMessage}
@@ -128,14 +152,18 @@ function Reader() {
           }} onContentProcessDidTerminate={()=>{setLoading(false);setFailed(true);}}
           javaScriptEnabled domStorageEnabled={false} allowFileAccess={false} mixedContentMode="never"
           setSupportMultipleWindows={false} allowsBackForwardNavigationGestures={false} />}
-    {!failed&&loading&&<View pointerEvents="none" style={styles.loading}><ActivityIndicator color="#143b30" /></View>}
+    {!failed&&loading&&<View pointerEvents="none" style={styles.loading}><ActivityIndicator accessibilityLabel="جارٍ تحميل الصفحة" color={palette.forest} /></View>}
   </SafeAreaView>;
 }
 export default function App() {return <SafeAreaProvider><Reader /></SafeAreaProvider>;}
 const styles=StyleSheet.create({
-  safe:{flex:1,backgroundColor:'#143b30'},
-  web:{flex:1,backgroundColor:'#faf7ee'},
-  center:{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:'#faf7ee',gap:16},
-  error:{color:'#143b30',fontSize:18,textAlign:'center',writingDirection:'rtl'},
+  safe:{flex:1,backgroundColor:palette.forest},
+  web:{flex:1,backgroundColor:palette.paper},
+  center:{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:palette.paper,gap:12,padding:24},
+  error:{color:palette.forest,fontSize:18,fontWeight:'700',textAlign:'center',writingDirection:'rtl'},
+  help:{color:palette.muted,fontSize:16,textAlign:'center',writingDirection:'rtl',lineHeight:25,marginBottom:8},
+  retry:{paddingHorizontal:22,minHeight:48,justifyContent:'center',backgroundColor:palette.forest,borderRadius:12},
+  retryText:{color:palette.white,fontSize:16,fontWeight:'700',textAlign:'center'},
+  returnHome:{minHeight:48,justifyContent:'center',paddingHorizontal:14},
   loading:{position:'absolute',alignItems:'center',justifyContent:'center',top:50,bottom:30,left:0,right:0}
 });
