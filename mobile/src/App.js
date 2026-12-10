@@ -7,6 +7,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import content from './offline.generated.json';
 import privateIndex from './private-index.cjs';
+const palette={forest:'#133b30',paper:'#f7f4e9',muted:'#416055',white:'#fffdf7'};
 const base='https://muyassar.invalid';
 const bookPaths={home:'/index.html',shat:'/usul-al-shatibiyya.html',durra:'/usul-al-durra.html'};
 const pathBooks=Object.fromEntries(Object.entries(bookPaths).map(([key,path])=>[path,key]));
@@ -26,6 +27,7 @@ function Reader() {
   const pendingHash=useRef('');
   const ref=useRef(null);
   const busy=useRef(false);
+  const enlarged=useRef(false);
   const saved=useMemo(()=>new File(Paths.document,'muyassar-private-index.json'),[]);
   useEffect(()=>{
     let alive=true;
@@ -58,8 +60,9 @@ function Reader() {
   const uri=base+bookPaths[page];
   const source=useMemo(()=>({
     baseUrl:uri,
-    html:page==='home'?content.home.replace('/*NATIVE_PRIVATE_INDEX*/null',()=>JSON.stringify(data).replaceAll('<','\\u003c')):content[page]
-  }),[page,uri,data]);
+    html:(page==='home'?content.home.replace('/*NATIVE_PRIVATE_INDEX*/null',()=>JSON.stringify(data).replaceAll('<','\\u003c')):content[page])
+      .replace('<html lang=',enlarged.current?'<html class="reader-large" lang=':'<html lang=')
+  }),[page,uri,data,revision]);
   function openTelegram(value){if(telegram(value))Linking.openURL(value).catch(()=>Alert.alert('تليجرام','تعذّر فتح الرابط.'));}
   function onNavigate({url}){
     if(url==='about:blank'||url.startsWith('data:text/html'))return true;
@@ -105,6 +108,7 @@ function Reader() {
       if(nativeEvent.data.length>2000)return;
       const {action,value}=JSON.parse(nativeEvent.data);
       if(action==='page')go(value?.key,value?.hash);
+      if(action==='font'&&typeof value==='boolean')enlarged.current=value;
       if(action==='external')openTelegram(value);
       if(action==='location'&&typeof value==='string')currentHash.current=value;
       if(action==='import'&&page==='home')void importIndex();
@@ -114,8 +118,11 @@ function Reader() {
   return <SafeAreaView style={styles.safe} edges={['top','bottom','left','right']}>
     <StatusBar style="light" />
     {failed
-      ? <View style={styles.center}><Text style={styles.error}>تعذّر فتح صفحة الشرح.</Text>
-          <Pressable accessibilityRole="button" onPress={()=>{setFailed(false);setLoading(true);bump(x=>x+1);}}><Text style={styles.error}>إعادة المحاولة</Text></Pressable>
+      ? <View style={styles.center} accessibilityLiveRegion="polite">
+          <Text accessibilityRole="header" style={styles.error}>تعذّر فتح الصفحة</Text>
+          <Text style={styles.help}>جرّب فتحها مرة ثانية أو ارجع إلى القائمة الرئيسية.</Text>
+          <Pressable style={styles.retry} accessibilityRole="button" onPress={()=>{setFailed(false);setLoading(true);bump(x=>x+1);}}><Text style={styles.retryText}>إعادة المحاولة</Text></Pressable>
+          {page!=='home'&&<Pressable style={styles.returnHome} accessibilityRole="button" onPress={()=>go('home')}><Text style={styles.error}>القائمة الرئيسية</Text></Pressable>}
         </View>
       : ready && <WebView ref={ref} key={page+':'+revision} style={styles.web} source={source}
           originWhitelist={['*']} onShouldStartLoadWithRequest={onNavigate} onMessage={onMessage}
@@ -128,14 +135,18 @@ function Reader() {
           }} onContentProcessDidTerminate={()=>{setLoading(false);setFailed(true);}}
           javaScriptEnabled domStorageEnabled={false} allowFileAccess={false} mixedContentMode="never"
           setSupportMultipleWindows={false} allowsBackForwardNavigationGestures={false} />}
-    {!failed&&loading&&<View pointerEvents="none" style={styles.loading}><ActivityIndicator color="#143b30" /></View>}
+    {!failed&&loading&&<View pointerEvents="none" style={styles.loading}><ActivityIndicator accessibilityLabel="جارٍ تحميل الصفحة" color={palette.forest} /></View>}
   </SafeAreaView>;
 }
 export default function App() {return <SafeAreaProvider><Reader /></SafeAreaProvider>;}
 const styles=StyleSheet.create({
-  safe:{flex:1,backgroundColor:'#143b30'},
-  web:{flex:1,backgroundColor:'#faf7ee'},
-  center:{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:'#faf7ee',gap:16},
-  error:{color:'#143b30',fontSize:18,textAlign:'center',writingDirection:'rtl'},
+  safe:{flex:1,backgroundColor:palette.forest},
+  web:{flex:1,backgroundColor:palette.paper},
+  center:{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:palette.paper,gap:12,padding:24},
+  error:{color:palette.forest,fontSize:18,fontWeight:'700',textAlign:'center',writingDirection:'rtl'},
+  help:{color:palette.muted,fontSize:16,textAlign:'center',writingDirection:'rtl',lineHeight:25,marginBottom:8},
+  retry:{paddingHorizontal:22,minHeight:48,justifyContent:'center',backgroundColor:palette.forest,borderRadius:12},
+  retryText:{color:palette.white,fontSize:16,fontWeight:'700',textAlign:'center'},
+  returnHome:{minHeight:48,justifyContent:'center',paddingHorizontal:14},
   loading:{position:'absolute',alignItems:'center',justifyContent:'center',top:50,bottom:30,left:0,right:0}
 });
