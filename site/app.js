@@ -3,6 +3,7 @@
 const content = 'content/';
 const main = document.querySelector('main');
 const farshTelegram = 'https://t.me/Alraasikhatfaarsh';
+const imranSourceWitnesses = {"local-imran-3-3-tawrah":["الشاطبية ٥٤٦، كما في ملف فرش آل عمران ص ٢: «وإضجاعك التوراة ما ردّ حسنه / وقلّل في جود وبالخلف بلّلا»."],"local-imran-3-50-tawrah":["الشاطبية ٥٤٦، كما في ملف فرش آل عمران ص ٢: «وإضجاعك التوراة ما ردّ حسنه / وقلّل في جود وبالخلف بلّلا»."],"local-imran-3-65-tawrah":["الشاطبية ٥٤٦، كما في ملف فرش آل عمران ص ٢: «وإضجاعك التوراة ما ردّ حسنه / وقلّل في جود وبالخلف بلّلا»."],"local-imran-3-93-tawrah":["الشاطبية ٥٤٦، كما في ملف فرش آل عمران ص ٢: «وإضجاعك التوراة ما ردّ حسنه / وقلّل في جود وبالخلف بلّلا»."],"local-imran-3-169-qutilu":["الشاطبية ٥٧٦، كما في ملف فرش آل عمران ص ٦٣: «بما قتلوا التشديد لبّى وبعده / وفي الحج للشامي والآخر كمّلا»."],"local-imran-22-58-qutilu":["الشاطبية ٥٧٦، كما في ملف فرش آل عمران ص ٦٣: «بما قتلوا التشديد لبّى وبعده / وفي الحج للشامي والآخر كمّلا»."],"local-imran-3-195-qutilu-last":["الشاطبية ٥٧٦، كما في ملف فرش آل عمران ص ٦٤: «بما قتلوا التشديد لبّى وبعده / وفي الحج للشامي والآخر كمّلا».","ومن البيت ٥٧٧ في ص ٦٤: «دراك وقد قالا في الأنعام قتّلوا»."],"local-imran-6-140-qatalu":["الشاطبية ٥٧٦، كما في ملف فرش آل عمران ص ٦٤: «بما قتلوا التشديد لبّى وبعده / وفي الحج للشامي والآخر كمّلا».","ومن البيت ٥٧٧ في ص ٦٤: «دراك وقد قالا في الأنعام قتّلوا»."]};
 // Text-only additions, checked against the cited pages of the supplied Farsh PDFs.
 // Kept separate from the base files so existing V30 imports can still be read.
 const reviewedFarsh = [
@@ -956,7 +957,10 @@ function verseView(verse, index) {
     for (const [route, label] of refs) { const p = el('p', ''); p.append(link(label, route, 'muted')); section.append(p); }
     panel.append(section);
   }
-  const witnesses = (Array.isArray(verse.witnesses) ? verse.witnesses : [verse.witnesses]).filter(item => typeof item === 'string' && item.trim());
+  const originalWitnesses = Array.isArray(verse.witnesses) ? verse.witnesses : [verse.witnesses];
+  const additions = verse.source === '9919ab9d3d7a68c4' && Object.hasOwn(imranSourceWitnesses, verse.id)
+    ? imranSourceWitnesses[verse.id] : [];
+  const witnesses = [...new Set([...originalWitnesses, ...additions].filter(item => typeof item === 'string' && item.trim()))];
   if (witnesses.length) {
     const evidence = el('section', '', { class: 'reading-guidance' });
     evidence.append(el('h3', 'الشواهد'));
